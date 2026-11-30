@@ -53,7 +53,7 @@
   },
   "peerDependencies": {
     "@a-novel-kit/nodelib-i18n": "^2.16.1",
-    "i18next": "^27.2.9",
+    "i18next": "^27.2.10",
     "svelte": "^5.59.2"
   },
   "publishConfig": {
