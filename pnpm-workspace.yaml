@@ -29,7 +29,7 @@ catalog:
   i18next: ^27.1.1
   jiti: ^2.6.1
   jsdom: ^31.0.0
-  playwright: 1.65.1
+  playwright: 1.65.2
   prettier: ^3.7.4
   prettier-plugin-packagejson: ^3.0.0
   react: ^19.3.1
