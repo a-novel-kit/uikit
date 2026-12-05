@@ -22,7 +22,6 @@
     "@a-novel-kit/nodelib-i18n": "catalog:",
     "@storybook/addon-a11y": "catalog:",
     "@storybook/addon-docs": "catalog:",
-    "@storybook/addon-svelte-csf": "catalog:",
     "@storybook/addon-vitest": "catalog:",
     "@storybook/svelte-vite": "catalog:",
     "@sveltejs/vite-plugin-svelte": "catalog:",

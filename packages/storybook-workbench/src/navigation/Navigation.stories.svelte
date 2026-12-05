@@ -9,7 +9,7 @@
     Settings as SettingsIcon,
     Users as UsersIcon,
   } from "@lucide/svelte";
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   const { Story } = defineMeta({
     title: "Navigation/Patterns",

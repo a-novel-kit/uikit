@@ -17,9 +17,8 @@ pnpm storybook
 
 ## Authoring conventions
 
-- Write stories as Svelte CSF files (`*.stories.svelte`) with the maintained
-  [`@storybook/addon-svelte-csf`](https://github.com/storybookjs/addon-svelte-csf), in the `src/`
-  folder of their sidebar group.
+- Write stories as Svelte CSF files (`*.stories.svelte`), which `@storybook/svelte-vite` supports
+  natively, in the `src/` folder of their sidebar group.
 - Give each story file one docs page: an attached MDX page (`<Meta of={Stories} />`), or the page
   Storybook generates for the `autodocs` tag.
 - Render foundations with the real tokens, so the pages show what components use.

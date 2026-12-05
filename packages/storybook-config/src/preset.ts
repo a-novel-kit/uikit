@@ -31,7 +31,6 @@ const noindex = '<meta name="robots" content="noindex, nofollow, noarchive, nosn
 
 /** Storybook addons installed by the A-Novel preset. */
 export const addons = [
-  resolve("@storybook/addon-svelte-csf/preset"),
   resolve("@storybook/addon-docs/preset"),
   resolve("@storybook/addon-a11y/preset"),
   resolve("@storybook/addon-vitest/preset"),

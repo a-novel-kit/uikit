@@ -35,7 +35,7 @@
     Eye as VisibleIcon,
     AlertTriangle as WarningIcon,
   } from "@lucide/svelte";
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   const icons = [
     ["HomeIcon", HomeIcon],

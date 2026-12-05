@@ -26,7 +26,7 @@
   import { reviewStoryGlobals } from "@a-novel-kit/uikit-storybook";
 
   import { Lock as LockIcon, Search as SearchIcon, Users as UsersIcon } from "@lucide/svelte";
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   const visibilityOptions = [
     { value: "private", label: "Private" },

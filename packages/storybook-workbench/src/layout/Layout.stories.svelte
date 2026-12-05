@@ -17,7 +17,7 @@
   import { fixedChecked } from "@a-novel-kit/uikit-storybook";
 
   import { Search as SearchIcon, ArrowDownUp as SortIcon } from "@lucide/svelte";
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
   import { expect, within } from "storybook/test";
 
   const sectionSwitchController = fixedChecked(true);

@@ -10,7 +10,7 @@ are peer dependencies, so they always match your Storybook version.
 
 ```bash
 pnpm add --save-dev @a-novel-kit/uikit-storybook @storybook/svelte-vite storybook \
-  @storybook/addon-a11y @storybook/addon-docs @storybook/addon-svelte-csf @storybook/addon-vitest
+  @storybook/addon-a11y @storybook/addon-docs @storybook/addon-vitest
 ```
 
 Add it to `.storybook/main.ts`. The application owns its story paths and framework declaration.

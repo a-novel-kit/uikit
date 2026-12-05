@@ -22,6 +22,8 @@ export default defineProject({
     exclude: ["**/*.mdx"],
     // Only the Drive runner in CI provides the screenshot directory, so other runs take no screenshots.
     setupFiles: process.env.PLAYWRIGHT_SNAPSHOT_DIR ? [resolve(configDir, "vitest.screenshot.ts")] : [],
+    // Storybook 11 turns file writes off unless the config allows them, and screenshots are files.
+    api: { allowWrite: Boolean(process.env.PLAYWRIGHT_SNAPSHOT_DIR) },
     browser: {
       ...chromium,
       expect: {
