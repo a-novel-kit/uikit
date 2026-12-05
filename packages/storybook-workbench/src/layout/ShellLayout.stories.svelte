@@ -6,7 +6,7 @@
   import ScrollPreview from "@a-novel-kit/uikit-storybook/ScrollPreview.svelte";
 
   import { FolderOpen, House, Menu, PanelLeftClose, PanelLeftOpen } from "@lucide/svelte";
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   const { Story } = defineMeta({
     title: "Layout/Shell layout",

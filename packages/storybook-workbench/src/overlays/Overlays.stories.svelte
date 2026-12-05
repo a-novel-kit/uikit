@@ -15,7 +15,7 @@
   import { reviewStoryGlobals } from "@a-novel-kit/uikit-storybook";
 
   import { X as CloseIcon, CircleHelp as HelpIcon, House as HomeIcon } from "@lucide/svelte";
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   const { Story } = defineMeta({
     title: "Overlays/Disclosure and dialog",

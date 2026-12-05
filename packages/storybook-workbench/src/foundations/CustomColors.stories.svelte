@@ -6,7 +6,7 @@
   import { customColorStyle } from "@a-novel-kit/uikit";
   import { swatches } from "@a-novel-kit/uikit-tokens/palette";
 
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   const { Story } = defineMeta({
     title: "Foundations/Custom colors",

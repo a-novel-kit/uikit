@@ -4,7 +4,7 @@
   import { Button, Inline, Stack } from "@a-novel-kit/uikit";
 
   import { Save as SaveIcon } from "@lucide/svelte";
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   type Args = Omit<Extract<ComponentProps<typeof Button>, { href?: never }>, "children"> & {
     label: string;

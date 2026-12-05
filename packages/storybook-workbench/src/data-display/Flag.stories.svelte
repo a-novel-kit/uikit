@@ -2,7 +2,7 @@
   import { Flag, Inline, LanguageName, Select, type SelectOption, Stack } from "@a-novel-kit/uikit";
   import { fixedSelect } from "@a-novel-kit/uikit-storybook";
 
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   const { Story } = defineMeta({
     title: "Data display/Flag",

@@ -15,7 +15,7 @@
   } from "@a-novel-kit/uikit";
 
   import { Folder as FolderIcon } from "@lucide/svelte";
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   const { Story } = defineMeta({
     title: "Feedback/Status",

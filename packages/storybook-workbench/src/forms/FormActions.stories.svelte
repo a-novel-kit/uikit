@@ -2,7 +2,7 @@
   import { Alert, Button, Container, Field, FormActions, Input, Stack } from "@a-novel-kit/uikit";
   import { reviewStoryGlobals } from "@a-novel-kit/uikit-storybook";
 
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   const { Story } = defineMeta({ title: "Forms/Form actions", component: FormActions });
 </script>

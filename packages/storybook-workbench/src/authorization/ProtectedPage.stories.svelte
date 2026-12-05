@@ -11,7 +11,7 @@
     ProtectedPage,
   } from "@a-novel-kit/uikit";
 
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
   import { expect } from "storybook/test";
 
   const { Story } = defineMeta({

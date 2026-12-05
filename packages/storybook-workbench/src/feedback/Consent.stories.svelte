@@ -4,7 +4,7 @@
   import { ConsentBanner, Container, Dialog, Link, Stack } from "@a-novel-kit/uikit";
   import { fixedConsent, fixedOpen } from "@a-novel-kit/uikit-storybook";
 
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   const { Story } = defineMeta({
     title: "Feedback/Consent request",

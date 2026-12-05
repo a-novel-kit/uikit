@@ -4,7 +4,7 @@
   import { Container, DowntimeBanner, DowntimeState, Link, Stack } from "@a-novel-kit/uikit";
   import ScrollPreview from "@a-novel-kit/uikit-storybook/ScrollPreview.svelte";
 
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   const { Story } = defineMeta({
     title: "Feedback/Planned maintenance",

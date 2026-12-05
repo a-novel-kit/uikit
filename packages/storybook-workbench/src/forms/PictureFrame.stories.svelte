@@ -13,7 +13,7 @@
   import { reviewStoryGlobals } from "@a-novel-kit/uikit-storybook";
 
   import { X as CloseIcon } from "@lucide/svelte";
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   const { Story } = defineMeta({
     title: "Forms/Picture frame",

@@ -2,7 +2,7 @@
   import { Button, ButtonGroup, IconButton, Link } from "@a-novel-kit/uikit";
 
   import { ExternalLink as ExternalLinkIcon, RefreshCw as RefreshIcon, Save as SaveIcon } from "@lucide/svelte";
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   const { Story } = defineMeta({
     title: "Components/Action controls",

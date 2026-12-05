@@ -13,7 +13,7 @@
     Table,
   } from "@a-novel-kit/uikit";
 
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   const avatarSizes = ["sm", "md", "lg", "xl"] as const;
 

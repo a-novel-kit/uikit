@@ -2,7 +2,7 @@
   import type { FeedbackState } from "@a-novel-kit/uikit";
   import { Button, Container, StatusState } from "@a-novel-kit/uikit";
 
-  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { defineMeta } from "@storybook/svelte-vite";
 
   const { Story } = defineMeta({
     title: "Feedback/Status state",
