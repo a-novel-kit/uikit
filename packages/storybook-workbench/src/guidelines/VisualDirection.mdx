@@ -1,0 +1,94 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Visual direction" />
+
+# Visual direction
+
+An A-Novel interface is a writer's room at night: a quiet blue-black field, lit slate surfaces, and one colored lamp
+in the corner. Its warmth is a calm, relaxing read, not warmer neutrals. Each rule below names what the eye should
+read, then the token or component that delivers it. The brand, pressure and signal colors stay as they are unless a
+brief changes them.
+
+The direction keeps three things out:
+
+- Bevels and shaded faces. Depth comes from the lamp and from transparency, and skeuomorphism reads dated.
+- Glow. Nothing glows for now, and color carries an action's weight.
+- A fourth hue. Every color is a nuance of three hues, and an even blend of two reads as a fourth.
+
+Forms, page structure and navigation have their own guidelines: [Forms](?path=/docs/guidelines-forms--documentation),
+[Content & layout](?path=/docs/guidelines-content-layout--documentation) and
+[Navigation](?path=/docs/navigation-patterns--documentation).
+
+## Look a value up
+
+What a thing is decides its token. The foundations hold one row per role:
+[Typography](?path=/docs/foundations-typography--documentation) for text,
+[Color system](?path=/docs/foundations-color-system--documentation) for colors and surfaces,
+[Layout & shape](?path=/docs/foundations-layout-shape--documentation) for space, sizes and corners, and
+[Motion & depth](?path=/docs/foundations-motion-depth--documentation) for shadows, motion and layers. Find the thing
+in its table and take its token. A role that recurs without a row gets one first.
+
+Values picked by eye drift apart. `EmptyState` and `StatusState` once titled the same kind of block in two faces, two
+sizes and two grays.
+
+## Light and surfaces
+
+- **Contrast through elevation.** Neutrals stay blue-gray. The canvas sits near black, and each raised surface steps
+  lighter, so islands stand clear of the field without borders.
+- **Light comes in veils.** A surface, a hover and a line each add [veils](?path=/docs/foundations-color-system--documentation)
+  of light to what lies behind them, so each shows on every surface, a lamp-lit one included. An opaque gray holds
+  on one backdrop only: an opaque border once vanished on a card of its own tone.
+- **Depth from light.** A raised surface stays flat. A hairline ring gives it its shape (`--shadow-ring`), and the
+  lamp gives the page its volume. A surface draws no bright top line, no dark bottom line, no embossed edge and no
+  gradient face.
+- **Cards are frosted glass.** A raised card is three quarters of a veil over a backdrop blur
+  (`--color-surface-island-glass`), so the lamp shines through it as it lights the navigation. A full veil stood too
+  light beside the night, and a card sits a step under the dialog and the rail that rise above it.
+- **A nested card keeps its parent's glass.** It stands out by its shadow alone (`--shadow-md`). An opaque inner card
+  blocks the lamp and reads colder. A lighter one reads too bright and drops muted text under 4.5:1 near the lamp.
+- **One lamp per app.** A radial light in the top-start corner tells people which app they are in, as JetBrains IDEs
+  tint their toolbar with a project color. Each app lights it in one of the three hues: Account's amber, Studio's
+  magenta, the template's blue. Navigation stays in the viewport's corner and carries the same light. Everything else
+  lets the canvas's light through, such as frosted cards and the sticky bars that blur what scrolls under them.
+- **Focus rings never meet a clip.** A container that clips or scrolls leaves a control's focus ring room inside it.
+  A padded card clips nothing, and a dialog's body scrolls out to the dialog's sides and bottom, so only the dialog's
+  own edge cuts a focus ring.
+
+## Actions and states
+
+- **One lit action per view.** The primary action is the brand's pair, its ink on its tint, under a slight gradient
+  that lightens toward the top (`--gradient-action-primary`). It has no transparency and no glow, since its color
+  carries its weight. Every other action stays flat, and a neutral one writes in secondary text at rest, so the lit
+  one leads.
+- **An action that must lead draws its edge.** The rare action that must lead a whole view is a
+  [`Button variant="prominent"`](?path=/docs/components-button--documentation). Its ink rises out of its fill within a
+  grid step, so sharp that it almost reads as a border. It bends the rule against bevels for that action alone. Most
+  views have none: color already ranks actions, and the quiet ones show no fill until the pointer reaches them.
+- **One look says "this one, of several".** The current item of a rail, a chosen ghost button and the tab showing all
+  read the same: a tinted box, blue text and an indicator. uikit's `Tabs` once underlined its tab while Account's tab
+  bar lit a box, two looks for one job.
+- **A chosen ghost button reads as the current item.** A ghost or text button never draws a border. The pointer
+  shows a soft box under it, and once chosen (`aria-pressed`) it turns blue whatever its tone, over NavList's
+  indicator, which no hover draws. A brand toggle under the pointer then never reads as chosen. Only an outline button
+  keeps a bordered selection, and a disabled choice stays visible, dimmed.
+- **A disabled action is an inert fill.** It draws only its fill under muted text, with no outline. A disabled
+  checkbox, radio button or switch drops its rim the same way, and a disabled slider keeps its value readable in the
+  muted text's color. A ghost or text button has no fill to dim, so it stays bare text. A transparent border keeps
+  each one outlined in forced-colors mode.
+- **Hover only where a pointer hovers.** A hover treatment shows on a device whose pointer hovers. A finger otherwise
+  leaves the last tapped control lit, and a tab bar scrolled sideways lights the tabs it passes. A press keeps its
+  look on touch.
+- **What scrolls away fades away.** A dialog's body that outgrows the screen fades out over its end inset before the
+  footer, so a long form never ends on a line sliced against its actions. The inset holds nothing at rest, so a short
+  dialog is untouched.
+- **Tracks share one tone.** A progress bar, a meter, a slider and a switch draw their empty track as one veil over
+  what holds it (`--color-action-neutral`), so it shows on every surface. An opaque tone vanishes on the surface of its
+  own tone, as a slider's track once did in a dialog. A browser's own meter is a light bar in its greens and reds, so
+  uikit restyles it.
+
+## Motion
+
+Motion eases, never performs. A dialog fades in and rises a little, and plays it back on close. The rail's width
+eases between its two states. Each motion takes a token that carries its duration and easing together, listed in
+[Motion & depth](?path=/docs/foundations-motion-depth--documentation). Reduced motion sets every duration to zero, and
+a browser without the transition simply switches.

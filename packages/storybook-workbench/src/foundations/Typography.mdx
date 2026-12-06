@@ -42,7 +42,7 @@ export const styles = [
   { token: "--text-title-xs", use: "A title two levels down", sample: "Recovery codes" },
   {
     token: "--text-body",
-    use: "Content: a value, a name, a dialog's or a state's copy",
+    use: "Content: a value, a name, a dialog's or a state's copy, text that sets no style",
     sample: "maya.chen@example.test",
   },
   { token: "--text-field", use: "What a field holds on one line", sample: "Summer sketches" },
@@ -54,7 +54,7 @@ export const styles = [
   },
   {
     token: "--text-ui",
-    use: "Interface text: a label, a tab, an option, a cell, a message's body",
+    use: "Interface text: a label, a tab, a link of the rail, an option, a cell, a message's body",
     sample: "Workspace name",
   },
   {
@@ -66,7 +66,7 @@ export const styles = [
   { token: "--text-action-lg", use: "A large button's label", sample: "Start writing" },
   {
     token: "--text-meta",
-    use: "A compact fact: a hint, an error, a timestamp, a count",
+    use: "A compact fact: a field's hint or error, a timestamp, a count, a tooltip",
     sample: "Last active 2 Nov 2026, 21:15",
   },
   { token: "--text-tag", use: "Small text on a fill: a badge, a chip, a tag", sample: "Fantasy" },
@@ -136,6 +136,18 @@ A heading's level sets its style: level 2 takes `--text-title`, level 3 `--text-
 | What a reader can skip: a hint, a timestamp, a count, a link of the rail at rest     | `--color-text-muted`          |
 | A placeholder, inside a well only: it fails 4.5:1 on an island                       | `--color-control-placeholder` |
 | Disabled                                                                             | `--color-text-disabled`       |
+| Colored: a tag, a colored action, a message's mark, the current item                 | Its hue's ink                 |
+
+Primary, secondary and muted text each keep 4.5:1 on the canvas and on an island. A description under a title is
+secondary, whatever component draws it, and a message's body reads at the interface size, never smaller. A colored
+text takes its hue's ink, which the [Color system](?path=/docs/foundations-color-system--documentation) pairs with
+its tint.
+
+## Weight marks action
+
+A label names one control, so it stays regular. Bold marks actions and group names. Small text on a fill thins out,
+so a badge, a chip and a tag take the medium weight (`--font-weight-medium`). A synthetic bold smudges at one pixel
+per point, so a face only takes the weights its files ship.
 
 ## The scale under the styles
 

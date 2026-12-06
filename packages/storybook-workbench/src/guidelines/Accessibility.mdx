@@ -5,6 +5,25 @@ import { Meta } from "@storybook/addon-docs/blocks";
 # Accessibility
 
 Use native elements first, preserve their keyboard behavior, and provide an accessible name for every control.
+[WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA is the floor every interface meets, and automated checks alone never prove
+it.
+
+## Semantics
+
+- Add ARIA only where native HTML cannot express the contract. A role promises its keyboard interaction, focus
+  behavior, state and accessible name, so a component that sets one implements all four.
+- Give media useful alternative text, and keep decorative media silent.
+- Set the document's language, and the language of any passage written in another.
+- Never make color, hover, drag or animation the only way to understand or operate a control.
+
+## Focus
+
+- Keep the source order logical and the tab order normal. A positive `tabindex` never appears.
+- Keep a visible focus indicator. An outline is removed only for an equal or stronger replacement.
+- Keep focus without noise. A dialog focuses itself when it opens, so no control lights its focus ring until the
+  reader moves. The skip link's target, the page's `main`, takes focus without a ring, since a click inside it or a
+  scrolling key would otherwise outline the whole page.
+- Keep every target at least the WCAG 2.2 AA minimum size. A coarse pointer adds a size step to every control height.
 
 ## Required checks
 

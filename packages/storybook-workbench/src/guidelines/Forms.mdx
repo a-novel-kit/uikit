@@ -1,0 +1,70 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Forms" />
+
+# Forms
+
+A form is a group of fields on an island, with one lit action at its end. Its fields are wells cut into the island,
+so the form reads as one group on the island's tone. [Controls](?path=/docs/forms-controls--documentation) shows every
+field, and [Form actions](?path=/docs/forms-form-actions--documentation) the row that ends a form.
+
+## Where a form sits
+
+Every form sits on an island, a `Card` or a `Dialog`, never on the page canvas. On an island its fields read as one
+group. On the canvas they read as scattered rings.
+
+A short form sits in a compact dialog (`Dialog size="sm"`).
+
+## Fields
+
+- **Fields are wells.** A field darkens the island it sits in and draws no border. Only focus and errors outline it.
+  A field outside an island, on the canvas or a sticky bar, takes a ghost card's ring, as the
+  [field surfaces](?path=/story/forms-controls--surfaces) story shows. Fields share the button heights, so a borderless
+  field keeps the visual weight of the action beside it.
+- **One input per kind of choice.** Every input sits under its label, above its well, never under a legend on the
+  well's edge. A choice among short options is a `ChipGroup`, tags are a `TagInput`, and a file is a `FileInput`. A
+  chip and a tag share a badge's text style, so a choice reads as the tag it becomes.
+- **A file field has no button.** It names the file. A folder icon at its end opens the picker, as the whole field
+  does, and a cross removes the choice. A chosen image shows above its field, framed or not, never inside it.
+- **A button inside a field stays bare.** A button inside a field, such as a password's toggle or a combobox's
+  trigger, draws no border, ring or glow in any state: only its icon, a background and a color. The field already
+  outlines the control, and a second outline inside it reads as a separate control. Only the keyboard focus outline
+  stays.
+- **The hint stays beside the error.** A field's hint and its error share one style and one edge, the label's. A field
+  in error shows both, since the hint often says how to fix it.
+- **A field's list continues the field.** An open select or combobox list reads as its focused field, extended: the
+  field's focus outline and ring over the shadow that lifts it, and the focused well's color over a backdrop blur. It
+  dims what it blurs, so a bright action behind it does not clash with its options. A select keeps its focused look
+  while its list shows, even after a tap that focused nothing. The list touches the field's focus ring without
+  covering it, and fades in as it drops a little from the field.
+- **A long choice searches.** A chip list too long to scan, such as Studio's genres, opens its well with a search and
+  gathers its chips in titled sections. On a narrow screen the form keeps only the choice, and a tap opens the search
+  and the chips over the whole screen. The [searchable chips](?path=/story/forms-controls--searchable-chips) story
+  shows the search.
+
+## Validation
+
+A form that edits a stored value, such as a username or the interface language, keeps its submit disabled while the
+draft equals that value or breaks a rule the browser checks. A disabled button never stands alone. The field shows the
+rule's message as the person types, rather than after a refused submit. Without scripts, the button stays enabled and
+the server validates.
+
+A form that starts blank, such as sign-in, registration or a new email address, validates at submit. A rule checked
+from the first keystroke would flag an entry not yet finished.
+
+A failed submission moves focus to the `ErrorSummary`, as [Accessibility](?path=/docs/guidelines-accessibility--documentation)
+requires.
+
+Every new-password field, when creating an account or resetting or changing a password, shows a hint recommending at
+least 15 characters. That length is the [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) guidance
+for a password used alone. The hint is advice a person may ignore, never a validation error.
+
+## Actions
+
+`FormActions` places a form's actions under its last field. One lit action leads, and every other path stays quiet:
+
+- A secondary journey is a text button (`Button variant="text"`): colored text at rest, a soft box on hover.
+- A recovery action, such as a forgotten password, sits on its field's label row (`Field labelActions`).
+- A switch to another journey, such as creating an account instead of signing in, is one footer line.
+
+Ghost buttons never stack under a form. A column of quiet buttons competes with the lit action it should follow.

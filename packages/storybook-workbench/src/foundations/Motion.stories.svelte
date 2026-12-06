@@ -3,15 +3,7 @@
 
   const { Story } = defineMeta({
     title: "Foundations/Motion & depth",
-    tags: ["autodocs"],
-    parameters: {
-      docs: {
-        description: {
-          component:
-            "Depth separates temporary or raised content: islands stay flat, with a hairline ring and a soft shadow. Motion confirms a state change and follows reduced-motion preferences.",
-        },
-      },
-    },
+    tags: ["!autodocs"],
   });
 </script>
 
@@ -23,18 +15,7 @@
   </div>
 </Story>
 
-<Story
-  name="Lamp"
-  asChild
-  parameters={{
-    docs: {
-      description: {
-        story:
-          "The application imports `@a-novel-kit/uikit-tokens/canvas.css`, which hangs the lamp (`--gradient-lamp`) behind the page, and colors it with `--color-lamp` on its root element, such as `--color-lamp-magenta`, so each app is recognizable at a glance. An ember lights any app that sets none. Navigation the lamp crosses uses `--fill-navigation`.",
-      },
-    },
-  }}
->
+<Story name="Lamp" asChild>
   <div class="lamp">
     <div class="surface island"><strong>Island</strong><code>surface-island-glass</code></div>
   </div>

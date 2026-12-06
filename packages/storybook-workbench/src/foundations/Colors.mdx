@@ -118,6 +118,10 @@ Brand is the base and marks interaction. Signal highlights what deserves notice 
 action, such as a success or an upcoming change. Pressure marks errors and anything that needs
 immediate attention, and, rarer than the brand, a distinction that reports nothing.
 
+Every color of the interface is a nuance of these three hues, in that order of frequency. Blue carries actions,
+links and tags. Magenta is rarer: the second accent and failures. Amber is rarest: highlights and text selection. An
+even blend of two reads as a fourth hue, as Studio's violet lamp once did, so the interface uses none.
+
 ## Ink and tint
 
 A hue shows two ways, and they pair. Its ink is the neon itself, for what is drawn thin: text, an icon, a line. Its
@@ -254,22 +258,37 @@ not selectable.
 The pressure magenta also sets apart a distinction that reports nothing, such as a project's genres,
 as `Badge tone="accent"` and `ChipGroup tone="accent"` do. A badge and a chosen chip take their tone's pair, and a
 neutral badge one veil under secondary text. Each app's lamp takes one of the three hues, never a blend of two
-(`--color-lamp-{amber,magenta,blue}`): Account's amber, Studio's magenta.
+(`--color-lamp-{amber,magenta,blue}`): Account's amber, Studio's magenta, the template's blue.
 
 ## Surfaces and lines
 
 Light comes in steps of one veil (`--color-veil`): the lightest neutral, an eighth strong, over whatever lies behind
 it. Since a veil is translucent, each role below shows on every surface.
 
-| Role                                            | Token                             | Drawn as                                      |
-| ----------------------------------------------- | --------------------------------- | --------------------------------------------- |
-| A raised card                                   | `--color-surface-island-glass`    | Three quarters of a veil, frosted             |
-| What the pointer hovers                         | `--color-surface-glass-hover`     | One more veil                                 |
-| A divider between siblings                      | `--color-border-divider`          | One veil, a hairline wide                     |
-| An outline around a shape with no fill          | `--color-border-default`          | One veil, `--border-width-outline` wide       |
-| A field's well                                  | `--color-control-surface`         | A translucent darkening of its surface        |
-| A disabled action                               | `--color-action-disabled-surface` | An inert fill, with no outline and no glow    |
-| The rim of a checkbox, a radio button, a switch | `--color-control-border`          | An opaque line that holds around its own well |
+| The surface is                                                      | Token                                                                              | Drawn as                                    |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------- |
+| The page                                                            | `--color-surface-canvas`                                                           | Near black, tinted blue-gray                |
+| A well: a field, or a passive well cut into its surface             | `--color-surface-sunken`                                                           | A translucent darkening of what holds it    |
+| A card                                                              | `--color-surface-island-glass`                                                     | Three quarters of a veil, frosted           |
+| A passive group inside an island: a fieldset, a description's cell  | `--color-surface-island-subtle`                                                    | An opaque step above the canvas             |
+| An opaque island: the navigation, a dialog, a menu                  | `--color-surface-island-strong`                                                    | An opaque step above that                   |
+| A frosted bar or popover                                            | `--color-surface-glass`                                                            | Three quarters of an opaque island, frosted |
+| What the pointer hovers, on any surface                             | `--color-surface-glass-hover`, or `--color-action-subtle-hover` under colored text | One more veil                               |
+| A neutral action at rest, any track's empty part, a chip not chosen | `--color-action-neutral`                                                           | One veil over what holds it                 |
+| A neutral badge                                                     | `--color-action-neutral-hover`                                                     | A neutral action's veil under the pointer   |
+| A colored action                                                    | `--color-tint-{brand,pressure,signal}`                                             | Its hue's tint, under its ink               |
+| A label: a badge, a tag, a chosen chip                              | `--color-tint-{brand,pressure,signal}-lit`                                         | Its hue's lit tint, under its lit ink       |
+| A mark that is on: a checked box, a switch, a slider's filled part  | `--color-control-on`                                                               | The brand's ink                             |
+| What a person colored, filled under text                            | `--color-tint-custom`, `--color-tint-custom-lit` for a label                       | Its custom tint, under its ink              |
+| The small solid mark of what a person colored                       | `--color-mark-custom`                                                              | The exact color                             |
+| A disabled action                                                   | `--color-action-disabled-surface`                                                  | An inert fill, with no outline and no glow  |
+| An app's lamp                                                       | `--color-lamp-{amber,magenta,blue}`                                                | One of the three hues, never a blend        |
+
+| The line is                                                          | Token                    | Drawn as                                      |
+| -------------------------------------------------------------------- | ------------------------ | --------------------------------------------- |
+| A divider between siblings                                           | `--color-border-divider` | One veil, a hairline wide                     |
+| An outline around a shape with no fill                               | `--color-border-default` | One veil, `--border-width-outline` wide       |
+| The rim of a checkbox, a radio button, a switch, a custom color mark | `--color-control-border` | An opaque line that holds around its own fill |
 
 An outline takes the color its shape fills with under the pointer, so a ghost card's ring floods the card when it
 lights.

@@ -23,12 +23,20 @@ Visible labels, descriptions, adornments, actions, and item renderers accept sni
 
 Prefer children and named snippets over adding presentation-only options. Document a repeated composition as a story before creating another primitive.
 
+A prop earns its place when it changes semantics, intrinsic behavior or state, or a stable visual variant the component owns. Optional content, adornments, actions and arrangement compose from snippets, children and neighboring primitives. Split a component once its props gather presentation toggles, position switches or options that depend on each other: a common composition stays a composition, never one configurable component.
+
+A content region takes text shorthand and a snippet through the same contract, so text, markup, icons and components compose without a workaround. Plain strings stay where the contract needs a stable accessible name or typeahead value, and a collection takes a separate renderer for how its items look.
+
 ## Ownership
 
 - Components own focus, keyboard behavior, state attributes, and token use.
-- Controllers expose state and semantic methods through a typed contract. Instantiate the default factory outside the component, or supply a compatible implementation. Compose controllers by injecting child controllers or deriving views of shared state.
+- Controllers expose state and semantic methods, such as `open`, `close` or `select`, through a typed contract. Instantiate the default factory outside the component, or supply a compatible implementation. Compose controllers by injecting child controllers or deriving views of shared state.
+- A stateful component takes one controller and nothing else for its state: no bindable state props, change callbacks or generic setters beside it.
+- Each component exports its own controller type, even where several alias one state shape, so its API and migration notes stay easy to find.
+- The component asks and the controller decides. A native event that requests a rejected transition still renders the state the controller holds.
+- Every rendered state comes from static values. With fixed props and a fixed-state controller, a story reaches each state with no timer, fetch, play function or user event. Only what the user drives in the DOM, such as focus, the caret, typing in progress and scroll, stays outside. A state a story cannot reach that way is hidden state, and it moves into the controller.
 - Applications own routing, landmarks, page shells, data loading, validation rules, and domain workflows.
-- Visual stories inject fixed-state controllers. Buttons still receive focus and content remains scrollable and selectable, but clicks cannot change the scenario. Live transitions are covered in controller and component tests.
+- Visual stories inject fixed-state controllers. Buttons still receive focus and content remains scrollable and selectable, but clicks cannot change the scenario. Controller tests cover live transitions without rendering, and component tests cover the DOM, accessibility and rejected transitions.
 
 ```ts
 import { type DialogController, createOpenController } from "@a-novel-kit/uikit";

@@ -14,17 +14,9 @@ Composable Svelte components and shared design foundations for A-Novel interface
 
 ![Coverage graph](https://codecov.io/gh/a-novel-kit/uikit/graphs/sunburst.svg)
 
-## What this is
-
-A-Novel UI is the design system of the A-Novel web applications. Its Svelte components start from
-native HTML elements, style themselves with semantic design tokens, and take their content through
-Svelte snippets. The foundations they render with ship as separate packages, which an application
-imports once.
-
-Product workflows and screen-specific components live in the applications that use them. The
-[Storybook](https://a-novel-kit.github.io/uikit/) documents every component and foundation.
-
 ## Installation
+
+The [Storybook](https://a-novel-kit.github.io/uikit/) documents every component and foundation.
 
 The packages are published to GitHub Packages, which needs a `read:packages` token even to read. The
 [developer guide](https://a-novel-kit.github.io/stack/dependencies/node#configure) sets one up. Point
@@ -75,8 +67,7 @@ The brand logos ship from [A-Novel UI assets](https://github.com/a-novel-kit/ui-
 
 A-Novel UI targets [Baseline widely available](https://web.dev/baseline): every web platform feature it
 relies on has worked in all major browsers for at least 30 months. A newer feature, such as anchor
-positioning, is a progressive enhancement behind `@supports`, and a prefixed property, such as
-`-webkit-backdrop-filter`, stays until its standard form is widely available.
+positioning, is a progressive enhancement.
 
 ## Contributing
 

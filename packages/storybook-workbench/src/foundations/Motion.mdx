@@ -1,0 +1,77 @@
+import * as Stories from "./Motion.stories.svelte";
+
+import { Canvas, Meta } from "@a-novel-kit/uikit-storybook";
+
+<Meta of={Stories} />
+
+# Motion & depth
+
+Depth separates raised and temporary content from the page. Raised surfaces stay flat: a hairline ring and a soft
+shadow lift them, and the app's lamp gives the page its volume. Motion confirms a change of state and follows the
+reader's reduced-motion preference.
+
+## Elevation
+
+<Canvas of={Stories.Surfaces} />
+
+| The thing is                                                          | Token               |
+| --------------------------------------------------------------------- | ------------------- |
+| A raised card: flat, held by a hairline ring                          | `--shadow-ring`     |
+| An island on an island: a nested card, a tooltip                      | `--shadow-md`       |
+| A surface that opens over the page: a menu, a list, a dialog, a toast | `--shadow-lg`       |
+| A surface resting at the screen's edge, such as the consent banner    | `--shadow-floating` |
+
+`--shadow-md` and `--shadow-lg` carry the ring. `--shadow-floating` reaches every side, since the offset of
+`--shadow-lg` falls off the screen at its edge.
+
+## The lamp
+
+<Canvas of={Stories.Lamp} />
+
+An application imports `@a-novel-kit/uikit-tokens/canvas.css`, which hangs the lamp (`--gradient-lamp`) on a layer
+fixed behind the page, since iOS ignores a fixed background. The application colors the lamp with `--color-lamp` on
+its root element, such as `--color-lamp-magenta`, and the amber lights an application that sets none. Navigation
+crosses the lamp with `--fill-navigation`, which carries the same light.
+
+## Motion
+
+<Canvas of={Stories.Durations} />
+
+| The thing is                                                  | Token                             |
+| ------------------------------------------------------------- | --------------------------------- |
+| A control changing state: hover, press, check, a list opening | `--motion-state`                  |
+| A surface entering, leaving or resizing: a dialog, the rail   | `--motion-surface`                |
+| A mark that lands in place: a check, a radio button's dot     | `--motion-mark`                   |
+| The beat of a loop: a spinner, a skeleton                     | `--duration-slow`, eased `linear` |
+
+A motion token carries its duration and its easing together, so a transition names what moves and why:
+
+```css
+.option {
+  transition: color var(--motion-state);
+}
+```
+
+Reduced motion sets every duration to zero.
+
+## Layers
+
+| The thing is                               | Token              |
+| ------------------------------------------ | ------------------ |
+| A menu, a list, a tooltip                  | `--layer-dropdown` |
+| A sticky bar, the shell's header           | `--layer-sticky`   |
+| A dialog                                   | `--layer-modal`    |
+| A toast, the consent banner, the skip link | `--layer-toast`    |
+
+Inside one component, a `z-index` of -1, 0 or 1 orders its own layers and needs no token.
+
+## Blur
+
+Every supported browser renders a backdrop blur, and its cost grows with the blurred area: the browser recomputes it
+for every frame drawn above it. A modal `Dialog` therefore blurs the page once, through the root, and its backdrop
+only dims. A frosted surface of the application's own carries `data-frost`, as uikit's cards, sticky bars and toasts
+do, so it drops its blur under a modal dialog:
+
+```html
+<aside class="tool-panel" data-frost>...</aside>
+```

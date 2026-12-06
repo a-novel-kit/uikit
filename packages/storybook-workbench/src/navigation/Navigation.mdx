@@ -1,0 +1,61 @@
+import * as Stories from "./Navigation.stories.svelte";
+
+import { Canvas, Meta } from "@a-novel-kit/uikit-storybook";
+
+import { ArgTypes } from "@storybook/addon-docs/blocks";
+
+<Meta of={Stories} />
+
+# Navigation
+
+Navigation takes the reader from one place to another, and tells them where they are. Wrap a `NavList` in a named
+`nav` landmark. The URLs and the current item belong to the caller.
+
+<Canvas of={Stories.PrimaryNavigation} />
+
+## The rail
+
+Every app shares one [shell](?path=/docs/layout-shell-layout--documentation): a rail on wide screens, a header and a
+fullscreen drawer on narrow ones. The app fills the rail with its own links:
+
+- The links of one group touch, as in most productivity apps.
+- Groups, and the links inside each group, run in order of need: the most needed first, the rarest last.
+- A `Separator`, inset like the links, sets one group apart from the next.
+- The account and the logout sit in separate groups, so a click never lands on the wrong one.
+- The rail's top and bottom groups stay `--space-8` apart.
+- Every link opens in the same tab, links between Agora apps included. A reader who wants another tab asks their
+  browser.
+
+<Canvas of={Stories.GroupedNavigation} />
+
+A link to the page showing that sits outside a `NavList`, such as an account link, carries `aria-current="page"`.
+`Button` then draws it as the current item, as the
+[current page link](?path=/story/components-button--current-page-link) story shows.
+
+## Compact rail
+
+`compact` hides the labels of links that have an icon, and keeps their accessible names. A link without an icon keeps
+its text.
+
+<Canvas of={Stories.CompactNavigation} />
+
+## Route context
+
+`Breadcrumbs` place a page in its hierarchy, and `Pagination` moves through a long list.
+
+<Canvas of={Stories.RouteContext} />
+
+## Tabs
+
+The tab showing reads as the rail's current item: a tinted box, blue text and an indicator.
+
+<Canvas of={Stories.Tabs} />
+
+## Action menu
+
+<Canvas of={Stories.ActionMenu} />
+<Canvas of={Stories.ActionMenuClosed} />
+
+## API
+
+<ArgTypes of={Stories} />
