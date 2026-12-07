@@ -409,7 +409,7 @@ importers:
         specifier: 4.0.1
         version: 4.0.1
       svelte:
-        specifier: ^5.60.1
+        specifier: ^5.60.2
         version: 5.60.2(@typescript-eslint/types@8.74.0)
     devDependencies:
       '@storybook/addon-a11y':
