@@ -104,6 +104,8 @@ fallback, semantic foreground and background pairs, and graphic effects.
   the genre magenta once turned plain red.
 - Set a chroma budget per region: one accent dominates, a second marks only a stable distinction, and most of the
   area stays neutral.
+- Never dull a hue to level it with another. Each family's chroma rises to its own gamut's edge, and its tint and its
+  ink carry its strength. One chroma cap for every hue once washed the whole palette out.
 - Interpolate gradients in OKLCH or Oklab, named in the gradient. Where distant endpoints give a muddy midpoint, add a
   transition stop.
 - Effect tokens, the gradients today, derive from the same palette and scales. They carry no meaning and play no part
