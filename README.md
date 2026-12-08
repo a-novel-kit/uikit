@@ -9,8 +9,9 @@ Composable Svelte components and shared design foundations for A-Novel interface
 
 ![GitHub repo file or directory count](https://img.shields.io/github/directory-file-count/a-novel-kit/uikit)
 ![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/a-novel-kit/uikit)
-[![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/a-novel-kit/uikit/main.yaml)](https://github.com/a-novel-kit/uikit/actions/workflows/main.yaml)
-[![Codecov](https://codecov.io/gh/a-novel-kit/uikit/graph/badge.svg)](https://codecov.io/gh/a-novel-kit/uikit)
+
+![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/a-novel-kit/uikit/main.yaml)
+[![codecov](https://codecov.io/gh/a-novel-kit/uikit/graph/badge.svg)](https://codecov.io/gh/a-novel-kit/uikit)
 
 ![Coverage graph](https://codecov.io/gh/a-novel-kit/uikit/graphs/sunburst.svg)
 

@@ -266,24 +266,25 @@ blue.
 Light comes in steps of one veil (`--color-veil`): the lightest neutral, an eighth strong, over whatever lies behind
 it. Since a veil is translucent, each role below shows on every surface.
 
-| The surface is                                                      | Token                                                                              | Drawn as                                    |
-| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------- |
-| The page                                                            | `--color-surface-canvas`                                                           | Near black, tinted blue-gray                |
-| A well: a field, or a passive well cut into its surface             | `--color-surface-sunken`                                                           | A translucent darkening of what holds it    |
-| A card                                                              | `--color-surface-island-glass`                                                     | Three quarters of a veil, frosted           |
-| A passive group inside an island: a fieldset, a description's cell  | `--color-surface-island-subtle`                                                    | An opaque step above the canvas             |
-| An opaque island: the navigation, a dialog, a menu                  | `--color-surface-island-strong`                                                    | An opaque step above that                   |
-| A frosted bar or popover                                            | `--color-surface-glass`                                                            | Three quarters of an opaque island, frosted |
-| What the pointer hovers, on any surface                             | `--color-surface-glass-hover`, or `--color-action-subtle-hover` under colored text | One more veil                               |
-| A neutral action at rest, any track's empty part, a chip not chosen | `--color-action-neutral`                                                           | One veil over what holds it                 |
-| A neutral badge                                                     | `--color-action-neutral-hover`                                                     | A neutral action's veil under the pointer   |
-| A colored action                                                    | `--color-tint-{brand,pressure,signal}`                                             | Its hue's tint, under its ink               |
-| A label: a badge, a tag, a chosen chip                              | `--color-tint-{brand,pressure,signal}-lit`                                         | Its hue's lit tint, under its lit ink       |
-| A mark that is on: a checked box, a switch, a slider's filled part  | `--color-control-on`                                                               | The brand's ink                             |
-| What a person colored, filled under text                            | `--color-tint-custom`, `--color-tint-custom-lit` for a label                       | Its custom tint, under its ink              |
-| The small solid mark of what a person colored                       | `--color-mark-custom`                                                              | The exact color                             |
-| A disabled action                                                   | `--color-action-disabled-surface`                                                  | An inert fill, with no outline and no glow  |
-| An app's lamp                                                       | `--color-lamp-{amber,magenta,blue}`                                                | One of the three hues, never a blend        |
+| The surface is                                                      | Token                                                                                    | Drawn as                                    |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------- |
+| The page                                                            | `--color-surface-canvas`                                                                 | Near black, tinted blue-gray                |
+| A passive well cut into a surface                                   | `--color-surface-sunken`                                                                 | A translucent darkening of what holds it    |
+| A control's well: a field, a checkbox, a radio button               | `--color-control-surface`, and its `-hover`, `-focus`, `-invalid` and `-disabled` states | A passive well, tinted by its state         |
+| A card                                                              | `--color-surface-island-glass`                                                           | Three quarters of a veil, frosted           |
+| A passive group inside an island: a fieldset, a description's cell  | `--color-surface-island-subtle`                                                          | An opaque step above the canvas             |
+| An opaque island: the navigation, a dialog                          | `--color-surface-island-strong`                                                          | An opaque step above that                   |
+| A frosted bar, popover or menu                                      | `--color-surface-glass`                                                                  | Three quarters of an opaque island, frosted |
+| What the pointer hovers, on any surface                             | `--color-surface-glass-hover`, or `--color-action-subtle-hover` under colored text       | One more veil                               |
+| A neutral action at rest, any track's empty part, a chip not chosen | `--color-action-neutral`                                                                 | One veil over what holds it                 |
+| A neutral badge                                                     | `--color-action-neutral-hover`                                                           | A neutral action's veil under the pointer   |
+| A colored action                                                    | `--color-tint-{brand,pressure,signal}`                                                   | Its hue's tint, under its ink               |
+| A label: a badge, a tag, a chosen chip                              | `--color-tint-{brand,pressure,signal}-lit`                                               | Its hue's lit tint, under its lit ink       |
+| A mark that is on: a checked box, a switch, a slider's filled part  | `--color-control-on`                                                                     | The brand's ink                             |
+| What a person colored, filled under text                            | `--color-tint-custom`, `--color-tint-custom-lit` for a label                             | Its custom tint, under its ink              |
+| The small solid mark of what a person colored                       | `--color-mark-custom`                                                                    | The exact color                             |
+| A disabled action                                                   | `--color-action-disabled-surface`                                                        | An inert fill, with no outline and no glow  |
+| An app's lamp                                                       | `--color-lamp-{amber,magenta,blue}`                                                      | One of the three hues, never a blend        |
 
 | The line is                                                          | Token                    | Drawn as                                      |
 | -------------------------------------------------------------------- | ------------------------ | --------------------------------------------- |

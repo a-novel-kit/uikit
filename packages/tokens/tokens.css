@@ -158,7 +158,7 @@
     var(--color-neutral-3) var(--color-mix-8),
     var(--color-neutral-4)
   );
-  /* An opaque island: the navigation, a dialog, a menu. */
+  /* An opaque island: the navigation, a dialog. */
   --color-surface-island-strong: color-mix(
     in oklab,
     var(--color-neutral-4) var(--color-mix-8),
@@ -172,7 +172,7 @@
     var(--color-neutral-12) calc(var(--color-mix-base) * 1.5),
     transparent
   );
-  /* A frosted bar or popover. */
+  /* A frosted bar, popover or menu. */
   --color-surface-glass: color-mix(
     in oklab,
     var(--color-surface-island-strong) var(--color-mix-12),
