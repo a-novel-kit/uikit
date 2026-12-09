@@ -96,7 +96,9 @@ values.
 
 The font-family tokens map to the faces vendored in [`@a-novel-kit/uikit-fonts`](../fonts). The size
 scale multiplies or divides a `1rem` base by powers of the `1.125` density ratio. Heros exposes
-regular and bold faces, so interface emphasis uses `400` or `700`.
+regular and bold faces, `400` and `700`. The interface's medium, `500` (`--font-weight-medium`), comes from Arimo's
+weight axis under the same family name, and sets small text on a fill, such as a badge, a chip or a tag. The display
+face has no medium.
 
 ## Token contract
 

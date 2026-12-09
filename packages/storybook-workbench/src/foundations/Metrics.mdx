@@ -46,6 +46,9 @@ relationship, never the pixels. A component that owns a relationship already set
 | A page's foot                                                                                                                    | `--space-12`      | 36 px       |
 | A page's sides                                                                                                                   | `--layout-gutter` | 12 to 24 px |
 
+A negative margin only lets a box overhang its row, as a hover box does, or reach over its container's inset, as a
+dialog's scrolling body does.
+
 Sizes keep a 4-pixel grid on the `--size-{N}` steps: control heights, icons, badges, marks, and the reach of
 shadows. A size never takes a `--space-*` token, and a space never takes a size.
 
@@ -142,9 +145,18 @@ shape's radius plus the space between them.
 
 - A card nested in another sits half the parent's radius from its edge and takes the next step down, at any
   depth. The card's other content sits a spacing step further in.
-- Labeled buttons, fields, message boxes and navigation links take `--radius-lg`. An icon-only button or
-  navigation item keeps `--radius-md`, so its small square still reads as square.
 - A list, a toolbar or a toggle group adds its `--space-1` padding to its items' radius.
+- A button inside a field takes the field's radius less its inset.
+
+| The shape is                                                                                                    | Token            |
+| --------------------------------------------------------------------------------------------------------------- | ---------------- |
+| A mark or an inline piece: a badge, a chip, a tag, a checkbox, a flag, a link's focus box                       | `--radius-sm`    |
+| A small square or a row in a list: an icon-only button, a compact navigation item, an option, a tooltip, a cell | `--radius-md`    |
+| A labeled control or a compact island: a button, a field, a navigation link, a message box, a table, a fieldset | `--radius-lg`    |
+| An island or a track: a card, a dialog, a switch, a meter                                                       | `--radius-xl`    |
+| A circle: a radio button, a round avatar, a spinner, a thumb                                                    | `--radius-round` |
+
+An icon-only button keeps `--radius-md`: 12 pixels on a 28-pixel square reads round.
 
 <div className="radius-grid">
   {radiusTokens.map((token) => (
@@ -156,20 +168,28 @@ shape's radius plus the space between them.
 
 ## Control and interaction metrics
 
-| Contract       | Tokens                                                                                                                                                      |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Control height | `--control-height-{sm,md,lg}`, one step taller on touch                                                                                                     |
-| Icon size      | `--icon-size-{sm,md,lg}`: 16, 20 and 24 pixels                                                                                                              |
-| Nested control | `--control-height-nested`, inside a medium field                                                                                                            |
-| Border         | `--border-width-thin`                                                                                                                                       |
-| Focus          | `--focus-ring-{width,offset}` and `--color-focus-ring`                                                                                                      |
-| Motion         | `--motion-state` for a control changing state, `--motion-surface` for a surface that enters, leaves or resizes, `--motion-mark` for a mark landing in place |
-| Disabled state | `--opacity-disabled`                                                                                                                                        |
+A control's size follows its place.
 
-A control's size follows its place. Medium is the default and takes no prop: a field, and the actions of a
-form, a dialog or a toolbar. Small is an action inside a row or beside a title, a tab or an option. Large is
-a page's only action, on a page built around it. An icon is 16 pixels inside a control, beside interface text
-or in a message's mark, 20 beside content, and 24 when it stands alone as the icon of a state.
+| The size is                                                               | Token                                      |
+| ------------------------------------------------------------------------- | ------------------------------------------ |
+| A control's height: the default, a field, a form's or a toolbar's action  | `--control-height-md` (32 px), no prop     |
+| A compact control: an action in a row or beside a title, a tab, an option | `--control-height-sm` (28 px), `size="sm"` |
+| A page's only action, on a page built around it                           | `--control-height-lg` (40 px), `size="lg"` |
+| A control nested inside a medium field, such as a password toggle         | `--control-height-nested`                  |
+| An icon inside a control, beside interface text, or in a message's mark   | `--icon-size-sm` (16 px)                   |
+| An icon beside content, a checkbox, a radio button                        | `--icon-size-md` (20 px)                   |
+| A mark that stands alone, as the icon of a state that replaces content    | `--icon-size-lg` (24 px)                   |
+| Any other mark, picture or track                                          | `--size-{N}`, on the 4-pixel grid          |
 
-The [Button](?path=/docs/components-button--documentation) stories show these tokens on an interactive
-control.
+A coarse pointer adds 4 pixels to every control height. Empty space inside a button reads as bulk, so its padding
+stays tight and its target grows through height alone. Small and medium buttons set their label in the small text
+size. Percentages, viewport units and intrinsic keywords need no token.
+
+| Contract       | Tokens                                                 |
+| -------------- | ------------------------------------------------------ |
+| Border         | `--border-width-thin`, `--border-width-outline`        |
+| Focus          | `--focus-ring-{width,offset}` and `--color-focus-ring` |
+| Disabled state | `--opacity-disabled`                                   |
+
+[Motion & depth](?path=/docs/foundations-motion-depth--documentation) holds the shadows, motion and layers. The
+[Button](?path=/docs/components-button--documentation) stories show these tokens on an interactive control.

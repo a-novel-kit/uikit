@@ -1,0 +1,312 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Designing a change" />
+
+# Designing a change
+
+A material interface change, such as a new flow, a component family or a foundation, starts from the job a person
+must complete. It ends with a rendered contract that a reviewer checks in Storybook. Each step turns evidence into a
+decision someone can trace, so neither a mockup nor implementation convenience decides how the product behaves. Size
+the work to the change: a new variant takes a sentence per step, a new flow takes each step written down.
+
+1. Frame the job: who it is for, what success looks like, and what is still assumed.
+2. Map the task: the shortest path, its states and its recovery.
+3. Reuse first: compose what exists before adding a pattern.
+4. Set a visual thesis: one sentence that the look follows.
+5. Plan foundations as relationships: bases and roles before tokens.
+6. Write the component contract: anatomy, states and behavior.
+7. Review the render: judge the result in the browser.
+
+The design contract records the outcome of every step.
+
+## How to decide
+
+When two constraints conflict, the higher one wins:
+
+1. The explicit brief and the established product contract.
+2. Observed user needs, realistic content and product evidence.
+3. Existing uikit components and patterns.
+4. Normative accessibility and web standards.
+5. Maintained open-source guidance from established organizations.
+6. Aesthetic preference.
+
+Sources rank the same way. A normative standard comes first, then the official documentation of the installed tool
+version, then a maintained open design system with public research and a contribution process, then an
+organization's guidance, then local preference. Record which source informed a decision a reader would not guess,
+and what product constraint kept you from adopting it as it is.
+
+## Frame the job
+
+Write down:
+
+- the primary audience, their situation, and the one job the interface must help them complete;
+- the observable outcome of success, and the cost of failure;
+- the device, input, environment, privacy, latency, localization and content constraints;
+- the facts backed by research or existing behavior, the assumptions still unverified, and the smallest test of each
+  risky assumption.
+
+Use real domain content as early as you can. An invented persona, metric or preference is an assumption, never
+research. When the brief leaves a decision open, make a reversible assumption and label it. Ask when the choice would
+change the product.
+
+### Study references
+
+Screenshots, recordings and admired products are evidence of relationships, never values to copy.
+
+1. Group frames into sequences. Tell a frame that demonstrates a rule from one that compares alternatives or shows a
+   finished result.
+2. Record role, hierarchy, geometry, contrast, boundary, proportion, state, motion and content density before you
+   name a style or sample a value.
+3. Separate the principle from its treatment. A blue button may demonstrate priority while its blue is irrelevant.
+4. Mark each observation retain, adapt or reject against the thesis, the foundations, accessibility and the
+   implementation's constraints.
+5. Rebuild what you retain with uikit's tokens, render it in the target browser, and measure the actual pair.
+
+A capture's colors are uncalibrated, above all from an HDR, wide-gamut, compressed, photographed or color-managed
+source. Compare their order and relationships, and never sample them for production values. A reference lends no
+assets, brand signature or arbitrary measurement. It is art-direction evidence: accessibility and platform behavior
+come from the primary standards.
+
+## Map the task
+
+Describe the shortest successful sequence: entry, comprehension, decision, action, feedback, then recovery or exit.
+Include only the branches that change what the person must understand or do. For every meaningful step, account for:
+
+- first use, return use, loading, empty, partial, stale, success, error, offline, permission-denied and unavailable
+  states;
+- cancellation, undo, retry and recovery for a destructive or expensive action;
+- keyboard and focus movement, touch targets, assistive-technology announcements, and URL and history behavior;
+- long, translated, user-generated, sensitive and malformed content.
+
+The words and the order of every list follow [Content & layout](?path=/docs/guidelines-content-layout--documentation).
+
+## Reuse first
+
+Inventory the product, uikit, the native platform and established interaction patterns before you propose a
+component. Prefer a composition or a documented variant when an existing contract fits. A new shared pattern passes
+five criteria:
+
+| Criterion  | Evidence                                                                     |
+| ---------- | ---------------------------------------------------------------------------- |
+| Useful     | A recurring user or product need calls for it.                               |
+| Unique     | No existing component or composition meets that need cleanly.                |
+| Usable     | Realistic research or evaluation shows people complete the task with it.     |
+| Consistent | It reuses uikit's behavior, language and foundations where those still hold. |
+| Versatile  | Its contract survives the credible contexts that justify sharing it.         |
+
+A product-specific composition stays in its application until repeated evidence earns a shared abstraction. A demo
+or reference application is evidence of needs and behavior, not a component map to copy. uikit owns generic
+foundations, controls and geometry primitives. The application owns route orchestration, product vocabulary,
+workflow composition, navigation landmarks and its final shell. Promote only the part that stays useful once those
+details disappear.
+
+## Set a visual thesis
+
+Write one sentence that ties the product's subject, audience and emotional register to its look. Name one memorable
+signature and two or three anti-goals. Derive imagery, type, structure and motion from the subject's own world. The
+A-Novel thesis, a writer's room at night, lives in [Visual direction](?path=/docs/guidelines-visual-direction--documentation).
+
+Hold the direction to these rules:
+
+- Spend boldness in one place, and keep the field around it disciplined. A chroma budget names the role that may
+  dominate, the role that may support, and the regions that stay neutral.
+- Order boundaries before drawing containers: spacing and alignment, then a tonal or opacity shift, then elevation,
+  then a visible border only where interaction, structure or forced colors need one.
+- Give light a source. One source reads as a place, and several read as decoration. A light colored per product also
+  tells people where they are.
+- Let hierarchy carry meaning. Numbering, charts, badges, cards, glass, gradients, pills and motion each earn their
+  place by communicating something true.
+- Correct for optical weight where geometry looks misaligned, as asymmetric icons and nested marks do. Mathematical
+  centering is the starting point, and each correction stays explicit and rare.
+- Treat words as interface material: plain, specific and active, in the product's voice.
+- Match complexity to the thesis. Maximal work needs orchestration, and minimal work needs exceptional precision in
+  spacing, type and state.
+- Critique the direction against recent work. Replace any choice that would survive unchanged in an unrelated
+  product's brief.
+
+To explore, render two or three directions that differ on one major axis at a time. Label each tradeoff, keep the
+experiments easy to remove, and never publish a rejected direction as a token.
+
+## Plan foundations as relationships
+
+Define compact bases and named ratios before you list tokens. Tokens come in three tiers, so a global adjustment
+edits one base:
+
+1. **Bases and named ratios** hold the scale mathematics. Each step multiplies its base by a plain number in `calc()`,
+   as `--space-4: calc(var(--space-base) * 4)`. A multiplier is never a token.
+2. **Primitive tokens** expose the generated palettes and metric scales to design-system authors.
+3. **Semantic and component tokens** name an intent, which applications and components consume.
+
+The [tokens README](https://github.com/a-novel-kit/uikit/blob/master/packages/tokens/README.md) describes the scale
+model, the palette generator and the token contract check. These rules keep the tiers small and honest:
+
+- Name a semantic token by its role, such as `--color-surface-canvas` or `--color-text-muted`, never by its
+  appearance.
+- Give every step of a public scale one role, written beside its definition in `tokens.css` and in its row of the
+  foundations pages. Remove a step nothing consumes: an unused step is a choice left open. One value takes one name:
+  `--color-surface-overlay` doubled `--color-surface-island-strong` until uikit dropped it.
+- Bind choices that travel together in one token. A text style (`--text-*`) is a `font` shorthand that sets weight,
+  size, line height and family at once, so no element picks them apart.
+- Keep the arithmetic in CSS. The palette is the one generated part, and it changes through the generator's bases.
+- Derive every semantic alpha, overlay and state from the palette with `color-mix()`. A transparent variant mixes a
+  semantic color with `transparent`, never an opaque duplicate with a hand-picked alpha.
+- Make an overlay or interaction token relative to the backdrop it sits on. A hover stays distinct on the canvas, an
+  island, glass, a popover and a dialog, so a backdrop and a control state never share one opaque token.
+- Use `rem` for spacing and type, the line heights that come with each text style, named motion tokens and logical
+  dimensions. Zero and intrinsic keywords take a token only when they are a public design choice.
+- Keep dark the default theme. A theme changes semantic aliases, never component selectors.
+
+For type, space, shape, elevation and motion, define each one's role, base, scale, limits and exceptions, and derive
+spacing, control heights, radii, borders, focus, motion and type from a few bases. Use a ratio ladder rather than one
+proportion everywhere: about 1.125 for type and dense details, about 1.25 to 1.5 for local hierarchy, and the golden
+ratio, about 1.618, for major page or split composition only.
+[Layout & shape](?path=/docs/foundations-layout-shape--documentation) shows uikit's three. Ratios organize priority,
+and they never override content fit, responsive constraints, minimum targets or optical balance.
+
+Color holds five contracts, each testable on its own: hue topology, tone and chroma scaling, output gamut and
+fallback, semantic foreground and background pairs, and graphic effects. A change to one leaves the others as they
+were.
+
+- Define the roles first: agency, emphasis, feedback, surface, text, border, focus, data and decoration. Assign hues
+  after.
+- Choose a deliberate harmony with as few hue families as the product needs. Neutral surfaces stay the field, and
+  chromatic moments follow the hierarchy, within the chroma budget the visual thesis sets.
+- Work in an Oklab-derived model such as OKLCH. Choose absolute or gamut-relative chroma deliberately, inspect every
+  hue after mapping, and record each rare optical correction. Equal parameters do not give equal appearance.
+- Map out-of-gamut colors with a maintained constant-hue perceptual algorithm. Clamping converted RGB channels shifts
+  hue and flattens one family more than another.
+- Emit each palette step as an `oklch()` color, which the browser maps to the display's gamut at paint time. Runtime
+  packages carry no build-time converter.
+- Treat a wide gamut such as Display P3 as progressive enhancement. The sRGB rendering is a first-class result, and a
+  display's capability never changes what a color means.
+- Shape dark neutral ramps with a low-chroma field and a non-linear tone curve, so early surfaces stay dark while upper
+  text steps separate clearly. Shape accent ramps with perceptual, gamut-aware curves that keep the upper steps vivid
+  without turning every step pastel.
+- Darken a color along its ramp. Lowering lightness at the same chroma leaves the gamut and clips to another hue, as
+  the genre magenta once turned plain red.
+- Never dull a hue to level it with another. Each family's chroma rises to its own gamut's edge, and its tint and its
+  ink carry its strength. One chroma cap for every hue once washed the whole palette out.
+- Judge anchors, ramps, mixtures, gradients, native controls and text in the rendered theme. One numeric lightness
+  reads differently by hue and context.
+- Interpolate a gradient in OKLCH or Oklab, named in the gradient. Where distant endpoints give a muddy midpoint, add a
+  transition stop.
+- Effect tokens, the gradients today, derive from the same palette and scales. They never carry text contrast, focus,
+  state or meaning, stay static by default and hold under forced colors. A pulse, sweep or flash needs a
+  reduced-motion alternative before it ships.
+- Measure contrast on the actual foreground and background pairs. A token index, a harmony label or a color-vision
+  simulation measures nothing.
+
+These sources inform the model: [CSS Color 4](https://www.w3.org/TR/css-color-4/) for syntax, interpolation and gamut
+mapping, the [Design Tokens format](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/) for
+token vocabulary, and [Color.js](https://colorjs.io/docs/gamut-mapping.html) for the build-time conversion.
+
+For a borderless composition, decide which groups stay invisible and which become semi-opaque islands, so separation
+holds without a rectangle around every region.
+
+## Write the component contract
+
+Settle the contract beside the draft, before the scope is final. It covers, where they apply:
+
+- purpose, non-goals, anatomy, composition and content ownership;
+- composition points for text, markup, icons and nested components, with a dedicated accessible contract for an
+  icon-only control;
+- variants and sizes, each justified by a distinct need;
+- states: resting, hover, active, focus-visible, disabled, loading, selected, expanded, invalid, empty, error,
+  success, overflow and high contrast;
+- state precedence, so selected, checked, expanded, invalid and disabled stay legible under hover and active input;
+- the native element, accessible name, keyboard model, focus entry and exit, announcements, and pointer and touch
+  behavior;
+- container and viewport behavior, zoom and reflow, long content, localization, right-to-left, reduced motion, forced
+  colors and print;
+- safe defaults, validation timing, protection against destructive actions, and recovery;
+- semantic tokens and public customization points, with no implementation selector exposed.
+
+Start from native HTML. A composite widget starts from the closest
+[WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/) pattern, and any deviation is documented and tested
+with a keyboard and assistive technology. [Composition](?path=/docs/guidelines-composition--documentation) and
+[Accessibility](?path=/docs/guidelines-accessibility--documentation) hold the rules a contract applies.
+
+## Review the render
+
+The rendered page decides, and Storybook is where you review it. Start with the states that judge the draft, and
+complete the state matrix once the scope is approved.
+
+1. Render the foundations and every meaningful state with realistic content. A component family shows its variants,
+   sizes and states in aligned matrices, inside documentation that stays visually inert.
+2. Inspect the exact page at narrow and wide widths, the docs page as well as the canvas. Exercise transient and
+   combined states in the canvas, never from selectors or isolated snapshots: an open menu, a focused dialog, a selected
+   control under the pointer, a loading, invalid or disabled control, icon-and-text content, a long label in a narrow
+   container.
+3. Compare surface-sensitive states on the canvas, on opaque and translucent islands, in popovers and in dialogs.
+4. Use the keyboard alone and follow the focus order. Check zoom and reflow, reduced motion, forced colors and
+   the default dark theme, in proportion to the change.
+5. Measure the rendered contrast and run the automated accessibility checks, then perform the checks automation
+   cannot cover.
+6. Record whether each principle taken from a reference improved comprehension or hierarchy. Remove any effect that
+   only makes the screenshot more decorative.
+
+Approve visual work from the render alone, never from source code, generated values or a screenshot.
+
+## The design contract
+
+The contract records each step's decisions in the smallest form that holds them. While you iterate, it lives beside
+the draft and its stories. Once the direction is agreed, it goes into the planning issue, where specialist decisions
+still open stay under discussion, as the [design stage](https://a-novel-kit.github.io/stack/process/design) of the
+development process describes.
+
+```text
+Outcome and audience
+Evidence and assumptions
+Task flow and recovery
+Content and vocabulary
+Visual thesis, signature, and anti-goals
+Foundation relationships and optical corrections
+Component or pattern contract and state matrix
+Accessibility and responsive behavior
+Rendered validation plan and evidence
+Open risks, owner, and next research step
+```
+
+Keep an alternative only while a real decision remains open. State the recommended direction and why it serves the
+job best.
+
+## Review checklist
+
+- The primary task and its recovery path are clear without styling.
+- A new shared pattern passed the five reuse criteria.
+- Shared abstractions stop at generic behavior and geometry, and application shells and workflows stay in the
+  application.
+- The visual thesis is specific to the product and names its anti-goals.
+- Foundations derive from compact relationships, and each optical exception is documented.
+- Every meaningful state, input mode, content stress and accessibility behavior has an owner.
+- Persistent states keep their meaning under hover, active and focus.
+- Reusable content regions compose text, markup and components without weakening semantics.
+- Storybook renders the contract.
+- Evidence stays apart from assumption, and the next research need is explicit.
+
+## Further reading
+
+Standards are requirements. Design systems are comparative evidence: borrow their reasoning, never their visual
+identity or their code.
+
+| Source                                                                                                                                                                                                              | Read it for                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| [USWDS design principles](https://designsystem.digital.gov/design-principles/)                                                                                                                                      | Framing decisions around real needs, trust, accessibility and continuity.                             |
+| [GOV.UK contribution criteria](https://design-system.service.gov.uk/community/contribution-criteria/)                                                                                                               | The useful, unique, usable, consistent and versatile criteria.                                        |
+| [GOV.UK component development](https://design-system.service.gov.uk/community/develop-a-component-or-pattern/)                                                                                                      | Realistic prototypes, research and accessibility testing before publication.                          |
+| [WCAG 2.2](https://www.w3.org/TR/WCAG22/)                                                                                                                                                                           | The normative minimum. A-Novel targets AA.                                                            |
+| [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)                                                                                                                                                    | Keyboard, state, focus and naming patterns for composite widgets. Guidance, not a library.            |
+| [ARIA in HTML](https://www.w3.org/TR/html-aria/) and the [HTML Living Standard](https://html.spec.whatwg.org/)                                                                                                      | Native semantics, and the roles HTML allows before you add ARIA.                                      |
+| [Xbox guideline 117: visual distractions and motion](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/117)                                                                        | A way to stop moving, blinking or auto-updating decoration around text, and opaque fields to read on. |
+| [Xbox guideline 118: photosensitivity](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/118)                                                                                      | Limits on large, frequent, bright or saturated-red flashes, tested rather than left to a warning.     |
+| [Design Tokens format](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/) and [color module](https://www.w3.org/community/reports/design-tokens/CG-FINAL-color-20251028/)                | The token, group, alias and composite vocabulary, and interoperable OKLCH values.                     |
+| [CSS Color 4](https://www.w3.org/TR/css-color-4/)                                                                                                                                                                   | Color syntax, conversion, interpolation and constant-hue gamut mapping.                               |
+| [OKHSL and OKHSV](https://bottosson.github.io/posts/colorpicker/)                                                                                                                                                   | A saturation-first color model built on Oklab.                                                        |
+| [Color.js gamut mapping](https://colorjs.io/docs/gamut-mapping.html) and [spaces](https://colorjs.io/docs/spaces)                                                                                                   | A maintained implementation of build-time conversion and CSS Color 4 mapping.                         |
+| [Spectrum color fundamentals](https://spectrum.adobe.com/page/color-fundamentals/) and [color system](https://spectrum.adobe.com/page/color-system/)                                                                | Perception- and contrast-driven roles across dark themes.                                             |
+| [Adobe Leonardo](https://github.com/adobe/leonardo)                                                                                                                                                                 | Scales generated from target contrast.                                                                |
+| [Radix Colors scale](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale)                                                                                                              | Explicit background, component, border, solid and text slots.                                         |
+| [Material Color Utilities](https://github.com/material-foundation/material-color-utilities)                                                                                                                         | Tonal palettes for dynamic themes, when a product needs them.                                         |
+| [Primer Primitives](https://github.com/primer/primitives) and [Carbon color](https://carbondesignsystem.com/elements/color/overview/)                                                                               | Mature primitive-to-semantic architectures and dark surface layering.                                 |
+| [Storybook stories](https://storybook.js.org/docs/writing-stories), [docs](https://storybook.js.org/docs/writing-docs) and [accessibility tests](https://storybook.js.org/docs/writing-tests/accessibility-testing) | Making every meaningful state renderable, documented and testable.                                    |
+| [Testing Library guiding principles](https://testing-library.com/docs/guiding-principles/)                                                                                                                          | Phrasing acceptance in what people perceive and operate.                                              |

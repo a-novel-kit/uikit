@@ -3,28 +3,21 @@
 Composable Svelte components and shared design foundations for A-Novel interfaces.
 
 [![X (formerly Twitter) Follow](https://img.shields.io/twitter/follow/agorastoryverse)](https://twitter.com/agorastoryverse)
-[![Discord](https://img.shields.io/discord/1315240114691248138?logo=discord)](https://discord.gg/rp4Qr8cA)
+[![Fluxer](https://img.shields.io/badge/Fluxer-Agora-blue?logo=fluxer)](https://fluxer.gg/zrf7UIAg)
 
 <hr />
 
 ![GitHub repo file or directory count](https://img.shields.io/github/directory-file-count/a-novel-kit/uikit)
 ![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/a-novel-kit/uikit)
-[![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/a-novel-kit/uikit/main.yaml)](https://github.com/a-novel-kit/uikit/actions/workflows/main.yaml)
-[![Codecov](https://codecov.io/gh/a-novel-kit/uikit/graph/badge.svg)](https://codecov.io/gh/a-novel-kit/uikit)
+
+![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/a-novel-kit/uikit/main.yaml)
+[![codecov](https://codecov.io/gh/a-novel-kit/uikit/graph/badge.svg)](https://codecov.io/gh/a-novel-kit/uikit)
 
 ![Coverage graph](https://codecov.io/gh/a-novel-kit/uikit/graphs/sunburst.svg)
 
-## What this is
-
-A-Novel UI is the design system of the A-Novel web applications. Its Svelte components start from
-native HTML elements, style themselves with semantic design tokens, and take their content through
-Svelte snippets. The foundations they render with ship as separate packages, which an application
-imports once.
-
-Product workflows and screen-specific components live in the applications that use them. The
-[Storybook](https://a-novel-kit.github.io/uikit/) documents every component and foundation.
-
 ## Installation
+
+The [Storybook](https://a-novel-kit.github.io/uikit/) documents every component and foundation.
 
 The packages are published to GitHub Packages, which needs a `read:packages` token even to read. The
 [developer guide](https://a-novel-kit.github.io/stack/dependencies/node#configure) sets one up. Point
@@ -75,8 +68,7 @@ The brand logos ship from [A-Novel UI assets](https://github.com/a-novel-kit/ui-
 
 A-Novel UI targets [Baseline widely available](https://web.dev/baseline): every web platform feature it
 relies on has worked in all major browsers for at least 30 months. A newer feature, such as anchor
-positioning, is a progressive enhancement behind `@supports`, and a prefixed property, such as
-`-webkit-backdrop-filter`, stays until its standard form is widely available.
+positioning, is a progressive enhancement.
 
 ## Contributing
 

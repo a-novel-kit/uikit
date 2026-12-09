@@ -11,8 +11,7 @@ import { ArgTypes } from "@storybook/addon-docs/blocks";
 
 Keeps a page's actions in view while its content scrolls under them. The bar is clear glass over a backdrop
 blur: the lamp shines through it, and what passes under it frosts. A bar at the bottom holds actions under the
-thumb, so it darkens to the canvas under its frost, as the navigation does. Like any layout, it draws no line. A
-browser without backdrop blur shows the plain canvas color.
+thumb, so it darkens to the canvas under its frost, as the navigation does. Like any layout, it draws no line.
 
 ## Edges
 
@@ -29,6 +28,11 @@ the bar's content in the column. Set it for a bar as wide as the page. Without i
 wide as its parent:
 
 <ResponsiveStoryPair desktop={Stories.InsideTheColumn} mobile={Stories.InsideTheColumn} meta={Stories} />
+
+A bar of tabs over cards as wide as the column sets three rules of its own, as Account's tab bar does: it overhangs
+the column by the hairline ring (`--border-width-thin`), so a card's ring never shows past it; it spans a phone's whole
+width, its tabs centered while they fit; and it scrolls its overflow without a scrollbar. `StickyBar` itself offers
+only `bleed`.
 
 ## Under an application shell
 

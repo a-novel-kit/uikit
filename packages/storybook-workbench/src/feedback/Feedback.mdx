@@ -8,6 +8,10 @@ import { Canvas, Meta, ResponsiveStoryPair } from "@a-novel-kit/uikit-storybook"
 
 Use the smallest presentation that makes the state and next action clear.
 
+A failure, a refusal or anything the reader must act on renders in a toned feedback component, never as plain text:
+an `Alert` inside a section, an `InlineMessage` beside a control, a `StatusState` when it replaces the page. The tone,
+icon and accent bar carry its meaning at a glance. Plain secondary text stays for neutral descriptions.
+
 ## Inline messages
 
 <Canvas of={Stories.Messages} />
@@ -18,7 +22,9 @@ Use the smallest presentation that makes the state and next action clear.
 
 ## Section messages
 
-Alerts share a tinted surface, a leading status graphic and an accent along the reading-start edge.
+Alerts share a tinted surface, a leading status graphic and an accent along the reading-start edge. The graphic of
+an alert, a toast or a banner sits on the title's line, however many lines follow, so it stays with the title it
+belongs to.
 
 <Canvas of={Stories.SectionMessages} />
 
@@ -30,6 +36,10 @@ compact without a heading competing for attention.
 ## Progress and placeholders
 
 <Canvas of={Stories.ProgressAndLoading} />
+
+A failed read shows no error while the page cannot do without its data. Static data, what a page always shows about
+the visitor, such as their name or settings, keeps its `Skeleton` while the page reads it again until it arrives.
+Dynamic data, such as a paginated list, retries a few times, then shows its error in a toned box.
 
 ## Empty content
 
@@ -62,4 +72,5 @@ announce a planned maintenance.
 For an icon-only `InlineMessage` in a collapsed control area, omit children and supply `aria-label`.
 
 Messages announce updates once; their graphics are decorative. Use `role="presentation"` for static
-content already announced by navigation. Keep loading messages outside the region marked `aria-busy`.
+content already announced by navigation, and `role="note"` for a stored state rather than fresh feedback, such as a
+pending change, so it is not announced again. Keep loading messages outside the region marked `aria-busy`.

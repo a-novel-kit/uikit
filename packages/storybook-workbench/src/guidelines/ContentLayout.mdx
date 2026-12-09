@@ -8,17 +8,74 @@ Write concise interface copy and let content determine the final size of a compo
 
 ## Interface copy
 
+Words are interface material: plain, specific and active.
+
 - Begin action labels with a verb: “Save changes,” “Create project,” “Open preview.”
-- Use sentence case and keep one term for one concept.
+- Use sentence case, and name a control after the outcome people recognize.
+- Keep the control's verb in its confirmation and its feedback.
 - State what happened and what the user can do next in errors.
 - Put irreversible consequences in the confirmation, not only in the button label.
 - Keep placeholders as examples; they do not replace labels.
+- Name the whole, never the options a reader can see, change or pick: “this information”, rather than “your username
+  and picture”. A new option then needs no copy change, and nothing goes stale.
+- Promise only what the service does. When a service hides whether an account exists, the confirmation stays
+  conditional: “If this email is registered, you’ll receive…” A password reset ends on “Log in”, since the reset
+  opens no session.
+- Name a link for where it leads.
+
+### Register
+
+The role of a string sets its grammatical form:
+
+| Role                                                       | Form                             | English                    | French                              |
+| ---------------------------------------------------------- | -------------------------------- | -------------------------- | ----------------------------------- |
+| Text asking the reader to act: instructions, guidance      | Formal imperative                | Choose a new password.     | Choisissez un nouveau mot de passe. |
+| Controls about the reader: sign-up, sign-in, their account | Infinitive in the reader’s voice | Create account             | Créer mon compte                    |
+| Controls that work the interface                           | Infinitive                       | Show password              | Afficher le mot de passe            |
+| Names and outcomes: field labels, section titles, results  | Noun phrase or statement         | Your password was changed. | Votre mot de passe a été modifié.   |
+
+Formal address uses `vous` in French, and the third-person formal form in languages that have one, such as `usted` in
+Spanish. English imperative and infinitive share one form, so a control reads “Log in”, never the noun “Login”.
+
+Controls are buttons, links, accessible names and task tab titles. A control speaks in the reader’s voice only when its
+action is about them: signing up, signing in or out, or their account and its details (`M’inscrire`, `Me connecter`,
+`Changer mon mot de passe`). A control that works the interface keeps the plain form, even on the reader’s data:
+`Afficher le mot de passe`, `Fermer la fenêtre`. Text addressed to the reader names their things as theirs and says who
+acts: `Nous n’avons pas pu vérifier votre session.`, never `Impossible de vérifier la session.` Stories follow the same
+register.
+
+### Vocabulary
+
+Each concept keeps one term in every A-Novel app:
+
+| Concept                      | English         | French                       |
+| ---------------------------- | --------------- | ---------------------------- |
+| Opening and ending a session | log in, log out | se connecter, se déconnecter |
+| A user's address             | email address   | courriel                     |
+| The waitlist                 | invitation list | liste d’invitation           |
+| A one-time email URL         | link            | lien                         |
+
+### Punctuation
+
+Both languages use the typographic apostrophe (’) and the ellipsis character (…) on pending labels. French puts a
+narrow no-break space before `?`, `!` and `;`, and no space before `:`. The colon rule departs from standard French
+typography by product ruling, and uikit's catalog test fails on a space before a French colon.
+
+## List order
+
+Order every static list, such as tabs, a menu, navigation links or a settings page, by how much people need each
+entry: the most needed first, where the eye and the thumb land, and the rarest last. Entries of one kind stay
+together, and each group stands apart from the next. Account's tabs read My information, Privacy, Preferences, Devices
+for that reason.
 
 ## Responsive composition
 
 Use logical properties and fluid primitives. Prefer wrapping, reflow, and scrolling over truncating required content. Set a maximum height on long menus, and preserve the focused or selected option while scrolling.
 
 Components must tolerate longer labels, right-to-left direction, 200% text zoom, and a narrow container. Density changes spacing and control height; it must not remove labels, focus indicators, or targets.
+
+A breakpoint changes geometry, never a control's identity. Text, surfaces, opacity, type and interaction states stay the
+same on every width, unless the product contract asks for a difference.
 
 ## Page anatomy
 
@@ -27,7 +84,8 @@ A page reads as sections, each a `Section`: a title, an optional explanation and
 - The title sits on the surface that holds the section, never inside the card that follows. A page's sections title
   on the canvas, and a section inside a card titles on that card.
 - A card holds the section's content. Several things of one kind sit as sibling cards under one title.
-- A card names itself only as an item of a collection, such as a project or one way to sign in.
+- A card names itself only as an item of a collection, such as a project or one way to sign in, through a `Section`
+  inside it, one heading level down.
 - A dialog titles itself, since nothing outside it can.
 - Rows that share a card part with a `Separator` or `--color-border-divider`.
 - Sections sit `--space-8` apart, and a title `--space-4` above its content.
@@ -37,6 +95,17 @@ A page reads as sections, each a `Section`: a title, an optional explanation and
   <Card>...</Card>
 </Section>
 ```
+
+A section's heading always comes from `Section`. Four Account tabs once wrote theirs by hand, and their titles sat
+inside the card on two and outside on two, over three styles of explanation.
+
+## Collections
+
+Each item of a collection, such as a project, is a ghost card (`Card surface="ghost"`), so the list reads as the page
+until the pointer or the keyboard's focus lights one card. The cards run down one column before the next, each as tall
+as it needs, never aligned across columns. A card stops at the long readable measure (`--layout-readable-measure-long`)
+plus its padding, and the columns center on a screen wider than they need. The
+[ghost cards](?path=/story/layout-primitives--ghost-cards) story shows a collection.
 
 ## Visual hierarchy
 

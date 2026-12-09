@@ -14,15 +14,7 @@
   const { Story } = defineMeta({
     title: "Navigation/Patterns",
     component: NavList,
-    tags: ["autodocs"],
-    parameters: {
-      docs: {
-        description: {
-          component:
-            "Wrap NavList in a named nav landmark. Compact mode hides icon labels visually while preserving accessible names; text-only destinations stay visible. URLs and current state belong to the caller.",
-        },
-      },
-    },
+    tags: ["!autodocs"],
   });
 </script>
 
@@ -53,7 +45,6 @@
   </div>
 </Story>
 
-<!-- Links of one group touch; a Separator, inset like the links, sets the next group apart. -->
 <Story name="Grouped navigation" asChild>
   <nav aria-label="Workspace" class="nav-demo grouped-demo">
     <NavList
