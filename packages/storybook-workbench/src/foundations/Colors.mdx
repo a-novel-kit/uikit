@@ -286,11 +286,15 @@ it. Since a veil is translucent, each role below shows on every surface.
 | A disabled action                                                   | `--color-action-disabled-surface`                                                        | An inert fill, with no outline and no glow  |
 | An app's lamp                                                       | `--color-lamp-{amber,magenta,blue}`                                                      | One of the three hues, never a blend        |
 
-| The line is                                                          | Token                    | Drawn as                                      |
-| -------------------------------------------------------------------- | ------------------------ | --------------------------------------------- |
-| A divider between siblings                                           | `--color-border-divider` | One veil, a hairline wide                     |
-| An outline around a shape with no fill                               | `--color-border-default` | One veil, `--border-width-outline` wide       |
-| The rim of a checkbox, a radio button, a switch, a custom color mark | `--color-control-border` | An opaque line that holds around its own fill |
+| The line is                                                                     | Token                          | Drawn as                                                      |
+| ------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------- |
+| A divider between siblings                                                      | `--color-border-divider`       | One veil, a hairline wide                                     |
+| An outline around a shape with no fill                                          | `--color-border-default`       | One veil, `--border-width-outline` wide                       |
+| An outline under the pointer, or chosen                                         | `--color-border-strong`        | The ramp's eighth neutral, opaque                             |
+| The brand line, such as a quotation's                                           | `--color-border-selected`      | The brand's base color                                        |
+| A field's line                                                                  | `--color-field-border`         | A ghost card's ring outside an island, transparent inside one |
+| A focused control's line                                                        | `--color-control-border-focus` | The brand's base color                                        |
+| The rim of a checkbox, a radio button, a switch, an avatar, a custom color mark | `--color-control-border`       | An opaque line that holds around its own fill                 |
 
 An outline takes the color its shape fills with under the pointer, so a ghost card's ring floods the card when it
 lights.

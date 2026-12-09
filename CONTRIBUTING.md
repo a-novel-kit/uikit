@@ -60,60 +60,10 @@ uikit barrel, and dry-runs the publish.
 
 ## Token architecture
 
-The tokens come in three tiers:
-
-1. **Bases and named ratios** hold the scale mathematics. Each step multiplies its base by a plain number in `calc()`,
-   as `--space-4: calc(var(--space-base) * 4)`. A multiplier is never a token.
-2. **Primitive tokens** expose the generated palettes and metric scales to design-system authors.
-3. **Semantic and component tokens** name an intent, which applications and components consume.
-
-The [tokens README](./packages/tokens/README.md) describes the scale model, the palette generator and the token
-contract check. These rules keep the tiers small and honest:
-
-- Derive spacing, control heights, radii, borders, focus, motion and type from a few bases. Named density, emphasis
-  and major ratios apply where they fit, never the golden ratio on every dimension.
-- Name a semantic token by its role, such as `--color-surface-canvas` or `--color-text-muted`, never by its
-  appearance.
-- Give every step of a public scale one role, written beside its definition in `tokens.css` and in its row of the
-  Storybook foundations. Remove a step nothing consumes: an unused step is a choice left open. One value takes one
-  name: `--color-surface-overlay` doubled `--color-surface-island-strong` until uikit dropped it.
-- Bind choices that travel together in one token. A text style (`--text-*`) is a `font` shorthand that sets weight,
-  size, line height and family at once, so no element picks them apart.
-- Keep the arithmetic in CSS. The palette is the one generated part, and it changes through the generator's bases.
-- Derive every semantic alpha, overlay and state from the palette with `color-mix()`. A transparent variant mixes a
-  semantic color with `transparent`, never an opaque duplicate with a hand-picked alpha.
-- Make an overlay or interaction token relative to the backdrop it sits on. A hover stays distinct on the canvas, an
-  island, glass, a popover and a dialog, so a backdrop and a control state never share one opaque token.
-- Use `rem` for spacing and type, the line heights that come with each text style, named motion tokens and logical
-  dimensions. Zero and intrinsic keywords take a token only when they are a public design choice.
-- Keep dark the default theme. A theme changes semantic aliases, never component selectors.
-
-Color holds five contracts, each testable on its own: hue topology, tone and chroma scaling, output gamut and
-fallback, semantic foreground and background pairs, and graphic effects.
-
-- Work in an Oklab-derived model such as OKLCH. Choose absolute or gamut-relative chroma deliberately, inspect every
-  hue after mapping, and record each rare optical correction. Equal parameters do not give equal appearance.
-- Map out-of-gamut colors with a maintained constant-hue perceptual algorithm. Clamping converted RGB channels shifts
-  hue and flattens one family more than another.
-- Emit each palette step as an `oklch()` color, which the browser maps to the display's gamut at paint time. Runtime
-  packages carry no build-time converter, and sRGB and Display P3 renderings keep the same meaning.
-- Shape dark neutral ramps with a low-chroma field and a non-linear tone curve, so early surfaces stay dark while upper
-  text steps separate clearly. Shape accent ramps with perceptual, gamut-aware curves that keep the upper steps vivid
-  without turning every step pastel.
-- Darken a color along its ramp. Lowering lightness at the same chroma leaves the gamut and clips to another hue, as
-  the genre magenta once turned plain red.
-- Set a chroma budget per region: one accent dominates, a second marks only a stable distinction, and most of the
-  area stays neutral.
-- Never dull a hue to level it with another. Each family's chroma rises to its own gamut's edge, and its tint and its
-  ink carry its strength. One chroma cap for every hue once washed the whole palette out.
-- Interpolate gradients in OKLCH or Oklab, named in the gradient. Where distant endpoints give a muddy midpoint, add a
-  transition stop.
-- Effect tokens, the gradients today, derive from the same palette and scales. They carry no meaning and play no part
-  in text contrast, stay static by default, and hold under reduced motion and forced colors.
-
-These sources inform the model: [CSS Color 4](https://www.w3.org/TR/css-color-4/) for syntax, interpolation and gamut
-mapping, the [Design Tokens format](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/) for
-token vocabulary, and [Color.js](https://colorjs.io/docs/gamut-mapping.html) for the build-time conversion.
+The token tiers, the rules that keep them small and honest, and the color model are in
+[Designing a change](https://a-novel-kit.github.io/uikit/?path=/docs/guidelines-designing-a-change--documentation),
+under Plan foundations as relationships. The [tokens README](./packages/tokens/README.md) describes the scale model,
+the palette generator and the token contract check.
 
 ## Component contracts
 
@@ -138,8 +88,9 @@ expanded, invalid, loading, disabled) outrank the transient hover and press, whi
 resets a native control's appearance restores focus-visible, disabled, invalid, autofill, forced-colors and platform
 input behavior itself.
 
-A boundary takes the lightest form that holds: composition and gap first, then a surface or opacity shift, then
-elevation, then a border where interaction, structure or forced colors need one. Layout primitives stay generic
+A boundary takes the lightest form that holds, in the order
+[Designing a change](https://a-novel-kit.github.io/uikit/?path=/docs/guidelines-designing-a-change--documentation)
+sets under Set a visual thesis. Layout primitives stay generic
 geometry. Landmarks, navigation models, routes, product labels, workflow steps and final shells belong to the
 application.
 
@@ -172,12 +123,9 @@ A change moves in this order:
 3. Add behavior tests and the complete matrix of story states.
 4. Update the component or foundation page.
 5. Run every gate below.
-6. Inspect the rendered change in Storybook at narrow and wide widths, with the keyboard alone, under reduced motion,
-   and in the contrast settings that apply.
-
-Inspect combined and transient states in the canvas, never from selectors or isolated snapshots: selected and
-hovered, focused, open, loading, invalid, disabled, a long label and a narrow container. A visual contract is
-approved from the render, never from source.
+6. Review the render in Storybook, as
+   [Designing a change](https://a-novel-kit.github.io/uikit/?path=/docs/guidelines-designing-a-change--documentation)
+   describes under Review the render.
 
 Before handing off, format the repository and run every gate CI runs:
 
@@ -273,7 +221,8 @@ no private environment data.
 - Text takes a `--text-*` style with its role's color, and each space, size, radius, shadow and duration is the one its
   foundations row gives.
 - A new or removed token changes its foundations row and its comment in `tokens.css`.
-- Every line is the divider or the outline token, and a surface that holds controls carries `data-island`. A section's
+- Every line takes its role's token from the Color system's line table, and a surface that holds controls carries
+  `data-island`. A section's
   title comes from `Section`, outside its cards.
 - Nothing glows, and gradients avoid muddy midpoints.
 - Semantic names survive a palette or density change, and translucent interaction layers stay distinct on every

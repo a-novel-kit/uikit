@@ -37,12 +37,12 @@ crosses the lamp with `--fill-navigation`, which carries the same light.
 
 <Canvas of={Stories.Durations} />
 
-| The thing is                                                  | Token                             |
-| ------------------------------------------------------------- | --------------------------------- |
-| A control changing state: hover, press, check, a list opening | `--motion-state`                  |
-| A surface entering, leaving or resizing: a dialog, the rail   | `--motion-surface`                |
-| A mark that lands in place: a check, a radio button's dot     | `--motion-mark`                   |
-| The beat of a loop: a spinner, a skeleton                     | `--duration-slow`, eased `linear` |
+| The thing is                                                  | Token                                                 |
+| ------------------------------------------------------------- | ----------------------------------------------------- |
+| A control changing state: hover, press, check, a list opening | `--motion-state`                                      |
+| A surface entering, leaving or resizing: a dialog, the rail   | `--motion-surface`                                    |
+| A mark that lands in place: a check, a radio button's dot     | `--motion-mark`                                       |
+| The beat of a loop: a spinner, a skeleton                     | `--duration-slow` or a multiple of it, eased `linear` |
 
 A motion token carries its duration and its easing together, so a transition names what moves and why:
 

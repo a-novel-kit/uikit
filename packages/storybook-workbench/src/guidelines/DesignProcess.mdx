@@ -111,7 +111,7 @@ Hold the direction to these rules:
 - Spend boldness in one place, and keep the field around it disciplined. A chroma budget names the role that may
   dominate, the role that may support, and the regions that stay neutral.
 - Order boundaries before drawing containers: spacing and alignment, then a tonal or opacity shift, then elevation,
-  then a visible border only when the boundary itself means something.
+  then a visible border only where interaction, structure or forced colors need one.
 - Give light a source. One source reads as a place, and several read as decoration. A light colored per product also
   tells people where they are.
 - Let hierarchy carry meaning. Numbering, charts, badges, cards, glass, gradients, pills and motion each earn their
@@ -129,39 +129,79 @@ experiments easy to remove, and never publish a rejected direction as a token.
 
 ## Plan foundations as relationships
 
-Define compact bases and named ratios before you list tokens. Primitive values, semantic roles and component
-contracts stay separate layers, so a global adjustment edits one base. The
-[token architecture](https://github.com/a-novel-kit/uikit/blob/master/CONTRIBUTING.md#token-architecture) shows how
-uikit implements them.
+Define compact bases and named ratios before you list tokens. Tokens come in three tiers, so a global adjustment
+edits one base:
 
-For color:
+1. **Bases and named ratios** hold the scale mathematics. Each step multiplies its base by a plain number in `calc()`,
+   as `--space-4: calc(var(--space-base) * 4)`. A multiplier is never a token.
+2. **Primitive tokens** expose the generated palettes and metric scales to design-system authors.
+3. **Semantic and component tokens** name an intent, which applications and components consume.
+
+The [tokens README](https://github.com/a-novel-kit/uikit/blob/master/packages/tokens/README.md) describes the scale
+model, the palette generator and the token contract check. These rules keep the tiers small and honest:
+
+- Name a semantic token by its role, such as `--color-surface-canvas` or `--color-text-muted`, never by its
+  appearance.
+- Give every step of a public scale one role, written beside its definition in `tokens.css` and in its row of the
+  foundations pages. Remove a step nothing consumes: an unused step is a choice left open. One value takes one name:
+  `--color-surface-overlay` doubled `--color-surface-island-strong` until uikit dropped it.
+- Bind choices that travel together in one token. A text style (`--text-*`) is a `font` shorthand that sets weight,
+  size, line height and family at once, so no element picks them apart.
+- Keep the arithmetic in CSS. The palette is the one generated part, and it changes through the generator's bases.
+- Derive every semantic alpha, overlay and state from the palette with `color-mix()`. A transparent variant mixes a
+  semantic color with `transparent`, never an opaque duplicate with a hand-picked alpha.
+- Make an overlay or interaction token relative to the backdrop it sits on. A hover stays distinct on the canvas, an
+  island, glass, a popover and a dialog, so a backdrop and a control state never share one opaque token.
+- Use `rem` for spacing and type, the line heights that come with each text style, named motion tokens and logical
+  dimensions. Zero and intrinsic keywords take a token only when they are a public design choice.
+- Keep dark the default theme. A theme changes semantic aliases, never component selectors.
+
+For type, space, shape, elevation and motion, define each one's role, base, scale, limits and exceptions, and derive
+spacing, control heights, radii, borders, focus, motion and type from a few bases. Use a ratio ladder rather than one
+proportion everywhere: about 1.125 for type and dense details, about 1.25 to 1.5 for local hierarchy, and the golden
+ratio, about 1.618, for major page or split composition only.
+[Layout & shape](?path=/docs/foundations-layout-shape--documentation) shows uikit's three. Ratios organize priority,
+and they never override content fit, responsive constraints, minimum targets or optical balance.
+
+Color holds five contracts, each testable on its own: hue topology, tone and chroma scaling, output gamut and
+fallback, semantic foreground and background pairs, and graphic effects. A change to one leaves the others as they
+were.
 
 - Define the roles first: agency, emphasis, feedback, surface, text, border, focus, data and decoration. Assign hues
   after.
 - Choose a deliberate harmony with as few hue families as the product needs. Neutral surfaces stay the field, and
-  chromatic moments follow the hierarchy.
-- Plan hue topology, tone and chroma scaling, output gamut and fallback, semantic pair contrast, and graphic effects
-  as separate contracts. A change to one leaves the others as they were.
-- Work in a perceptual color space, and choose absolute or gamut-relative chroma deliberately. Equal parameters do not
-  give equal rendered energy.
+  chromatic moments follow the hierarchy, within the chroma budget the visual thesis sets.
+- Work in an Oklab-derived model such as OKLCH. Choose absolute or gamut-relative chroma deliberately, inspect every
+  hue after mapping, and record each rare optical correction. Equal parameters do not give equal appearance.
+- Map out-of-gamut colors with a maintained constant-hue perceptual algorithm. Clamping converted RGB channels shifts
+  hue and flattens one family more than another.
+- Emit each palette step as an `oklch()` color, which the browser maps to the display's gamut at paint time. Runtime
+  packages carry no build-time converter.
 - Treat a wide gamut such as Display P3 as progressive enhancement. The sRGB rendering is a first-class result, and a
   display's capability never changes what a color means.
+- Shape dark neutral ramps with a low-chroma field and a non-linear tone curve, so early surfaces stay dark while upper
+  text steps separate clearly. Shape accent ramps with perceptual, gamut-aware curves that keep the upper steps vivid
+  without turning every step pastel.
+- Darken a color along its ramp. Lowering lightness at the same chroma leaves the gamut and clips to another hue, as
+  the genre magenta once turned plain red.
+- Never dull a hue to level it with another. Each family's chroma rises to its own gamut's edge, and its tint and its
+  ink carry its strength. One chroma cap for every hue once washed the whole palette out.
 - Judge anchors, ramps, mixtures, gradients, native controls and text in the rendered theme. One numeric lightness
   reads differently by hue and context.
-- Keep decorative effects static. They never carry text contrast, focus, state or meaning, and a pulse, sweep or flash
-  needs a reduced-motion alternative before it ships.
+- Interpolate a gradient in OKLCH or Oklab, named in the gradient. Where distant endpoints give a muddy midpoint, add a
+  transition stop.
+- Effect tokens, the gradients today, derive from the same palette and scales. They never carry text contrast, focus,
+  state or meaning, stay static by default and hold under forced colors. A pulse, sweep or flash needs a
+  reduced-motion alternative before it ships.
 - Measure contrast on the actual foreground and background pairs. A token index, a harmony label or a color-vision
   simulation measures nothing.
 
-For type, space, shape, elevation and motion, define each one's role, base, scale, limits and exceptions. Use a ratio
-ladder rather than one proportion everywhere: about 1.125 for type and dense details, about 1.25 to 1.5 for local
-hierarchy, and the golden ratio, about 1.618, for major page or split composition only.
-[Layout & shape](?path=/docs/foundations-layout-shape--documentation) shows uikit's three. Ratios organize priority,
-and they never override content fit, responsive constraints, minimum targets or optical balance.
+These sources inform the model: [CSS Color 4](https://www.w3.org/TR/css-color-4/) for syntax, interpolation and gamut
+mapping, the [Design Tokens format](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/) for
+token vocabulary, and [Color.js](https://colorjs.io/docs/gamut-mapping.html) for the build-time conversion.
 
 For a borderless composition, decide which groups stay invisible and which become semi-opaque islands, so separation
-holds without a rectangle around every region. A gradient between distant hues names its interpolation space and its
-route, with a transition stop where the direct midpoint turns muddy.
+holds without a rectangle around every region.
 
 ## Write the component contract
 
@@ -194,10 +234,12 @@ complete the state matrix once the scope is approved.
 1. Render the foundations and every meaningful state with realistic content. A component family shows its variants,
    sizes and states in aligned matrices, inside documentation that stays visually inert.
 2. Inspect the exact page at narrow and wide widths, the docs page as well as the canvas. Exercise transient and
-   combined states: an open menu, a focused dialog, a selected control under the pointer, icon-and-text content.
+   combined states in the canvas, never from selectors or isolated snapshots: an open menu, a focused dialog, a selected
+   control under the pointer, a loading, invalid or disabled control, icon-and-text content, a long label in a narrow
+   container.
 3. Compare surface-sensitive states on the canvas, on opaque and translucent islands, in popovers and in dialogs.
-4. Use the keyboard alone and follow the focus order. Check zoom and reflow, reduced motion, forced colors, long
-   content and the default dark theme, in proportion to the change.
+4. Use the keyboard alone and follow the focus order. Check zoom and reflow, reduced motion, forced colors and
+   the default dark theme, in proportion to the change.
 5. Measure the rendered contrast and run the automated accessibility checks, then perform the checks automation
    cannot cover.
 6. Record whether each principle taken from a reference improved comprehension or hierarchy. Remove any effect that

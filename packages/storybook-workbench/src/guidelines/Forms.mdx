@@ -11,7 +11,8 @@ field, and [Form actions](?path=/docs/forms-form-actions--documentation) the row
 ## Where a form sits
 
 Every form sits on an island, a `Card` or a `Dialog`, never on the page canvas. On an island its fields read as one
-group. On the canvas they read as scattered rings.
+group. On the canvas they read as scattered rings. A lone field that acts on the page around it, such as a search in
+a sticky bar, is the one field outside an island.
 
 A short form sits in a compact dialog (`Dialog size="sm"`).
 
@@ -35,7 +36,8 @@ A short form sits in a compact dialog (`Dialog size="sm"`).
 - **A field's list continues the field.** An open select or combobox list reads as its focused field, extended: the
   field's focus outline and ring over the shadow that lifts it, and the focused well's color over a backdrop blur. It
   dims what it blurs, so a bright action behind it does not clash with its options. A select keeps its focused look
-  while its list shows, even after a tap that focused nothing. The list touches the field's focus ring without
+  while its list shows, tied to its open state rather than to focus, since a tap or a click opens it without showing
+  focus. The list touches the field's focus ring without
   covering it, and fades in as it drops a little from the field.
 - **A long choice searches.** A chip list too long to scan, such as Studio's genres, opens its well with a search and
   gathers its chips in titled sections. On a narrow screen the form keeps only the choice, and a tap opens the search

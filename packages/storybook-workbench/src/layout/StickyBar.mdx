@@ -29,9 +29,10 @@ wide as its parent:
 
 <ResponsiveStoryPair desktop={Stories.InsideTheColumn} mobile={Stories.InsideTheColumn} meta={Stories} />
 
-A bar of tabs over cards as wide as the column overhangs the column by the hairline ring (`--border-width-thin`) on
-each side, so a card's ring never shows past the bar's edges. On a phone it spans the whole width, and its tabs center
-while they fit. A finger or a wheel scrolls its overflow, so it shows no scrollbar.
+A bar of tabs over cards as wide as the column sets three rules of its own, as Account's tab bar does: it overhangs
+the column by the hairline ring (`--border-width-thin`), so a card's ring never shows past it; it spans a phone's whole
+width, its tabs centered while they fit; and it scrolls its overflow without a scrollbar. `StickyBar` itself offers
+only `bleed`.
 
 ## Under an application shell
 
