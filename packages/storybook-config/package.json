@@ -70,11 +70,11 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "@storybook/addon-a11y": "^11.0.2",
-    "@storybook/addon-docs": "^11.0.2",
-    "@storybook/addon-vitest": "^11.0.2",
+    "@storybook/addon-a11y": "^11.0.3",
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/addon-vitest": "^11.0.3",
     "react": "^19.3.1",
-    "storybook": "^11.0.2",
+    "storybook": "^11.0.3",
     "svelte": "^5.60.2"
   },
   "publishConfig": {
