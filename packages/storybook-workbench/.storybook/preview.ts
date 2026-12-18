@@ -25,28 +25,6 @@ const preview: Preview = {
       props: { locale: context.globals.locale === "fr" ? "fr" : "en" },
     }),
   ],
-  parameters: {
-    options: {
-      storySort: {
-        order: [
-          "Overview",
-          "Foundations",
-          ["Color system", "Layout & shape", "Typography", "Brand images", "Motion & depth"],
-          "Components",
-          ["Catalog", "Button", "Action controls"],
-          "Layout",
-          "Forms",
-          "Navigation",
-          "Data display",
-          "Feedback",
-          "Overlays",
-          "Icons",
-          "Guidelines",
-          ["Composition", "Accessibility", "Content & layout"],
-        ],
-      },
-    },
-  },
 };
 
 export default preview;
