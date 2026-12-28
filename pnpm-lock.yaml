@@ -376,14 +376,14 @@ importers:
   packages/fonts:
     devDependencies:
       '@fontsource-variable/arimo':
-        specifier: ^5.2.5
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.1
       '@fontsource-variable/jetbrains-mono':
-        specifier: ^5.2.5
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.1
       '@fontsource-variable/lora':
-        specifier: ^5.2.5
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.1
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -880,14 +880,14 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fontsource-variable/arimo@5.3.1':
-    resolution: {integrity: sha512-B6yuqoqN50QPFXnKjx1SuaBwis1DjO2FQIvGfXUGADIz18qVufL1+9UeXckYQBwwD47VkcWFNujNVRNWgkjCQA==}
+  '@fontsource-variable/arimo@6.0.1':
+    resolution: {integrity: sha512-7SeN7YpwSKfAOONu2katw2UcGQdtK7VGHchTCOaG/yDxmR54qAMEkjE0vx/bx1m8ekQxqOPwzT3QJAhTMn47wQ==}
 
-  '@fontsource-variable/jetbrains-mono@5.3.1':
-    resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
+  '@fontsource-variable/jetbrains-mono@6.0.1':
+    resolution: {integrity: sha512-pEUszzkFWBr/FrxImOcZTdfCiTFD1iZZzgQUfz78UpTJdCBpvJvixxseHjzBzlwPRW31JtKlJ8xT7jCurnUqOg==}
 
-  '@fontsource-variable/lora@5.3.1':
-    resolution: {integrity: sha512-kXjw7bJFMe0PThUQpjXZM7L5kX032oawElrlALrzLUSae7nVD3h0UDxDPjJXU/Cq5ZllGt04lrlIuSLdwk+KfQ==}
+  '@fontsource-variable/lora@6.0.1':
+    resolution: {integrity: sha512-1fPtwynkNqGzY6aM5zlGQxA+akDED07+AdyQw49XWrSuk9Zt13AcLop6Y1PovZaygMz8p69xfboiveoglqFsvQ==}
 
   '@formatjs/icu-messageformat-parser@3.5.23':
     resolution: {integrity: sha512-iB1fYfhtSGd8uH9A8b1m01Ujcv6QtQnJasefP3jPApmz72L/zNipzf3BdoinTMd1xuviVChjUJWL60iTwjUQ+w==}
@@ -3419,11 +3419,11 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@fontsource-variable/arimo@5.3.1': {}
+  '@fontsource-variable/arimo@6.0.1': {}
 
-  '@fontsource-variable/jetbrains-mono@5.3.1': {}
+  '@fontsource-variable/jetbrains-mono@6.0.1': {}
 
-  '@fontsource-variable/lora@5.3.1': {}
+  '@fontsource-variable/lora@6.0.1': {}
 
   '@formatjs/icu-messageformat-parser@3.5.23':
     dependencies:
