@@ -75,7 +75,7 @@
     "@storybook/addon-vitest": "^11.1.2",
     "react": "^19.3.1",
     "storybook": "^11.1.2",
-    "svelte": "^5.63.0"
+    "svelte": "^5.63.1"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
