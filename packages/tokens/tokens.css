@@ -406,6 +406,8 @@
       currentColor 85%
     )
     center / calc(100% + var(--size-3)) calc(100% + var(--size-3)) no-repeat no-clip;
+  /* The transparent outer shadow lets the focus ring fade in as the inset fades out. */
+  --shadow-field-edge: 0 0 transparent, inset 0 0 var(--border-width-field) var(--color-field-border);
   /* A focus ring is a line drawn around its control. */
   --shadow-focus-ring: 0 0 0 var(--border-width-strong)
     color-mix(in oklab, var(--color-focus-ring) var(--color-mix-5), transparent);
@@ -543,6 +545,7 @@
    still follows what holds it. */
 [data-island] > * {
   --color-field-border: transparent;
+  --shadow-field-edge: none;
   --border-width-outline: var(--border-width-thin);
   --color-action-disabled-surface: var(--color-control-surface);
 }

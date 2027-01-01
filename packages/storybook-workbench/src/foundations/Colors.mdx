@@ -335,6 +335,10 @@ Fields and their open lists keep one hairline (`--border-width-field`) across st
 border needs at least 3:1 contrast against its surroundings, including at the peak of each lamp. On an island,
 the well supplies the resting surface. Focus and error colors use the reserved border without shifting content.
 
+Below 2× pixel density, `Well` softens the inside of a resting canvas border with `--shadow-field-edge`.
+The 1 px border still defines the shape. Keep the text, icons and focus ring sharp. Check the corners at
+native size and at 2× before adjusting the radius or weight.
+
 Ghost cards and neutral outline buttons use `--border-width-outline`. It doubles on the canvas and returns to a hairline
 inside an island. Colored outline buttons keep a hairline on both surfaces. A disabled action uses half a veil on the canvas and a field's well inside an island.
 Every kit island sets this context for its content. Give a custom island the same context with `data-island`.

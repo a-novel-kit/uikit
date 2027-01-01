@@ -175,6 +175,7 @@ describe("a field's border", () => {
     const css = await settledStyle(outline(control));
     expect(css.borderTopColor).toBe(resolveColor("var(--color-field-border)"));
     expect(css.borderTopWidth).toBe("1px");
+    expect(css.boxShadow.includes("inset")).toBe(matchMedia("(resolution < 2dppx) and (forced-colors: none)").matches);
   });
 
   it.each(fields)("drops the ring of a %s in a card", async (_, renderField) => {
@@ -184,6 +185,7 @@ describe("a field's border", () => {
     const css = await settledStyle(outline(control));
     expect(css.borderTopColor).toBe(resolveColor("transparent"));
     expect(css.borderTopWidth).toBe("1px");
+    expect(css.boxShadow).toBe("none");
   });
 
   it.each(fields)("outlines a %s the keyboard focuses in the focus color", async (_, renderField) => {
@@ -192,17 +194,17 @@ describe("a field's border", () => {
     await userEvent.tab();
 
     expect(document.activeElement).toBe(control);
-    expect((await settledStyle(outline(control))).borderTopColor).toBe(
-      resolveColor("var(--color-control-border-focus)")
-    );
+    const css = await settledStyle(outline(control));
+    expect(css.borderTopColor).toBe(resolveColor("var(--color-control-border-focus)"));
+    expect(css.boxShadow).not.toContain("inset");
   });
 
   it.each(fields)("outlines an invalid %s in the error color", async (_, renderField) => {
     const control = renderField(document.body, { invalid: true });
 
-    expect((await settledStyle(outline(control))).borderTopColor).toBe(
-      resolveColor("var(--color-feedback-error-border)")
-    );
+    const css = await settledStyle(outline(control));
+    expect(css.borderTopColor).toBe(resolveColor("var(--color-feedback-error-border)"));
+    expect(css.boxShadow).toBe("none");
   });
 
   it.each(fields)("keeps the ring of a disabled %s, so it still reads as a field", async (_, renderField) => {

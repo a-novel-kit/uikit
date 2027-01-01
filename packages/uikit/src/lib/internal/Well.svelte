@@ -79,6 +79,13 @@ icons at the field's end carries `data-well-end`. Content inside reads the well'
     --well-muted-text: var(--color-text-muted);
   }
 
+  /* At low density, ease the steps along a curve without filtering the field's contents. */
+  @media (resolution < 2dppx) and (forced-colors: none) {
+    .well {
+      box-shadow: var(--shadow-field-edge);
+    }
+  }
+
   button.well {
     cursor: pointer;
   }
@@ -148,6 +155,7 @@ icons at the field's end carries `data-well-end`. Content inside reads the well'
 
   /* An error, or a required field the form found empty, keeps its look while focused. */
   .well:is(.invalid, :has(:global([data-well-control]:user-invalid))) {
+    box-shadow: none;
     border-color: var(--color-feedback-error-border);
     --well-surface: var(--color-control-surface-invalid);
   }
