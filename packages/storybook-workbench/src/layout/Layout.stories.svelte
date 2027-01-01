@@ -329,7 +329,6 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    border-block-start: var(--border-width-thin) solid var(--color-border-divider);
     padding-block: var(--space-2);
     color: var(--color-text-muted);
     font: var(--text-meta);

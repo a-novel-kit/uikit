@@ -275,9 +275,11 @@
 
   /* A tag is a label: it always shows the lit pair. */
   .tag {
+    border: var(--border-width-thin) solid var(--color-label-border);
     border-radius: var(--radius-sm);
     background: var(--color-tint-custom-lit);
-    padding: var(--space-1) var(--space-2);
+    padding-inline: calc(var(--space-2) - var(--border-width-thin));
+    padding-block: calc(var(--space-1) - var(--border-width-thin));
     color: var(--color-ink-custom-lit);
     font: var(--text-tag);
   }

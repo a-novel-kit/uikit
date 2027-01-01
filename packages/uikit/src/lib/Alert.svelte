@@ -113,6 +113,7 @@ Errors use an alert live region; other tones use status. Override `role` for sta
   @media (forced-colors: active) {
     .alert {
       border-inline-start: var(--alert-accent-width) solid CanvasText;
+      padding-inline-start: calc(var(--space-4) - var(--alert-accent-width));
     }
   }
 </style>
