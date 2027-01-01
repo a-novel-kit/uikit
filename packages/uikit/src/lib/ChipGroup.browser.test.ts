@@ -72,6 +72,7 @@ describe("ChipGroup", () => {
     const badgeGlow = getComputedStyle(badge, "::before");
     expect(getComputedStyle(chip).backgroundColor).toBe(getComputedStyle(badge).backgroundColor);
     expect(getComputedStyle(chip).color).toBe(getComputedStyle(badge).color);
+    expect(getComputedStyle(chip).border).toBe(getComputedStyle(badge).border);
     expect(chipGlow.mask).toBe(badgeGlow.mask);
     expect(chipGlow.boxShadow).toBe(badgeGlow.boxShadow);
   });

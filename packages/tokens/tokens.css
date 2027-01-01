@@ -213,8 +213,8 @@
   --color-text-link: var(--color-brand-11);
   --color-text-link-hover: var(--color-ink-brand);
 
-  /* Every line is one veil. A divider parts siblings on one surface, a hairline wide. An outline draws a shape that
-     has no fill of its own (an outline button, a ghost card, a field outside an island), at --border-width-outline. */
+  /* Dividers and label borders use one veil at hairline width. An outline button or ghost card uses the same
+     color at --border-width-outline. */
   --color-border-divider: var(--color-veil);
   --color-border-default: var(--color-veil);
   /* An outline under the pointer. */
@@ -246,10 +246,8 @@
   /* The rim of a small shape that carries its own fill (a checkbox, a radio button, a switch, an avatar): opaque, a
      quarter step over the ramp's sixth, so it holds around that fill. */
   --color-control-border: color-mix(in oklab, var(--color-neutral-7) var(--color-mix-4), var(--color-neutral-6));
-  /* A field outside an island, on the canvas or a sticky bar, takes a ghost card's ring, so it stays in view. An
-     island resets this border to transparent for its fields: a well's tone carries a field there, and only focus and
-     errors outline it. A transparent border still outlines a field in forced-colors mode. */
-  --color-field-border: var(--color-border-default);
+  /* On the dark canvas a field's border has twice the opacity of a label's. An island makes it transparent. */
+  --color-field-border: color-mix(in oklab, var(--color-neutral-12) var(--color-mix-4), transparent);
   --color-control-border-hover: var(--color-border-strong);
   --color-control-border-focus: var(--base-brand);
   --color-control-text: var(--color-text-primary);

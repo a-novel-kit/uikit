@@ -23,7 +23,7 @@ describe("Badge reflow", () => {
     expect(css.textTransform).toBe("none");
     expect(css.letterSpacing).toBe("normal");
     expect(parseFloat(css.fontSize)).toBe(13);
-    // One 16px line between 2px paddings.
+    // One 16px line with 2px on each side including the border.
     expect(badge.getBoundingClientRect().height).toBe(20);
     expect(badge.getBoundingClientRect().width).toBeCloseTo(content.getBoundingClientRect().width + 12);
   });
@@ -38,10 +38,10 @@ describe("Badge reflow", () => {
     const content = getByText(text);
     const badge = content.parentElement!;
     const css = getComputedStyle(badge);
-    expect(parseFloat(css.paddingBlockStart)).toBe(2);
-    expect(parseFloat(css.paddingBlockEnd)).toBe(2);
-    expect(parseFloat(css.paddingInlineStart)).toBe(6);
-    expect(parseFloat(css.paddingInlineEnd)).toBe(6);
+    expect(parseFloat(css.paddingBlockStart)).toBe(1);
+    expect(parseFloat(css.paddingBlockEnd)).toBe(1);
+    expect(parseFloat(css.paddingInlineStart)).toBe(5);
+    expect(parseFloat(css.paddingInlineEnd)).toBe(5);
     expect(content.getBoundingClientRect().height).toBeGreaterThan(parseFloat(css.lineHeight));
     expect(badge.scrollWidth).toBeLessThanOrEqual(badge.clientWidth);
   });
@@ -111,7 +111,8 @@ describe("Badge fill", () => {
       minimum
     );
     expect(css.backgroundImage).toBe("none");
-    expect(css.borderWidth).toBe("0px");
+    expect(css.borderWidth).toBe("1px");
+    expect(css.borderColor).toBe(resolveColor("var(--color-border-default)"));
     const backlit = tone === "neutral" || tone === "accent";
     expect(glow.boxShadow !== "none").toBe(backlit);
     expect(glow.maskImage !== "none").toBe(backlit);

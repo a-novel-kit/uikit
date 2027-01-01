@@ -151,6 +151,7 @@ color with `customColorStyle`.
 <style>
   /* A field stretched by what holds it keeps its parts packed at its start. */
   .color-field {
+    --field-message-inset: var(--space-2);
     display: grid;
     align-content: start;
     gap: var(--space-2);

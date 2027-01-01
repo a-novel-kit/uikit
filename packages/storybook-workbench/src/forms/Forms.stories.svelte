@@ -578,7 +578,7 @@
     docs: {
       description: {
         story:
-          "A field outside an island, on the canvas or a sticky bar, takes a ghost card's ring, so it stays in view. In a card, a dialog or another island, the island's tone carries the well, and only focus and errors outline it.",
+          "A field on the dark canvas or a sticky bar has a brighter border than a static label. In a card, a dialog or another island, the island's tone carries the well, and only focus and errors outline it.",
       },
     },
   }}

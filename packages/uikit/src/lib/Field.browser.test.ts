@@ -21,6 +21,17 @@ function measure(action: Action) {
 }
 
 describe("Field label row", () => {
+  it.each(["sm", "md", "lg"] as const)("aligns hints and errors with the %s input content", (controlSize) => {
+    const { container, getByLabelText } = render(LabelActionsFixture, { action: "none", controlSize });
+    const input = getByLabelText("Password");
+    for (const island of [false, true]) {
+      container.toggleAttribute("data-island", island);
+      const start = input.getBoundingClientRect().left;
+      expect(container.querySelector(".hint")!.getBoundingClientRect().left).toBeCloseTo(start);
+      expect(container.querySelector(".error")!.getBoundingClientRect().left).toBeCloseTo(start);
+    }
+  });
+
   it("keeps one height with a link, with a small button and with no action", () => {
     const height = measure("none").row.height;
 

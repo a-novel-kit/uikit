@@ -30,7 +30,7 @@ Use the [same corner rule](?path=/docs/foundations-layout-shape--documentation#b
 ## Fields
 
 - **Fields are wells.** A field darkens the island it sits in and draws no border. Only focus and errors outline it.
-  A field outside an island, on the canvas or a sticky bar, takes a ghost card's ring, as the
+  A field on the dark canvas or a sticky bar takes a brighter border than a static label, as the
   [field surfaces](?path=/story/forms-controls--surfaces) story shows. Fields share the button heights, so a borderless
   field keeps the visual weight of the action beside it.
 - **One input per kind of choice.** Every input sits under its label, above its well, never under a legend on the
@@ -42,7 +42,7 @@ Use the [same corner rule](?path=/docs/foundations-layout-shape--documentation#b
   trigger, draws no border, ring or glow in any state: only its icon, a background and a color. The field already
   outlines the control, and a second outline inside it reads as a separate control. Only the keyboard focus outline
   stays.
-- **The hint stays beside the error.** A field’s hint and error start at the label’s edge. Give the error a quiet symbol and wrap subsequent lines under the text. A field
+- **Keep the hint visible with the error.** Align the label with the outer edge of the field. Inset the hint and error to the start of the field’s content, including its border and padding. Give the error a quiet symbol and wrap subsequent lines under the text. A field
   in error shows both, since the hint often says how to fix it.
 - **A field's list continues the field.** An open select or combobox list reads as its focused field, extended: the
   field's focus outline and ring over the shadow that lifts it, and the focused well's color over a backdrop blur. It

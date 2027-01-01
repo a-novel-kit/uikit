@@ -44,6 +44,7 @@ Renders a field's hint and error under its control, each with the id `messageIds
   .hint,
   .error {
     margin: 0;
+    margin-inline-start: var(--field-message-inset, calc(var(--space-3) + var(--border-width-outline)));
     font: var(--text-meta);
     overflow-wrap: anywhere;
   }

@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { resolveColor, settledStyle } from "../../test/style";
+import { luminance, painted, resolveColor, settledStyle } from "../../test/style";
 import Card from "./Card.svelte";
 import ChipGroup from "./ChipGroup.svelte";
 import Combobox from "./Combobox.svelte";
@@ -160,10 +160,17 @@ beforeAll(() => page.viewport(1280, 800));
 afterAll(() => page.viewport(414, 896));
 
 describe("a field's border", () => {
-  it.each(fields)("rings a %s outside an island as a ghost card", async (_, renderField) => {
+  it("uses a brighter line for fields than for static labels on the canvas", () => {
+    const canvas = resolveColor("var(--color-surface-canvas)");
+    const field = painted(canvas, resolveColor("var(--color-field-border)"));
+    const label = painted(canvas, resolveColor("var(--color-border-default)"));
+    expect(luminance(field)).toBeGreaterThan(luminance(label));
+  });
+
+  it.each(fields)("uses the field border on a %s outside an island", async (_, renderField) => {
     const control = renderField(document.body, {});
 
-    expect((await settledStyle(outline(control))).borderTopColor).toBe(resolveColor("var(--color-border-default)"));
+    expect((await settledStyle(outline(control))).borderTopColor).toBe(resolveColor("var(--color-field-border)"));
   });
 
   it.each(fields)("drops the ring of a %s in a card", async (_, renderField) => {
@@ -195,11 +202,11 @@ describe("a field's border", () => {
   it.each(fields)("keeps the ring of a disabled %s, so it still reads as a field", async (_, renderField) => {
     const control = renderField(document.body, { disabled: true });
 
-    expect((await settledStyle(outline(control))).borderTopColor).toBe(resolveColor("var(--color-border-default)"));
+    expect((await settledStyle(outline(control))).borderTopColor).toBe(resolveColor("var(--color-field-border)"));
   });
 
   it.each(outsideIslands)("rings a field on $name", async (surface) => {
-    expect((await settledStyle(inputOn(surface))).borderTopColor).toBe(resolveColor("var(--color-border-default)"));
+    expect((await settledStyle(inputOn(surface))).borderTopColor).toBe(resolveColor("var(--color-field-border)"));
   });
 
   it.each(islands)("drops the ring of a field in $name", async (surface) => {

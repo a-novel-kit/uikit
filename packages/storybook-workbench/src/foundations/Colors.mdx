@@ -280,10 +280,10 @@ for changes that need announcing.
 Keep these rules in the kit so every screen inherits them.
 
 - Pair the ink with its dark, flat, opaque fill. Check contrast against the fill even when the row lights up.
-  Keep the text sharp and the label borderless.
+  Keep the text sharp. Give every label a solid hairline in `--color-border-default`, inside its existing size.
 - Apply `--mask-label` only to `--shadow-neutral-label` or `--shadow-accent-label`. Keep the light close to
   the top left and bottom right corners. Let it extend beyond the label without intercepting clicks.
-- Give selected `ChipGroup tone="accent"` options the same treatment. In forced colors, use a system border
+- Give selected chips the border of the matching badge. Reserve the same space when unselected so choosing a chip never shifts its neighbors. In forced colors, use a system border
   in place of the backlight.
 
 ## Surfaces and lines
@@ -311,15 +311,16 @@ it. Since a veil is translucent, each role below shows on every surface.
 | A disabled action                                                   | `--color-action-disabled-surface`                                                        | An inert fill, with no outline and no glow  |
 | An app's lamp                                                       | `--color-lamp-{amber,magenta,blue}`                                                      | One of the three hues, never a blend        |
 
-| The line is                                                                     | Token                          | Drawn as                                                      |
-| ------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------- |
-| A divider between siblings                                                      | `--color-border-divider`       | One veil, a hairline wide                                     |
-| An outline around a shape with no fill                                          | `--color-border-default`       | One veil, `--border-width-outline` wide                       |
-| An outline under the pointer, or chosen                                         | `--color-border-strong`        | The ramp's eighth neutral, opaque                             |
-| The brand line, such as a quotation's                                           | `--color-border-selected`      | The brand's base color                                        |
-| A field's line                                                                  | `--color-field-border`         | A ghost card's ring outside an island, transparent inside one |
-| A focused control's line                                                        | `--color-control-border-focus` | The brand's base color                                        |
-| The rim of a checkbox, a radio button, a switch, an avatar, a custom color mark | `--color-control-border`       | An opaque line that holds around its own fill                 |
+| The line is                                                                     | Token                          | Drawn as                                                                               |
+| ------------------------------------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------- |
+| A divider between siblings                                                      | `--color-border-divider`       | One veil, a hairline wide                                                              |
+| An outline around a shape with no fill                                          | `--color-border-default`       | One veil, `--border-width-outline` wide                                                |
+| An outline under the pointer, or chosen                                         | `--color-border-strong`        | The ramp's eighth neutral, opaque                                                      |
+| The brand line, such as a quotation's                                           | `--color-border-selected`      | The brand's base color                                                                 |
+| A label or selected chip                                                        | `--color-border-default`       | One veil, a hairline wide                                                              |
+| A field's line                                                                  | `--color-field-border`         | Twice the opacity of a label's border on the dark canvas, transparent inside an island |
+| A focused control's line                                                        | `--color-control-border-focus` | The brand's base color                                                                 |
+| The rim of a checkbox, a radio button, a switch, an avatar, a custom color mark | `--color-control-border`       | An opaque line that holds around its own fill                                          |
 
 An outline takes the color its shape fills with under the pointer, so a ghost card's ring floods the card when it
 lights.

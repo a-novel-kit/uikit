@@ -22,11 +22,12 @@ Labels a category or status compactly. Use InlineMessage when changes need live 
   .badge {
     display: inline-block;
     box-sizing: border-box;
+    border: var(--border-width-thin) solid var(--color-border-default);
     border-radius: var(--radius-sm);
     background: var(--badge-fill);
-    padding-inline: var(--space-2);
-    /* off-scale: half a grid step above and below its line stands a badge on the 4px grid */
-    padding-block: calc(var(--size-1) / 2);
+    padding-inline: calc(var(--space-2) - var(--border-width-thin));
+    /* off-scale: half a grid step on each side of the text includes the border */
+    padding-block: calc(var(--size-1) / 2 - var(--border-width-thin));
     inline-size: fit-content;
     max-inline-size: 100%;
     color: var(--badge-ink);
@@ -86,7 +87,7 @@ Labels a category or status compactly. Use InlineMessage when changes need live 
 
   @media (forced-colors: active) {
     .badge {
-      border: var(--border-width-thin) solid CanvasText;
+      border-color: CanvasText;
     }
   }
 </style>
