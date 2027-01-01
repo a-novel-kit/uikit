@@ -103,7 +103,7 @@
           </Input>
         </div>
         <Button variant="outline" tone="neutral"><SortIcon size="var(--icon-size-sm)" />Last edited</Button>
-        <Button>New project</Button>
+        <Button>Create a project</Button>
       {/snippet}
     </PageHeader>
   </Container>
@@ -217,14 +217,14 @@
     docs: {
       description: {
         story:
-          "Each item of a collection is a ghost card: the canvas's own color under a raised card's veil and blur, ringed in the veil that fills it once lit, double weight on the canvas. It lights as a raised card under the pointer, or once something in it takes the keyboard's focus. The items run down one column before the next, each as tall as it needs.",
+          "A ghost card groups an item with its link: the canvas's own color under a raised card's veil and blur, ringed in the veil that fills it once lit, double weight on the canvas. It lights as a raised card under the pointer, or once something in it takes the keyboard's focus. The list keeps its reading order at every width.",
       },
     },
   }}
   asChild
 >
-  <Container size="lg">
-    <ul class="mosaic">
+  <Container size="md">
+    <ul class="collection">
       {#each ghostItems as item (item.title)}
         <li>
           <Card surface="ghost">
@@ -289,19 +289,14 @@
 </Story>
 
 <style>
-  /* The items run down one column before the next, each as tall as it needs. */
-  .mosaic {
-    column-gap: var(--space-4);
-    columns: 3 14rem;
+  .collection {
+    display: grid;
+    gap: var(--space-4);
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .mosaic > li {
-    break-inside: avoid;
-    padding-block-end: var(--space-4);
-  }
-  .mosaic a,
+  .collection a,
   .item-link {
     color: var(--color-text-primary);
     font-weight: var(--font-weight-bold);

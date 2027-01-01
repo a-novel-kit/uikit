@@ -440,14 +440,26 @@ swaps for the field once the page hydrates.
   }
 
   .accent {
-    --chip-fill: var(--color-tint-pressure-lit);
-    --chip-ink: var(--color-ink-pressure-lit);
+    --chip-fill: var(--color-tint-pressure-label);
+    --chip-ink: var(--color-ink-pressure-label);
   }
 
   /* Chosen, a chip reads as the badge that shows the same choice. */
   .chip:has(:checked) {
     background: var(--chip-fill);
     color: var(--chip-ink);
+  }
+
+  @media (forced-colors: none) {
+    .accent .chip:has(:checked)::before {
+      position: absolute;
+      mask: var(--mask-label);
+      inset: 0;
+      box-shadow: var(--shadow-accent-label);
+      border-radius: inherit;
+      pointer-events: none;
+      content: "";
+    }
   }
 
   /* The ring stays clear of the next chip, the chips' gap apart. */

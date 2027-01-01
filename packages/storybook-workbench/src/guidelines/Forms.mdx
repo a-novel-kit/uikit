@@ -11,10 +11,17 @@ field, and [Form actions](?path=/docs/forms-form-actions--documentation) the row
 ## Where a form sits
 
 Every form sits on an island, a `Card` or a `Dialog`, never on the page canvas. On an island its fields read as one
-group. On the canvas they read as scattered rings. A lone field that acts on the page around it, such as a search in
-a sticky bar, is the one field outside an island.
+group. On the canvas they read as scattered rings. Fields that act on the surrounding page, such as search and sort in
+a sticky bar, can sit directly on the canvas.
 
 A short form sits in a compact dialog (`Dialog size="sm"`).
+
+## Control rows
+
+Start with the [control row](?path=/story/forms-controls--control-row). Let the field grow, let each action fit
+its content and separate them by `--space-3`. Use the default height for every peer. A compact row changes them
+together. An icon beside a field is an `IconButton`. An icon doing a field’s own work belongs inside its well.
+Use the [same corner rule](?path=/docs/foundations-layout-shape--documentation#border-radius) on every row.
 
 ## Fields
 
@@ -31,7 +38,7 @@ A short form sits in a compact dialog (`Dialog size="sm"`).
   trigger, draws no border, ring or glow in any state: only its icon, a background and a color. The field already
   outlines the control, and a second outline inside it reads as a separate control. Only the keyboard focus outline
   stays.
-- **The hint stays beside the error.** A field's hint and its error share one style and one edge, the label's. A field
+- **The hint stays beside the error.** A field’s hint and error start at the label’s edge. Give the error a quiet symbol and wrap subsequent lines under the text. A field
   in error shows both, since the hint often says how to fix it.
 - **A field's list continues the field.** An open select or combobox list reads as its focused field, extended: the
   field's focus outline and ring over the shadow that lifts it, and the focused well's color over a backdrop blur. It
@@ -54,8 +61,9 @@ the server validates.
 A form that starts blank, such as sign-in, registration or a new email address, validates at submit. A rule checked
 from the first keystroke would flag an entry not yet finished.
 
-A failed submission moves focus to the `ErrorSummary`, as [Accessibility](?path=/docs/guidelines-accessibility--documentation)
-requires.
+After submission, follow [Choose the message](?path=/docs/feedback-status--documentation#choose-the-message).
+The [validation summary](?path=/story/forms-controls--validation-summary) links each correction to its control.
+Keep the same wording beside that control. A field hint explains what to enter. Its error explains how to fix this attempt.
 
 Every new-password field, when creating an account or resetting or changing a password, shows a hint recommending at
 least 15 characters. That length is the [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) guidance

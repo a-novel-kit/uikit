@@ -102,7 +102,7 @@ components.
   </div>
   <div>
     <strong>Light</strong>
-    <span>One lamp per app lights the page, raised surfaces stay flat, and nothing glows.</span>
+    <span>One lamp per app lights the page. Neutral and accent labels have a soft corner glow.</span>
   </div>
   <div>
     <strong>Accent</strong>
@@ -119,7 +119,7 @@ action, such as a success or an upcoming change. Pressure marks errors and anyth
 immediate attention, and, rarer than the brand, a distinction that reports nothing.
 
 Every color of the interface is a nuance of these three hues, in that order of frequency. Blue carries actions,
-links and tags. Magenta is rarer: the second accent and failures. Amber is rarest: highlights and text selection. An
+links and editable tags. Magenta marks categories and failures. Amber marks highlights and text selection. An
 even blend of two reads as a fourth hue, as Studio's violet lamp once did, so the interface uses none.
 
 ## Ink and tint
@@ -146,8 +146,7 @@ An ink is its hue's neon, and a tint the third step of its ramp. Without a hue, 
 veil.
 
 A pair is lit when it holds the eye: the fill one step up its ramp, and the ink a quarter of the way to white. An
-action lights under the pointer and once chosen, to stand out of its own resting look. A label has no resting look to
-stand out of, so a badge, a tag and a chosen chip always show lit.
+action lights under the pointer and once chosen. Neutral and accent labels have dedicated pairs.
 
 <div className="pairs">
   <span className="pair pair--brand pair--lit">Brand</span>
@@ -247,19 +246,43 @@ A colored action is its hue's pair. The pointer lights it, so the pair keeps
 the pointer never reaches, and a press drops the fill a step under its resting one. The primary action also lightens
 toward its top.
 
-Nothing glows: no action, no label, no mark. Light around a deep tint reads as a blur, and color already carries
-each one's weight. The rare action that must lead a whole view draws its edge instead
-(`Button variant="prominent"`): its ink rises out of its fill, so sharp that it almost reads as a border.
+Keep actions and focus rings sharp. Use `Button variant="prominent"` for the rare action that leads a whole view.
 
 Selected text reads in signal amber on a translucent brand veil (`--color-selection-{text,surface}`).
 No other state pairs them, so a selection stands out on every surface. Buttons, tabs and menus are
 not selectable.
 
-The pressure magenta also sets apart a distinction that reports nothing, such as a project's genres,
-as `Badge tone="accent"` and `ChipGroup tone="accent"` do. A badge and a chosen chip take their tone's pair, and a
-neutral badge writes primary text on the neutral action's hover veil. Each app's lamp takes one of the three
+Each app's lamp takes one of the three
 hues, never a blend of two (`--color-lamp-{amber,magenta,blue}`): Account's amber, Studio's magenta, the template's
 blue.
+
+## Labels
+
+Use a `Badge` for a read-only label. Pick its tone by what the label means.
+
+| Meaning                              | Component             | Ink                          | Fill                          | Minimum contrast |
+| ------------------------------------ | --------------------- | ---------------------------- | ----------------------------- | ---------------- |
+| Free-form tag or count               | `Badge`               | `--color-ink-neutral-label`  | `--color-tint-neutral-label`  | 6.5:1            |
+| Structured category, such as a genre | `Badge tone="accent"` | `--color-ink-pressure-label` | `--color-tint-pressure-label` | 4.9:1            |
+
+```svelte
+<Badge tone="accent">Fantasy</Badge>
+<Badge>First draft</Badge>
+```
+
+Compare [the tones on the canvas and a card](?path=/story/data-display-content--status-labels).
+Saturated magenta gives the category priority. Keep gray text readable and soften its backlight instead.
+Use the existing status tones for outcomes and [feedback](?path=/docs/feedback-status--documentation#choose-the-message)
+for changes that need announcing.
+
+Keep these rules in the kit so every screen inherits them.
+
+- Pair the ink with its dark, flat, opaque fill. Check contrast against the fill even when the row lights up.
+  Keep the text sharp and the label borderless.
+- Apply `--mask-label` only to `--shadow-neutral-label` or `--shadow-accent-label`. Keep the light close to
+  the top left and bottom right corners. Let it extend beyond the label without intercepting clicks.
+- Give selected `ChipGroup tone="accent"` options the same treatment. In forced colors, use a system border
+  in place of the backlight.
 
 ## Surfaces and lines
 
@@ -277,9 +300,9 @@ it. Since a veil is translucent, each role below shows on every surface.
 | A frosted bar, popover or menu                                      | `--color-surface-glass`                                                                  | Three quarters of an opaque island, frosted |
 | What the pointer hovers, on any surface                             | `--color-surface-glass-hover`, or `--color-action-subtle-hover` under colored text       | One more veil                               |
 | A neutral action at rest, any track's empty part, a chip not chosen | `--color-action-neutral`                                                                 | One veil over what holds it                 |
-| A neutral badge                                                     | `--color-action-neutral-hover`                                                           | A neutral action's veil under the pointer   |
+| A neutral or accent badge, a selected accent chip                   | `--color-tint-{neutral,pressure}-label`                                                  | Dark opaque fill under the matching ink     |
 | A colored action                                                    | `--color-tint-{brand,pressure,signal}`                                                   | Its hue's tint, under its ink               |
-| A label: a badge, a tag, a chosen chip                              | `--color-tint-{brand,pressure,signal}-lit`                                               | Its hue's lit tint, under its lit ink       |
+| Other colored badges and chosen chips                               | `--color-tint-{brand,pressure,signal}-lit`                                               | Its hue's lit tint, under its lit ink       |
 | A mark that is on: a checked box, a switch, a slider's filled part  | `--color-control-on`                                                                     | The brand's ink                             |
 | What a person colored, filled under text                            | `--color-tint-custom`, `--color-tint-custom-lit` for a label                             | Its custom tint, under its ink              |
 | The small solid mark of what a person colored                       | `--color-mark-custom`                                                                    | The exact color                             |

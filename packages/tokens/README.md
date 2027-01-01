@@ -66,11 +66,14 @@ what is drawn thin: text, an icon, a line. Its tint is a deep step of its ramp
 (`--color-tint-{brand,pressure,signal}`), for what is filled under its ink: a tag, a chosen chip, a colored
 action. The neon never fills behind text. A pair is lit with its fill one step up and its ink a quarter of the
 way to white (`--color-{ink,tint}-{brand,pressure,signal}-lit`): the pointer lights an action, a chosen action
-stays lit, and a label, which has no resting look to stand out of, always shows lit. Nothing glows: no action, no
-label, no mark. A mark that is on, such as a checked box or a switch, is small, so the brand's ink fills it
-(`--color-control-on`). Disabled controls use neutral surface,
-border, and text tokens. Feedback components pair color with a label or icon. Primitive palette steps remain
+stays lit.
+The brand's ink fills small active marks such as a checked box or a switch (`--color-control-on`).
+Disabled controls use neutral surface, border, and text tokens. Feedback components pair color with a label or icon. Primitive palette steps remain
 available for design-system work.
+
+For tags, counts and categories, follow the [label guide](https://a-novel-kit.github.io/uikit/?path=/docs/foundations-color-system--documentation#labels).
+The kit pairs `--color-ink-{neutral,pressure}-label` with the matching opaque `--color-tint-{neutral,pressure}-label`
+so the background under a row can change without affecting the text.
 
 A custom color is one a person gives to an item of their own, such as a tag or a calendar. It is a family apart
 from the three hues, and shows only on what a person colored. `--color-mark-custom` is the exact color, for a small

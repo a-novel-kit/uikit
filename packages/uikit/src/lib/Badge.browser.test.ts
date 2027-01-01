@@ -69,64 +69,57 @@ describe("Badge reflow", () => {
   });
 });
 
-describe("Badge surfaces", () => {
-  it.each(["neutral", "brand", "success", "warning", "danger"] as const)(
-    "keeps the %s fill distinct and consistent across backdrops",
-    (tone) => {
-      const { container, getByText } = render(Badge, {
-        tone,
-        children: createRawSnippet(() => ({ render: () => "<span>Status</span>" })),
-      });
-      const badge = getByText("Status").parentElement!;
-      const background = getComputedStyle(badge).backgroundColor;
-      for (const surface of ["canvas", "island-glass", "island-strong"]) {
-        container.style.backgroundColor = `var(--color-surface-${surface})`;
-        expect(getComputedStyle(badge).backgroundColor).toBe(background);
-        expect(background).not.toBe(getComputedStyle(container).backgroundColor);
-      }
-    }
-  );
-});
-
 describe("Badge fill", () => {
   const tones = ["neutral", "brand", "accent", "highlight", "success", "warning", "danger"] as const;
 
-  // A neutral badge fills with a veil, so each fill is painted over what holds it.
-  it.each(tones)("keeps its text readable on the %s fill, on every surface", (tone) => {
-    const { getByText } = render(Badge, {
+  it.each(tones)("keeps the %s fill opaque and distinct across backdrops", (tone) => {
+    const { container, getByText } = render(Badge, {
       tone,
       children: createRawSnippet(() => ({ render: () => "<span>Label</span>" })),
     });
-    const css = getComputedStyle(getByText("Label").parentElement!);
+    const badge = getByText("Label").parentElement!;
+    const fill = painted(getComputedStyle(badge).backgroundColor);
     const canvas = resolveColor("var(--color-surface-canvas)");
-    const backdrops = [
-      [canvas],
-      [canvas, resolveColor("var(--color-surface-island-glass)")],
-      [resolveColor("var(--color-surface-island-strong)")],
-    ];
-    for (const backdrop of backdrops) {
-      const fill = painted(...backdrop, css.backgroundColor);
-      expect(contrast(fill, painted(...backdrop, css.backgroundColor, css.color))).toBeGreaterThanOrEqual(4.5);
+    for (const surface of ["canvas", "island-glass", "island-strong"]) {
+      container.style.backgroundColor = `var(--color-surface-${surface})`;
+      const background = getComputedStyle(container).backgroundColor;
+      expect(painted(canvas, background, getComputedStyle(badge).backgroundColor)).toEqual(fill);
+      expect(painted(canvas, background)).not.toEqual(fill);
     }
   });
 
-  // A label has no resting look to stand out of, so it shows as an action does under the pointer.
+  // Passive labels have their own colors, independent of hover and feedback states.
   it.each([
-    ["neutral", "--color-text-primary", "--color-action-neutral-hover"],
-    ["brand", "--color-ink-brand-lit", "--color-tint-brand-lit"],
-    ["accent", "--color-ink-pressure-lit", "--color-tint-pressure-lit"],
-    ["warning", "--color-ink-pressure-lit", "--color-tint-pressure-lit"],
-    ["danger", "--color-ink-pressure-lit", "--color-tint-pressure-lit"],
-    ["highlight", "--color-ink-signal-lit", "--color-tint-signal-lit"],
-    ["success", "--color-ink-signal-lit", "--color-tint-signal-lit"],
-  ] as const)("writes the %s tone as a lit pair, %s on %s", (tone, ink, fill) => {
+    ["neutral", "--color-ink-neutral-label", "--color-tint-neutral-label", 6.5],
+    ["brand", "--color-ink-brand-lit", "--color-tint-brand-lit", 4.5],
+    ["accent", "--color-ink-pressure-label", "--color-tint-pressure-label", 4.9],
+    ["warning", "--color-ink-pressure-lit", "--color-tint-pressure-lit", 4.5],
+    ["danger", "--color-ink-pressure-lit", "--color-tint-pressure-lit", 4.5],
+    ["highlight", "--color-ink-signal-lit", "--color-tint-signal-lit", 4.5],
+    ["success", "--color-ink-signal-lit", "--color-tint-signal-lit", 4.5],
+  ] as const)("keeps %s text in %s on %s at or above %s:1", (tone, ink, fill, minimum) => {
     const { getByText } = render(Badge, {
       tone,
       children: createRawSnippet(() => ({ render: () => "<span>Label</span>" })),
     });
-    const css = getComputedStyle(getByText("Label").parentElement!);
+    const badge = getByText("Label").parentElement!;
+    const css = getComputedStyle(badge);
+    const glow = getComputedStyle(badge, "::before");
     expect(css.color).toBe(resolveColor(`var(${ink})`));
     expect(css.backgroundColor).toBe(resolveColor(`var(${fill})`));
+    expect(contrast(painted(css.backgroundColor), painted(css.backgroundColor, css.color))).toBeGreaterThanOrEqual(
+      minimum
+    );
+    expect(css.backgroundImage).toBe("none");
+    expect(css.borderWidth).toBe("0px");
+    const backlit = tone === "neutral" || tone === "accent";
+    expect(glow.boxShadow !== "none").toBe(backlit);
+    expect(glow.maskImage !== "none").toBe(backlit);
+    if (backlit) {
+      expect(glow.maskClip).toBe("no-clip");
+      expect(glow.pointerEvents).toBe("none");
+    }
+    expect(css.textShadow).toBe("none");
   });
 
   it.each(["primary", "danger"] as const)("shares the lit pair with a %s action under the pointer", (action) => {

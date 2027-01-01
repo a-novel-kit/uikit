@@ -66,10 +66,14 @@ describe("ChipGroup", () => {
       children: createRawSnippet(() => ({ render: () => "<span>Badge</span>" })),
     });
 
-    const chip = getComputedStyle(container.querySelector(".chip")!);
-    const badge = getComputedStyle(getByText("Badge").parentElement!);
-    expect(chip.backgroundColor).toBe(badge.backgroundColor);
-    expect(chip.color).toBe(badge.color);
+    const chip = container.querySelector(".chip")!;
+    const badge = getByText("Badge").parentElement!;
+    const chipGlow = getComputedStyle(chip, "::before");
+    const badgeGlow = getComputedStyle(badge, "::before");
+    expect(getComputedStyle(chip).backgroundColor).toBe(getComputedStyle(badge).backgroundColor);
+    expect(getComputedStyle(chip).color).toBe(getComputedStyle(badge).color);
+    expect(chipGlow.mask).toBe(badgeGlow.mask);
+    expect(chipGlow.boxShadow).toBe(badgeGlow.boxShadow);
   });
 
   it("keeps its error surface while disabled", () => {

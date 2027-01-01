@@ -148,15 +148,18 @@ shape's radius plus the space between them.
 - A list, a toolbar or a toggle group adds its `--space-1` padding to its items' radius.
 - A button inside a field takes the field's radius less its inset.
 
-| The shape is                                                                                                    | Token            |
-| --------------------------------------------------------------------------------------------------------------- | ---------------- |
-| A mark or an inline piece: a badge, a chip, a tag, a checkbox, a flag, a link's focus box                       | `--radius-sm`    |
-| A small square or a row in a list: an icon-only button, a compact navigation item, an option, a tooltip, a cell | `--radius-md`    |
-| A labeled control or a compact island: a button, a field, a navigation link, a message box, a table, a fieldset | `--radius-lg`    |
-| An island or a track: a card, a dialog, a switch, a meter                                                       | `--radius-xl`    |
-| A circle: a radio button, a round avatar, a spinner, a thumb                                                    | `--radius-round` |
+| The shape is                                                                                         | Token            |
+| ---------------------------------------------------------------------------------------------------- | ---------------- |
+| A mark or an inline piece: a badge, a chip, a tag, a checkbox, a flag, a link's focus box            | `--radius-sm`    |
+| An option, a tooltip, a cell or a small image preview                                                | `--radius-md`    |
+| A standalone control, square avatar or compact island, including message boxes, tables and fieldsets | `--radius-lg`    |
+| An island or a track: a card, a dialog, a switch, a meter                                            | `--radius-xl`    |
+| A circle: a radio button, a round avatar, a spinner, a thumb                                         | `--radius-round` |
 
-An icon-only button keeps `--radius-md`: 12 pixels on a 28-pixel square reads round.
+A [control row](?path=/story/forms-controls--control-row) uses one size and one outer radius.
+`Button`, `IconButton`, `Input`, `Select` and compact navigation all take `--radius-lg`. Removing a label changes
+width alone. Keep this rule on the canvas, on a card, in a dialog and on coarse pointers. A control **inside a field** takes
+its inset off the field radius, as a password toggle does.
 
 <div className="radius-grid">
   {radiusTokens.map((token) => (

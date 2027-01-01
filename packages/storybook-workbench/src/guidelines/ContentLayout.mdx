@@ -79,13 +79,24 @@ same on every width, unless the product contract asks for a difference.
 
 ## Page anatomy
 
-A page reads as sections, each a `Section`: a title, an optional explanation and its controls, above the content.
+Put the page title in one `PageHeader`. Keep the header and its content on the same edges.
+Choose the body by what the reader does.
+
+| The reader needs to                              | Start with                                                                  | Place the main action      |
+| ------------------------------------------------ | --------------------------------------------------------------------------- | -------------------------- |
+| Find an item                                     | A [collection](#collections) in a medium container                          | Beside search and sort     |
+| Edit several independent settings                | A small container with one `Section` per task                               | In the section that saves  |
+| Complete one short task without leaving the page | A small `Dialog` with a [form](?path=/docs/guidelines-forms--documentation) | In the dialog footer       |
+| Compare the same values across records           | A `Table` with named columns and a scrollable region                        | With the record it changes |
+| Read an explanation                              | A readable container with headings in source order                          | At the decision it follows |
+
+A section has a title, an optional explanation and its controls above the content.
 
 - The title sits on the surface that holds the section, never inside the card that follows. A page's sections title
   on the canvas, and a section inside a card titles on that card.
 - A card holds the section's content. Several things of one kind sit as sibling cards under one title.
-- A card names itself only as an item of a collection, such as a project or one way to sign in, through a `Section`
-  inside it, one heading level down.
+- A card names itself only as an item of a collection, such as a project or one way to sign in, with a `PanelHeader` for one item or a
+  nested `Section` for a group. Use the heading level below the enclosing title.
 - A dialog titles itself, since nothing outside it can.
 - Rows that share a card part with a `Separator` or `--color-border-divider`.
 - Sections sit `--space-8` apart, and a title `--space-4` above its content.
@@ -101,12 +112,39 @@ inside the card on two and outside on two, over three styles of explanation.
 
 ## Collections
 
-Each item of a collection, such as a project, is a ghost card (`Card surface="ghost"`), so the list reads as the page
-until the pointer or the keyboard's focus lights one card. The cards run down one column before the next, each as tall
-as it needs, never aligned across columns. A card stops at the long readable measure (`--layout-readable-measure-long`)
-plus its padding, and the columns center on a screen wider than they need. The
-[ghost cards](?path=/story/layout-primitives--ghost-cards) story shows a collection.
+### Find an item
+
+- Use one source-ordered list in `Container size="md"`. Keep the title, total, search, sort and creation in that order. On a phone, search and creation can share the bottom `StickyBar` within thumb reach. Only one copy of each control may receive focus.
+- Offer a setting only when it changes the reader’s task. Let room decide the layout. Never ask the reader to pick a column count to fit a window.
+- Name complete outcomes in a single `Select`. “Recently edited” and “Title A to Z” each say what comes first. Keep the chosen order on the next visit. Appending results must preserve every earlier row’s position.
+- Put the collection total in a neutral `Badge` beside the heading. Keep it stable while filtering. Reserve the description below the title for information the title does not already give.
+- Search the text a reader knows, including translated labels. Show the match count at the end of the search field only while filtering. Announce changes with one polite status and restore the total when cleared. Keep focus in the search as the list changes. A [zero result](?path=/docs/feedback-status--documentation#choose-the-message) offers to clear the query and returns focus to search.
+
+### Build a row
+
+Keep the list in one column. Reflow the **inside** of each row. Count the actions on one item to choose the surface.
+
+- **One action per row.** Group peers in one `Card padding="none"` and separate them with `--color-border-divider`. A single button or link reaches the whole preview, including its artwork, title and empty space. Hover, press and keyboard focus identify that same area.
+- **Several actions per item.** Use [ordered cards](?path=/story/layout-primitives--ghost-cards) with `Card surface="ghost"` and `--space-4` between siblings. Give each action its own target. Keep the rest of the card available for reading and text selection.
+
+| Slot           | Wide                                              | Narrow                                 |
+| -------------- | ------------------------------------------------- | -------------------------------------- |
+| Identity       | A mark, then the full title                       | Wrap the title between mark and action |
+| Preview        | One line for browsing, two for comparison         | Use the full row below the title       |
+| Classification | Up to two labels per kind and a count of the rest | Wrap at label boundaries               |
+| Activity       | A compact fact at the end of the row              | Below the preview                      |
+| Action         | A named button or link at the end of the heading  | Keep it beside the heading             |
+
+Keep the title visible. Give landscape logos a wide slot, roughly twice as wide as it is tall. Use `object-fit: contain` and preserve transparency through upload, preview and display. Let the row show through the artwork, even on hover. Avoid clipping the corners of a wordmark.
+
+Use one generic icon for missing or unreadable logos. Only the fallback gets a tinted tile. The title starts at the same edge with either. Check a transparent wordmark, a square image and a broken image together. Omit other absent slots and their gaps.
+
+Choose [label tones](?path=/docs/foundations-color-system--documentation#labels) by the kind of information. Reserve signal for one real distinction, such as the most recent edit across the whole collection. A search or a sort cannot award that distinction to another item.
+
+A shortened preview needs a way to read everything. Expand in place with a button that names the item and exposes `aria-expanded` and `aria-controls`. Keep focus on the button. Let the text grow where the reader started and allow selection once open. Opening a second item keeps the first in place. A row leading elsewhere gets a real link.
+
+Check the logo, title, preview, labels and blank space with a pointer and a touch screen. They should all reach the same action, with just one tab stop. A single tap on any of them should work on the first attempt.
 
 ## Visual hierarchy
 
-Start with spacing and type. Use borderless islands for grouping, shadows for raised layers, and no glow: color carries weight. Avoid decorative borders around every region.
+Start with spacing and type. Group content on borderless islands. Use elevation shadows for raised layers. Avoid decorative borders around every region.

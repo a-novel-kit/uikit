@@ -7,7 +7,7 @@ Labels a category or status compactly. Use InlineMessage when changes need live 
 
   /** Props for a compact categorical label or status. */
   export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
-    /** Semantic treatment of the badge. `accent` sets a distinction apart in magenta, rarer than `brand`. */
+    /** Use the neutral default for tags and counts, and `accent` for a structured category. */
     tone?: "neutral" | "brand" | "accent" | "highlight" | "success" | "warning" | "danger";
   }
 </script>
@@ -36,12 +36,10 @@ Labels a category or status compactly. Use InlineMessage when changes need live 
     overflow-wrap: break-word;
   }
 
-  /* A label has no resting look to stand out of, so a tone shows as an action does under the pointer: one of the
-     three hues' pairs, lit. A success is a highlight; a warning and a danger share the accent's magenta. A neutral
-     badge takes a neutral action's veil and text under the pointer. */
   .neutral {
-    --badge-fill: var(--color-action-neutral-hover);
-    --badge-ink: var(--color-text-primary);
+    --badge-fill: var(--color-tint-neutral-label);
+    --badge-ink: var(--color-ink-neutral-label);
+    --badge-shadow: var(--shadow-neutral-label);
   }
 
   .brand {
@@ -49,7 +47,13 @@ Labels a category or status compactly. Use InlineMessage when changes need live 
     --badge-ink: var(--color-ink-brand-lit);
   }
 
-  .accent,
+  /* A category matches the chip that selected it. */
+  .accent {
+    --badge-fill: var(--color-tint-pressure-label);
+    --badge-ink: var(--color-ink-pressure-label);
+    --badge-shadow: var(--shadow-accent-label);
+  }
+
   .warning,
   .danger {
     --badge-fill: var(--color-tint-pressure-lit);
@@ -60,6 +64,24 @@ Labels a category or status compactly. Use InlineMessage when changes need live 
   .success {
     --badge-fill: var(--color-tint-signal-lit);
     --badge-ink: var(--color-ink-signal-lit);
+  }
+
+  @media (forced-colors: none) {
+    .neutral,
+    .accent {
+      position: relative;
+    }
+
+    .neutral::before,
+    .accent::before {
+      position: absolute;
+      mask: var(--mask-label);
+      inset: 0;
+      box-shadow: var(--badge-shadow);
+      border-radius: inherit;
+      pointer-events: none;
+      content: "";
+    }
   }
 
   @media (forced-colors: active) {

@@ -14,12 +14,14 @@ reader's reduced-motion preference.
 
 <Canvas of={Stories.Surfaces} />
 
-| The thing is                                                          | Token               |
-| --------------------------------------------------------------------- | ------------------- |
-| A raised card: flat, held by a hairline ring                          | `--shadow-ring`     |
-| An island on an island: a nested card, a tooltip                      | `--shadow-md`       |
-| A surface that opens over the page: a menu, a list, a dialog, a toast | `--shadow-lg`       |
-| A surface resting at the screen's edge, such as the consent banner    | `--shadow-floating` |
+| The thing is                                                          | Token                    |
+| --------------------------------------------------------------------- | ------------------------ |
+| A raised card: flat, held by a hairline ring                          | `--shadow-ring`          |
+| Faint glow around a neutral badge                                     | `--shadow-neutral-label` |
+| Faint glow around an accent badge or selected accent chip             | `--shadow-accent-label`  |
+| An island on an island: a nested card, a tooltip                      | `--shadow-md`            |
+| A surface that opens over the page: a menu, a list, a dialog, a toast | `--shadow-lg`            |
+| A surface resting at the screen's edge, such as the consent banner    | `--shadow-floating`      |
 
 `--shadow-md` and `--shadow-lg` carry the ring. `--shadow-floating` reaches every side, since the offset of
 `--shadow-lg` falls off the screen at its edge.
