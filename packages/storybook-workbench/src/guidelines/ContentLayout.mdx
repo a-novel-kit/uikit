@@ -132,16 +132,16 @@ Keep the list in one column. Reflow the **inside** of each row. Count the action
 | Identity       | Optional artwork, then the full title             | Start with the title. Omit artwork on phones. |
 | Preview        | One line for browsing, two for comparison         | Show the full text on expansion.              |
 | Classification | Up to two labels per kind and a count of the rest | Show two labels in total and count the rest.  |
-| Activity       | A compact fact at the end of the row              | Directly below the title.                     |
+| Activity       | Stack related facts at the end of the row         | Group the same facts just below the title.    |
 | Action         | A named button or link at the end of the heading  | Keep it beside the heading                    |
 
-On a phone, start the title, activity and labels at the same edge. Give a long title two lines in the preview and show it in full on expansion. Move secondary facts such as language into the expanded row. When facts align at the end on a wide screen, put their icons in a common column after the text. Reserve its width even when one fact has no icon.
+Keep facts used to compare items in the preview at every width. For projects, show when each was edited and created, and the writing language. Align the icons in one column after right-aligned text on wide screens. On a phone, start the title, dates and labels at the same edge. Drop decorative icons before hiding useful information. Give a long title two lines in the preview and show it in full on expansion.
 
 Where artwork fits, give landscape logos a wide slot, roughly twice as wide as it is tall. Use `object-fit: contain` and preserve transparency through upload, preview and display. Let the row show through the artwork, even on hover. Avoid clipping the corners of a wordmark.
 
 If the logo is missing or fails to load, omit the image column and its gap. The title and preview start at the row padding. Keep the facts and action aligned on the right. Check a portrait, a wide transparent wordmark and a row without artwork together.
 
-Choose [label tones](?path=/docs/foundations-color-system--documentation#labels) by the kind of information. Reserve signal for one real distinction, such as the most recent edit across the whole collection. A search or a sort cannot award that distinction to another item.
+Choose [label tones](?path=/docs/foundations-color-system--documentation#labels) by the kind of information. Let the sort control and row order communicate recency. Use the same treatment for every timestamp.
 
 A shortened preview needs a way to read everything. Expand in place with a button that names the item and exposes `aria-expanded` and `aria-controls`. Keep focus on the button. Let the text grow where the reader started and allow selection once open. Opening a second item keeps the first in place. A row leading elsewhere gets a real link.
 
