@@ -29,6 +29,17 @@ density or shape adjustment stays local to one declaration.
 Components consume public tokens such as `--space-4` and `--radius-md`. Base tokens define the scale
 itself.
 
+## Choosing a token
+
+Start with the [component and surface rules](https://a-novel-kit.github.io/uikit/?path=/docs/foundations-color-system--documentation).
+Reuse a component when it owns the whole decision. For a new component, choose tokens by the job each part does.
+An input and a label both have a hairline, but the input must stand out against the canvas and the label takes
+its hue from its text. Changing either role should leave the other intact.
+
+Keep ratios and primitive steps in the foundations. Add a semantic name when two roles need to vary independently.
+Pair each foreground with its surface, check all states in the browser, and update the guide and tests together.
+Test a change to the shared scale with the token contract, browser tests and Storybook comparisons.
+
 ## Color
 
 Colors are authored from one OKLCH anchor in `scripts/generate-colors.mjs`, which writes every
@@ -52,7 +63,7 @@ brand hue. The canvas shares that subtle grey-blue tint with independent lightne
 early steps near black, then accelerate into the vivid and readable half of each scale.
 
 Semantic surfaces and borders mix the cusp-derived peaks into the neutral field. Their strengths derive
-from `--color-mix-base: 6.25%`: surfaces use two units and the error border ten.
+from `--color-mix-base` (6.25%). A veil uses two units and the error border uses ten.
 Graphic and gradient tokens use the same palette and mix scale. Effects carry no
 component meaning and play no part in foreground contrast.
 
@@ -66,11 +77,15 @@ what is drawn thin: text, an icon, a line. Its tint is a deep step of its ramp
 (`--color-tint-{brand,pressure,signal}`), for what is filled under its ink: a tag, a chosen chip, a colored
 action. The neon never fills behind text. A pair is lit with its fill one step up and its ink a quarter of the
 way to white (`--color-{ink,tint}-{brand,pressure,signal}-lit`): the pointer lights an action, a chosen action
-stays lit, and a label, which has no resting look to stand out of, always shows lit. Nothing glows: no action, no
-label, no mark. A mark that is on, such as a checked box or a switch, is small, so the brand's ink fills it
-(`--color-control-on`). Disabled controls use neutral surface,
-border, and text tokens. Feedback components pair color with a label or icon. Primitive palette steps remain
+stays lit.
+The brand's ink fills small active marks such as a checked box or a switch (`--color-control-on`).
+Disabled controls use neutral surface, border, and text tokens. Feedback components pair color with a label or icon. Primitive palette steps remain
 available for design-system work.
+
+For tags and categories, follow the [label guide](https://a-novel-kit.github.io/uikit/?path=/docs/foundations-color-system--documentation#labels).
+The kit pairs `--color-ink-{neutral,pressure}-label` with the matching opaque `--color-tint-{neutral,pressure}-label`
+so the background under a row can change without affecting the text. The matching edge uses `--color-label-border`.
+Fields and open lists keep `--border-width-field` on every surface, with `--color-field-border` for a resting field.
 
 A custom color is one a person gives to an item of their own, such as a tag or a calendar. It is a family apart
 from the three hues, and shows only on what a person colored. `--color-mark-custom` is the exact color, for a small

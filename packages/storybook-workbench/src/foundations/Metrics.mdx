@@ -119,8 +119,8 @@ plane. `--shadow-{md,lg}` give an island a hairline ring and a soft shadow; its 
 `--shadow-floating` reaches every side, for a surface that floats over other islands. A
 well, such as a field, darkens the surface it sits on, so it keeps that surface's tone. A field inside an
 island, such as a card, a dialog or a fieldset, needs no border: only focus and errors outline it. A field
-outside one, on the canvas or a sticky bar, takes a ghost card's ring (`--color-field-border`), so it stays in
-view. The [field surfaces](?path=/story/forms-controls--surfaces) story compares them.
+outside one, on the dark canvas or a sticky bar, takes `--color-field-border`. Fields and their menus reserve
+`--border-width-field` (1 px at default scale) on both surfaces. The [field surfaces](?path=/story/forms-controls--surfaces) story compares them.
 
 <div className="surface-demo">
   <section className="surface-group">
@@ -148,15 +148,18 @@ shape's radius plus the space between them.
 - A list, a toolbar or a toggle group adds its `--space-1` padding to its items' radius.
 - A button inside a field takes the field's radius less its inset.
 
-| The shape is                                                                                                    | Token            |
-| --------------------------------------------------------------------------------------------------------------- | ---------------- |
-| A mark or an inline piece: a badge, a chip, a tag, a checkbox, a flag, a link's focus box                       | `--radius-sm`    |
-| A small square or a row in a list: an icon-only button, a compact navigation item, an option, a tooltip, a cell | `--radius-md`    |
-| A labeled control or a compact island: a button, a field, a navigation link, a message box, a table, a fieldset | `--radius-lg`    |
-| An island or a track: a card, a dialog, a switch, a meter                                                       | `--radius-xl`    |
-| A circle: a radio button, a round avatar, a spinner, a thumb                                                    | `--radius-round` |
+| The shape is                                                                                         | Token            |
+| ---------------------------------------------------------------------------------------------------- | ---------------- |
+| A mark or an inline piece: a badge, a chip, a tag, a checkbox, a flag, a link's focus box            | `--radius-sm`    |
+| An option, a tooltip, a cell or a small image preview                                                | `--radius-md`    |
+| A standalone control, square avatar or compact island, including message boxes, tables and fieldsets | `--radius-lg`    |
+| An island or a track: a card, a dialog, a switch, a meter                                            | `--radius-xl`    |
+| A circle: a radio button, a round avatar, a spinner, a thumb                                         | `--radius-round` |
 
-An icon-only button keeps `--radius-md`: 12 pixels on a 28-pixel square reads round.
+A [control row](?path=/story/forms-controls--control-row) uses one size and one outer radius.
+`Button`, `IconButton`, `Input`, `Select` and compact navigation all take `--radius-lg`. Removing a label changes
+width alone. Keep this rule on the canvas, on a card, in a dialog and on coarse pointers. A control **inside a field** takes
+its inset off the field radius, as a password toggle does.
 
 <div className="radius-grid">
   {radiusTokens.map((token) => (
@@ -176,20 +179,25 @@ A control's size follows its place.
 | A compact control: an action in a row or beside a title, a tab, an option | `--control-height-sm` (28 px), `size="sm"` |
 | A page's only action, on a page built around it                           | `--control-height-lg` (40 px), `size="lg"` |
 | A control nested inside a medium field, such as a password toggle         | `--control-height-nested`                  |
-| An icon inside a control, beside interface text, or in a message's mark   | `--icon-size-sm` (16 px)                   |
+| An icon in a control, beside interface text or metadata, or in a message  | `--icon-size-sm` (16 px)                   |
 | An icon beside content, a checkbox, a radio button                        | `--icon-size-md` (20 px)                   |
 | A mark that stands alone, as the icon of a state that replaces content    | `--icon-size-lg` (24 px)                   |
 | Any other mark, picture or track                                          | `--size-{N}`, on the 4-pixel grid          |
+
+Keep a row's clock, calendar, flag and disclosure arrow one small icon wide. The whole row remains the target.
+Flags use `--size-3` for their height so they fit within a line of metadata.
 
 A coarse pointer adds 4 pixels to every control height. Empty space inside a button reads as bulk, so its padding
 stays tight and its target grows through height alone. Small and medium buttons set their label in the small text
 size. Percentages, viewport units and intrinsic keywords need no token.
 
-| Contract       | Tokens                                                 |
-| -------------- | ------------------------------------------------------ |
-| Border         | `--border-width-thin`, `--border-width-outline`        |
-| Focus          | `--focus-ring-{width,offset}` and `--color-focus-ring` |
-| Disabled state | `--opacity-disabled`                                   |
+| Contract                             | Tokens                                                 |
+| ------------------------------------ | ------------------------------------------------------ |
+| Label or divider                     | `--border-width-thin`                                  |
+| Field and open list                  | `--border-width-field`                                 |
+| Ghost card or neutral outline button | `--border-width-outline`                               |
+| Focus                                | `--focus-ring-{width,offset}` and `--color-focus-ring` |
+| Disabled state                       | `--opacity-disabled`                                   |
 
 [Motion & depth](?path=/docs/foundations-motion-depth--documentation) holds the shadows, motion and layers. The
 [Button](?path=/docs/components-button--documentation) stories show these tokens on an interactive control.

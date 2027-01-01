@@ -1,6 +1,8 @@
 /// <reference types="vite/client" />
 import { resolveColor, settledStyle } from "../../test/style";
 import Button from "./Button.svelte";
+import IconButton from "./IconButton.svelte";
+import Input from "./Input.svelte";
 import Link from "./Link.svelte";
 
 import { createRawSnippet } from "svelte";
@@ -25,6 +27,19 @@ function appearance(element: HTMLElement) {
 }
 
 beforeEach(async () => userEvent.unhover(document.body));
+
+it("keeps an icon button level with the field and the labeled button beside it", () => {
+  const icon = createRawSnippet(() => ({ render: () => '<span aria-hidden="true">+</span>' }));
+  const { getByRole } = render(Input, { "aria-label": "Title" });
+  const field = getByRole("textbox").parentElement!;
+  render(Button, { "aria-label": "Save" });
+  render(IconButton, { label: "Add", children: icon });
+
+  for (const button of [getByRole("button", { name: "Save" }), getByRole("button", { name: "Add" })]) {
+    expect(button.getBoundingClientRect().height).toBe(field.getBoundingClientRect().height);
+    expect(getComputedStyle(button).borderRadius).toBe(getComputedStyle(field).borderRadius);
+  }
+});
 
 describe("low-emphasis action feedback", () => {
   for (const variant of ["outline", "ghost", "text"] as const) {

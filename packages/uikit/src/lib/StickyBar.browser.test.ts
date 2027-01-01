@@ -1,9 +1,10 @@
 /// <reference types="vite/client" />
+import { resolveColor } from "../../test/style";
 import StickyBar from "./StickyBar.svelte";
 
 import { createRawSnippet } from "svelte";
 
-import { describe, expect, it, onTestFinished } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import "@a-novel-kit/uikit-tokens/tokens.css";
 
@@ -39,17 +40,17 @@ describe("StickyBar", () => {
   });
 
   it.each([
-    ["start", "through clear glass", true],
-    ["end", "darkened to the canvas", false],
-  ] as const)("frosts what scrolls under it at the %s edge %s, with no line", (edge, _, clear) => {
+    ["start", "transparent"],
+    ["end", "var(--color-surface-canvas-glass)"],
+  ] as const)("frosts the %s edge without a line", (edge, background) => {
     const { getByText } = render(StickyBar, { edge, children });
-    const css = getComputedStyle(getByText("Actions").parentElement!);
+    const bar = getByText("Actions").parentElement!;
+    const css = getComputedStyle(bar);
 
+    expect(bar.hasAttribute("data-frost")).toBe(true);
     expect(css.backdropFilter).toContain("blur");
-    const probe = document.body.appendChild(document.createElement("span"));
-    onTestFinished(() => probe.remove());
-    probe.style.backgroundColor = "transparent";
-    expect(css.backgroundColor === getComputedStyle(probe).backgroundColor).toBe(clear);
+    expect(css.backgroundColor).toBe(resolveColor(background));
+    expect(css.backgroundColor).not.toBe(resolveColor("var(--color-surface-canvas)"));
     expect([css.borderBlockStartWidth, css.borderBlockEndWidth]).toEqual(["0px", "0px"]);
   });
 

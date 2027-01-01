@@ -9,9 +9,10 @@ import { ArgTypes } from "@storybook/addon-docs/blocks";
 
 # Sticky bar
 
-Keeps a page's actions in view while its content scrolls under them. The bar is clear glass over a backdrop
-blur: the lamp shines through it, and what passes under it frosts. A bar at the bottom holds actions under the
-thumb, so it darkens to the canvas under its frost, as the navigation does. Like any layout, it draws no line.
+Keeps a page's actions in view while its content scrolls under them. The top bar lets the lamp shine through
+and blurs what passes underneath. The bottom bar uses the same blur with a translucent canvas tint
+(`--color-surface-canvas-glass`) behind counts and actions. Blur and tint separate the bar from the page.
+Keep both the bar and its contents free of divider lines along the page edge.
 
 ## Edges
 

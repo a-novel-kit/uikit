@@ -42,8 +42,8 @@ Errors use an alert live region; other tones use status. Override `role` for sta
 <style>
   .alert {
     --alert-direction: to right;
-    /* Slimmer than a spacing step, in proportion with the compact box. */
-    --alert-accent-width: calc(var(--border-width-base) * 3);
+    /* A focused error summary widens the leading accent without shifting the text. */
+    --alert-accent-width: calc(var(--border-width-base) * 3 + var(--alert-focus-width, 0px));
 
     display: flex;
     align-items: center;
@@ -112,7 +112,8 @@ Errors use an alert live region; other tones use status. Override `role` for sta
 
   @media (forced-colors: active) {
     .alert {
-      border: var(--border-width-thin) solid CanvasText;
+      border-inline-start: var(--alert-accent-width) solid CanvasText;
+      padding-inline-start: calc(var(--space-4) - var(--alert-accent-width));
     }
   }
 </style>

@@ -399,11 +399,12 @@ swaps for the field once the page hydrates.
       background-color var(--motion-state),
       color var(--motion-state);
     cursor: pointer;
+    border: var(--border-width-thin) solid transparent;
     border-radius: var(--radius-sm);
     background: var(--color-action-neutral);
-    padding-inline: var(--space-2);
-    /* off-scale: half a grid step above and below its line, as a badge's */
-    padding-block: calc(var(--size-1) / 2);
+    padding-inline: calc(var(--space-2) - var(--border-width-thin));
+    /* off-scale: half a grid step on each side of the text includes the border, as on a badge */
+    padding-block: calc(var(--size-1) / 2 - var(--border-width-thin));
     min-inline-size: var(--icon-size-lg);
     color: var(--color-text-secondary);
     font: var(--text-tag);
@@ -440,14 +441,27 @@ swaps for the field once the page hydrates.
   }
 
   .accent {
-    --chip-fill: var(--color-tint-pressure-lit);
-    --chip-ink: var(--color-ink-pressure-lit);
+    --chip-fill: var(--color-tint-pressure-label);
+    --chip-ink: var(--color-ink-pressure-label);
   }
 
   /* Chosen, a chip reads as the badge that shows the same choice. */
   .chip:has(:checked) {
+    border-color: var(--color-label-border);
     background: var(--chip-fill);
     color: var(--chip-ink);
+  }
+
+  @media (forced-colors: none) {
+    .accent .chip:has(:checked)::before {
+      position: absolute;
+      mask: var(--mask-label);
+      inset: 0;
+      box-shadow: var(--shadow-accent-label);
+      border-radius: inherit;
+      pointer-events: none;
+      content: "";
+    }
   }
 
   /* The ring stays clear of the next chip, the chips' gap apart. */
@@ -474,7 +488,7 @@ swaps for the field once the page hydrates.
   /* Forced colors drop the chip's fill, so a border keeps its shape, as Badge does. */
   @media (forced-colors: active) {
     .chip {
-      border: var(--border-width-thin) solid CanvasText;
+      border-color: CanvasText;
     }
 
     /* The choice fills the chip, so the outline stays free for the focus ring. */

@@ -101,6 +101,10 @@ so its accessible name, description, required state, and invalid state stay conn
     min-inline-size: 0;
   }
 
+  .field:has(:global(.well.lg)) {
+    --field-message-inset: calc(var(--space-4) + var(--border-width-field));
+  }
+
   /* The label row keeps its actions at the end and wraps them under a long label. */
   .label-row {
     display: flex;

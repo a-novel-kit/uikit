@@ -224,7 +224,8 @@ no private environment data.
 - Every line takes its role's token from the Color system's line table, and a surface that holds controls carries
   `data-island`. A section's
   title comes from `Section`, outside its cards.
-- Nothing glows, and gradients avoid muddy midpoints.
+- Only the [label treatments](https://a-novel-kit.github.io/uikit/?path=/docs/foundations-color-system--documentation#labels)
+  use a backlight. Gradients avoid muddy midpoints.
 - Semantic names survive a palette or density change, and translucent interaction layers stay distinct on every
   surface without a second hard-coded color system.
 - Public components stay small semantic bricks, and optional presentation composes without boolean or position props.

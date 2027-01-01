@@ -74,7 +74,7 @@ Provide a meaningful `label` for either representation.
   .square,
   .square span,
   .square img {
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
   }
   .sm {
     inline-size: var(--control-height-sm);

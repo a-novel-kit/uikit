@@ -12,6 +12,40 @@ A failure, a refusal or anything the reader must act on renders in a toned feedb
 an `Alert` inside a section, an `InlineMessage` beside a control, a `StatusState` when it replaces the page. The tone,
 icon and accent bar carry its meaning at a glance. Plain secondary text stays for neutral descriptions.
 
+## Choose the message
+
+For a read, show [progress](#progress-and-placeholders) while automatic retries continue. Once the reader can act, use the first matching row.
+
+| Situation                           | What to show                                                                                                                                     |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The whole view cannot load          | Keep the heading. Put a `StatusState` where content belongs with a way to retry or leave.                                                        |
+| One section fails                   | Put an `Alert` in the section. Retry only its read and leave other controls available.                                                           |
+| A save completes in part            | Focus an `ErrorSummary`. Say what saved first. Name the unfinished step and retry it on the existing record.                                     |
+| A submitted value needs correction  | Focus an `ErrorSummary` on every refusal. Link to each field in order by its stable ID. Repeat its message as the field’s `error`.               |
+| A save fails without a field to fix | Put an `Alert` above the action. In a scrolling form focus an `ErrorSummary` with no links at the top. Keep the draft and give a next step.      |
+| A field rejects input before submit | Show the limit or accepted format in its `error` beside the hint. Keep focus at the control.                                                     |
+| A search has no matches             | Keep the query. Offer to clear it in an informational `StatusState`. An empty collection gets `EmptyState` and its first action.                 |
+| Background work finishes            | Put an `InlineMessage` by the result or a toast if the result is elsewhere. Announce once without moving focus. A required action stays visible. |
+
+### Write the recovery
+
+Lead with the result, then give one attainable next step. Use a known limit, preserve the reader’s work and keep
+service codes out of the copy. Never promise that a write succeeded or failed when the response left it uncertain.
+
+| Evidence                              | Message                                                                |
+| ------------------------------------- | ---------------------------------------------------------------------- |
+| A field exceeded its limit            | Shorten the title to 80 characters or fewer.                           |
+| The record saved but the image failed | Project saved. Choose a smaller logo or remove it.                     |
+| A request was throttled               | Wait a few minutes and try again.                                      |
+| A response was lost                   | We couldn’t confirm the save. Check your projects before trying again. |
+
+Use one announcement for the change. Field errors stay connected by `aria-describedby` and `aria-invalid`.
+A search count can announce zero results while the empty panel stays quiet. Test a second failed submit, keyboard
+activation of each summary link and correction without losing the other entries.
+
+An `ErrorSummary` marks the leading edge, on the left in English and French. Focus widens that accent
+without moving the message. Keep the other edges clear. A link inside the summary keeps its own focus ring.
+
 ## Inline messages
 
 <Canvas of={Stories.Messages} />
@@ -37,9 +71,9 @@ compact without a heading competing for attention.
 
 <Canvas of={Stories.ProgressAndLoading} />
 
-A failed read shows no error while the page cannot do without its data. Static data, what a page always shows about
-the visitor, such as their name or settings, keeps its `Skeleton` while the page reads it again until it arrives.
-Dynamic data, such as a paginated list, retries a few times, then shows its error in a toned box.
+Keep a `Skeleton` in the space reserved for account details while the page retries that read. A dynamic list can
+retry briefly. When automatic retries end, follow [Choose the message](#choose-the-message). Preserve any data the
+reader can still use.
 
 ## Empty content
 
@@ -60,7 +94,7 @@ The four tones stay visible for comparison. Dismiss controls are pinned in this 
 
 <InlineMessage tone="loading">Loading account</InlineMessage>
 
-<Alert tone="error" title="Account unavailable">The service could not be reached.</Alert>
+<Alert tone="error" title="Account unavailable">Try loading your account again in a few minutes.</Alert>
 ```
 
 The same status graphic and neutral text hierarchy appear at every size. `Alert` supports an `icon`

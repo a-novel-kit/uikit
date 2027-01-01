@@ -1,16 +1,61 @@
 /// <reference types="vite/client" />
+/// <reference types="@vitest/browser-playwright" />
 import Alert from "./Alert.svelte";
+import ErrorSummary from "./ErrorSummary.svelte";
 
 import { createRawSnippet } from "svelte";
 
-import { describe, expect, it } from "vitest";
-import { page } from "vitest/browser";
+import { describe, expect, it, onTestFinished } from "vitest";
+import { cdp, page } from "vitest/browser";
 
 import "@a-novel-kit/uikit-tokens/tokens.css";
 
 import { render } from "@testing-library/svelte";
 
 describe("Alert presentation", () => {
+  it("marks a focused error summary by widening only the leading accent", async () => {
+    const { getByRole } = render(ErrorSummary, {
+      errors: [{ id: "title", href: "#title", message: "Give the project a title." }],
+    });
+    const summary = getByRole("alert");
+    const alert = getByRole("presentation");
+    const resting = getComputedStyle(alert).backgroundImage;
+    const link = getByRole("link");
+    const start = link.getBoundingClientRect().left;
+
+    summary.focus({ focusVisible: true });
+    expect(summary.matches(":focus-visible")).toBe(true);
+    expect(getComputedStyle(summary).outlineStyle).toBe("none");
+    expect(getComputedStyle(alert).backgroundImage).toMatch(/to right, .+ 6px, .+ 6px/);
+    expect(link.getBoundingClientRect().left).toBe(start);
+    link.focus({ focusVisible: true });
+    expect(getComputedStyle(link).outlineStyle).toBe("solid");
+    expect(getComputedStyle(alert).backgroundImage).toBe(resting);
+  });
+
+  it.each(["ltr", "rtl"] as const)("keeps the %s summary in place in forced colors", async (dir) => {
+    const { getByRole } = render(ErrorSummary, {
+      dir,
+      errors: [{ id: "title", href: "#title", message: "Give the project a title." }],
+    });
+    const summary = getByRole("alert");
+    const alert = getByRole("presentation");
+    const link = getByRole("link");
+    const start = link.getBoundingClientRect().left;
+
+    const session = cdp();
+    onTestFinished(async () => {
+      await session.send("Emulation.setEmulatedMedia", { features: [] });
+    });
+    await session.send("Emulation.setEmulatedMedia", { features: [{ name: "forced-colors", value: "active" }] });
+
+    expect(getComputedStyle(alert).borderInlineStartWidth).toBe("3px");
+    expect(link.getBoundingClientRect().left).toBe(start);
+    summary.focus({ focusVisible: true });
+    expect(getComputedStyle(alert).borderInlineStartWidth).toBe("6px");
+    expect(link.getBoundingClientRect().left).toBe(start);
+  });
+
   it.each([320, 1100])("centers the icon on the title's first line, above wrapped content at %ipx", async (width) => {
     await page.viewport(width, 800);
     const { getByRole, rerender } = render(Alert, {

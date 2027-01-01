@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { resolveColor, settledStyle } from "../../test/style";
+import { contrast, painted, resolveColor, settledStyle } from "../../test/style";
 import Card from "./Card.svelte";
 import ChipGroup from "./ChipGroup.svelte";
 import Combobox from "./Combobox.svelte";
@@ -160,17 +160,32 @@ beforeAll(() => page.viewport(1280, 800));
 afterAll(() => page.viewport(414, 896));
 
 describe("a field's border", () => {
-  it.each(fields)("rings a %s outside an island as a ghost card", async (_, renderField) => {
+  it.each(["amber", "magenta", "blue"])("keeps a field distinguishable at the peak of the %s lamp", (hue) => {
+    const canvas = resolveColor("var(--color-surface-canvas)");
+    const lamp = resolveColor(`color-mix(in oklab, var(--color-lamp-${hue}) var(--lamp-peak), transparent)`);
+    const well = resolveColor("var(--color-control-surface)");
+    const border = painted(canvas, lamp, well, resolveColor("var(--color-field-border)"));
+    expect(contrast(border, painted(canvas, lamp))).toBeGreaterThanOrEqual(3);
+    expect(contrast(border, painted(canvas, lamp, well))).toBeGreaterThanOrEqual(3);
+  });
+
+  it.each(fields)("uses the field border on a %s outside an island", async (_, renderField) => {
     const control = renderField(document.body, {});
 
-    expect((await settledStyle(outline(control))).borderTopColor).toBe(resolveColor("var(--color-border-default)"));
+    const css = await settledStyle(outline(control));
+    expect(css.borderTopColor).toBe(resolveColor("var(--color-field-border)"));
+    expect(css.borderTopWidth).toBe("1px");
+    expect(css.boxShadow.includes("inset")).toBe(matchMedia("(resolution < 2dppx) and (forced-colors: none)").matches);
   });
 
   it.each(fields)("drops the ring of a %s in a card", async (_, renderField) => {
     const card = render(Card, { props: { "data-testid": "card" } }).getByTestId("card");
     const control = renderField(card, {});
 
-    expect((await settledStyle(outline(control))).borderTopColor).toBe(resolveColor("transparent"));
+    const css = await settledStyle(outline(control));
+    expect(css.borderTopColor).toBe(resolveColor("transparent"));
+    expect(css.borderTopWidth).toBe("1px");
+    expect(css.boxShadow).toBe("none");
   });
 
   it.each(fields)("outlines a %s the keyboard focuses in the focus color", async (_, renderField) => {
@@ -179,27 +194,27 @@ describe("a field's border", () => {
     await userEvent.tab();
 
     expect(document.activeElement).toBe(control);
-    expect((await settledStyle(outline(control))).borderTopColor).toBe(
-      resolveColor("var(--color-control-border-focus)")
-    );
+    const css = await settledStyle(outline(control));
+    expect(css.borderTopColor).toBe(resolveColor("var(--color-control-border-focus)"));
+    expect(css.boxShadow).not.toContain("inset");
   });
 
   it.each(fields)("outlines an invalid %s in the error color", async (_, renderField) => {
     const control = renderField(document.body, { invalid: true });
 
-    expect((await settledStyle(outline(control))).borderTopColor).toBe(
-      resolveColor("var(--color-feedback-error-border)")
-    );
+    const css = await settledStyle(outline(control));
+    expect(css.borderTopColor).toBe(resolveColor("var(--color-feedback-error-border)"));
+    expect(css.boxShadow).toBe("none");
   });
 
   it.each(fields)("keeps the ring of a disabled %s, so it still reads as a field", async (_, renderField) => {
     const control = renderField(document.body, { disabled: true });
 
-    expect((await settledStyle(outline(control))).borderTopColor).toBe(resolveColor("var(--color-border-default)"));
+    expect((await settledStyle(outline(control))).borderTopColor).toBe(resolveColor("var(--color-field-border)"));
   });
 
   it.each(outsideIslands)("rings a field on $name", async (surface) => {
-    expect((await settledStyle(inputOn(surface))).borderTopColor).toBe(resolveColor("var(--color-border-default)"));
+    expect((await settledStyle(inputOn(surface))).borderTopColor).toBe(resolveColor("var(--color-field-border)"));
   });
 
   it.each(islands)("drops the ring of a field in $name", async (surface) => {

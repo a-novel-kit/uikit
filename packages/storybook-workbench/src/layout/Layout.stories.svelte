@@ -9,17 +9,20 @@
     Input,
     PageHeader,
     Section,
+    Select,
     Separator,
     SplitPane,
     Stack,
+    StickyBar,
     Switch,
   } from "@a-novel-kit/uikit";
-  import { fixedChecked } from "@a-novel-kit/uikit-storybook";
+  import { fixedChecked, fixedSelect } from "@a-novel-kit/uikit-storybook";
 
-  import { Search as SearchIcon, ArrowDownUp as SortIcon } from "@lucide/svelte";
+  import { LibraryBig, Search as SearchIcon } from "@lucide/svelte";
   import { defineMeta } from "@storybook/svelte-vite";
   import { expect, within } from "storybook/test";
 
+  const sortController = fixedSelect<string>("edited");
   const sectionSwitchController = fixedChecked(true);
 
   const ghostItems = [
@@ -88,24 +91,39 @@
     docs: {
       description: {
         story:
-          "A header's actions sit at the end of its row. An action that sets `flex: 1`, such as a search, fills the width the title leaves.",
+          "Search fills the space before sort and creation. The footer keeps the total and matches in view as the list scrolls.",
       },
     },
   }}
   asChild
 >
-  <Container size="lg">
-    <PageHeader title="Your projects" description="12 projects">
-      {#snippet actions()}
-        <div class="header-search">
-          <Input type="search" aria-label="Search projects" placeholder="Search">
-            {#snippet startAdornment()}<SearchIcon size="var(--icon-size-sm)" aria-hidden="true" />{/snippet}
-          </Input>
+  <Container size="md">
+    <Stack gap="4">
+      <div class="collection-header">
+        <PageHeader title="Projects" />
+        <Input type="search" aria-label="Search projects" placeholder="Search projects" value="harbor">
+          {#snippet startAdornment()}<SearchIcon size="var(--icon-size-sm)" aria-hidden="true" />{/snippet}
+        </Input>
+        <Select
+          aria-label="Sort by"
+          controller={sortController}
+          options={[
+            { value: "edited", label: "Recently edited" },
+            { value: "title", label: "Title A to Z" },
+          ]}
+        />
+        <Button>Create a project</Button>
+      </div>
+      <Card><strong>The harbor lights</strong></Card>
+      <StickyBar edge="end">
+        <div class="counts" role="status">
+          <LibraryBig size="var(--icon-size-sm)" aria-hidden="true" />
+          100 projects
+          <span aria-hidden="true">·</span>
+          <span class="matches">1 result</span>
         </div>
-        <Button variant="outline" tone="neutral"><SortIcon size="var(--icon-size-sm)" />Last edited</Button>
-        <Button>New project</Button>
-      {/snippet}
-    </PageHeader>
+      </StickyBar>
+    </Stack>
   </Container>
 </Story>
 
@@ -217,14 +235,14 @@
     docs: {
       description: {
         story:
-          "Each item of a collection is a ghost card: the canvas's own color under a raised card's veil and blur, ringed in the veil that fills it once lit, double weight on the canvas. It lights as a raised card under the pointer, or once something in it takes the keyboard's focus. The items run down one column before the next, each as tall as it needs.",
+          "A ghost card groups an item with its link: the canvas's own color under a raised card's veil and blur, ringed in the veil that fills it once lit, double weight on the canvas. It lights as a raised card under the pointer, or once something in it takes the keyboard's focus. The list keeps its reading order at every width.",
       },
     },
   }}
   asChild
 >
-  <Container size="lg">
-    <ul class="mosaic">
+  <Container size="md">
+    <ul class="collection">
       {#each ghostItems as item (item.title)}
         <li>
           <Card surface="ghost">
@@ -289,25 +307,40 @@
 </Story>
 
 <style>
-  /* The items run down one column before the next, each as tall as it needs. */
-  .mosaic {
-    column-gap: var(--space-4);
-    columns: 3 14rem;
+  .collection {
+    display: grid;
+    gap: var(--space-4);
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .mosaic > li {
-    break-inside: avoid;
-    padding-block-end: var(--space-4);
-  }
-  .mosaic a,
+  .collection a,
   .item-link {
     color: var(--color-text-primary);
     font-weight: var(--font-weight-bold);
   }
-  .header-search {
-    flex: 1;
+  .collection-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .counts {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+    color: var(--color-text-muted);
+    font: var(--text-meta);
+    font-variant-numeric: tabular-nums;
+  }
+  .matches {
+    color: var(--color-text-accent);
+  }
+  @media (min-width: 48rem) {
+    .collection-header {
+      grid-template-columns: auto minmax(0, 1fr) calc(var(--layout-sidebar-min) * var(--ratio-density)) auto;
+    }
   }
   strong {
     color: var(--color-text-primary);

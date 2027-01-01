@@ -166,10 +166,8 @@ URLs and the current destination are supplied by the caller.
     align-items: center;
     inline-size: var(--control-height-sm);
   }
-  /* A compact item holds only its icon, so it keeps the radius of a square button. */
   .compact {
     justify-content: center;
-    border-radius: var(--radius-md);
     padding: 0;
     min-inline-size: var(--control-height-sm);
   }

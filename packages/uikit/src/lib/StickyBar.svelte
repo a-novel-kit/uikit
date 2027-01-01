@@ -45,7 +45,7 @@ and the bar stays clear of them.
      its frost, as the navigation does, so its controls stand clear of the content. */
   .end {
     inset-block-end: var(--shell-sticky-bottom, 0);
-    background: color-mix(in oklab, var(--color-surface-canvas) var(--color-mix-12), transparent);
+    background: var(--color-surface-canvas-glass);
   }
 
   .bleed {

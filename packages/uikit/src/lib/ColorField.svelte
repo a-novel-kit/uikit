@@ -151,6 +151,7 @@ color with `customColorStyle`.
 <style>
   /* A field stretched by what holds it keeps its parts packed at its start. */
   .color-field {
+    --field-message-inset: var(--space-2);
     display: grid;
     align-content: start;
     gap: var(--space-2);
@@ -180,7 +181,7 @@ color with `customColorStyle`.
     display: grid;
     place-content: start;
     gap: var(--space-1);
-    padding: calc(var(--space-2) - var(--border-width-outline));
+    padding: calc(var(--space-2) - var(--border-width-field));
   }
 
   /* A choice is a square, the least size a pointer needs, filled as a neutral action is unless it has a hue. It

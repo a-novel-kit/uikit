@@ -162,9 +162,7 @@ item.
     font: var(--text-action-lg);
   }
 
-  /* A square holds only an icon, and the radius of a labeled button would round it. */
   .square {
-    border-radius: var(--radius-md);
     padding: 0;
     aspect-ratio: 1;
   }

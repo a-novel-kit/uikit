@@ -12,6 +12,7 @@
     FileInput,
     FormActions,
     Grid,
+    IconButton,
     Input,
     PasswordInput,
     RadioGroup,
@@ -25,7 +26,7 @@
   } from "@a-novel-kit/uikit";
   import { reviewStoryGlobals } from "@a-novel-kit/uikit-storybook";
 
-  import { Lock as LockIcon, Search as SearchIcon, Users as UsersIcon } from "@lucide/svelte";
+  import { ListFilter, Lock as LockIcon, Search as SearchIcon, Users as UsersIcon } from "@lucide/svelte";
   import { defineMeta } from "@storybook/svelte-vite";
 
   const visibilityOptions = [
@@ -495,23 +496,24 @@
 <Story name="Validation summary" asChild>
   <form class="form" onsubmit={(event) => event.preventDefault()}>
     <ErrorSummary
+      title="Check these fields"
       errors={[
-        { id: "display-name", href: "#invalid-display-name", message: "Enter a display name" },
-        { id: "visibility", href: "#invalid-visibility", message: "Choose a visibility" },
+        { id: "display-name", href: "#invalid-display-name", message: "Enter a display name." },
+        { id: "visibility", href: "#invalid-visibility", message: "Choose who can see your project." },
       ]}
     />
-    <Field controlId="invalid-display-name" label="Display name" error="Enter a display name" required>
+    <Field controlId="invalid-display-name" label="Display name" error="Enter a display name." required>
       {#snippet children(control)}
         <Input {...control} invalid />
       {/snippet}
     </Field>
-    <Field controlId="invalid-visibility" label="Visibility" error="Choose a visibility" required>
+    <Field controlId="invalid-visibility" label="Visibility" error="Choose who can see your project." required>
       {#snippet children(control)}
         <Select
           {...control}
           controller={invalidVisibilityController}
           options={visibilityOptions}
-          placeholder="Choose a visibility"
+          placeholder="Select visibility"
           invalid
         />
       {/snippet}
@@ -521,12 +523,14 @@
 </Story>
 
 <Story name="Validation on raised surface" asChild>
-  <div class="raised-surface" data-island>
-    <Field label="Project name" error="Enter a project name." required>
-      {#snippet children(control)}
-        <Input {...control} invalid />
-      {/snippet}
-    </Field>
+  <div class="form">
+    <Card>
+      <Field label="Project name" error="Enter a project name." required>
+        {#snippet children(control)}
+          <Input {...control} invalid />
+        {/snippet}
+      </Field>
+    </Card>
   </div>
 </Story>
 
@@ -535,6 +539,16 @@
     {#snippet startAdornment()}<SearchIcon size="var(--icon-size-sm)" aria-hidden="true" />{/snippet}
   </Input>
 {/snippet}
+
+<Story name="Control row" asChild>
+  <div class="control-row">
+    {@render searchField()}
+    <IconButton label="Filter projects" variant="outline" tone="neutral">
+      <ListFilter size="var(--icon-size-sm)" aria-hidden="true" />
+    </IconButton>
+    <Button>Create a project</Button>
+  </div>
+</Story>
 
 {#snippet surfaces()}
   <div class="surfaces">
@@ -564,7 +578,7 @@
     docs: {
       description: {
         story:
-          "A field outside an island, on the canvas or a sticky bar, takes a ghost card's ring, so it stays in view. In a card, a dialog or another island, the island's tone carries the well, and only focus and errors outline it.",
+          "A field on the dark canvas or a sticky bar has a brighter border than a static label. In a card, a dialog or another island, the island's tone carries the well, and only focus and errors outline it.",
       },
     },
   }}
@@ -778,16 +792,16 @@
 </Story>
 
 <style>
+  .control-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--space-3);
+    max-inline-size: var(--layout-container-sm);
+  }
+
   .form {
     display: grid;
     gap: var(--space-4);
-    inline-size: min(100%, var(--layout-container-sm));
-  }
-  .raised-surface {
-    border: var(--border-width-thin) solid var(--color-border-divider);
-    border-radius: var(--radius-md);
-    background: var(--color-surface-island-glass);
-    padding: var(--space-4);
     inline-size: min(100%, var(--layout-container-sm));
   }
   .surfaces {

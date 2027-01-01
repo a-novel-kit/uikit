@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Button, Field, Input, Link } from "../src/lib";
+  import { Button, type ComponentSize, Field, Input, Link } from "../src/lib";
 
-  let { action }: { action: "none" | "link" | "button" } = $props();
+  let { action, controlSize }: { action: "none" | "link" | "button"; controlSize?: ComponentSize } = $props();
 </script>
 
 {#snippet actions()}
@@ -12,6 +12,11 @@
   {/if}
 {/snippet}
 
-<Field label="Password" labelActions={action === "none" ? undefined : actions}>
-  {#snippet children(control)}<Input {...control} />{/snippet}
+<Field
+  label="Password"
+  hint="At least 12 characters."
+  error="Too short."
+  labelActions={action === "none" ? undefined : actions}
+>
+  {#snippet children(control)}<Input {...control} {controlSize} />{/snippet}
 </Field>

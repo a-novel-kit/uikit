@@ -17,7 +17,35 @@ the work to the change: a new variant takes a sentence per step, a new flow take
 6. Write the component contract: anatomy, states and behavior.
 7. Review the render: judge the result in the browser.
 
-The design contract records the outcome of every step.
+The design contract records the outcome of every step. For a familiar screen, use the defaults below.
+
+## Start with the defaults
+
+For an existing product, inherit its shell, lamp, type, color roles and motion. Start with the closest working screen.
+Spend design time on the task the reader faces. A routine screen needs no new visual direction.
+
+1. Write the action that finishes the task. Give that action the one lit button. If the task is reading, the view can have none.
+2. Pick the first matching [page pattern](?path=/docs/guidelines-content-layout--documentation#page-anatomy). Keep the same heading, content and action order in the DOM and on screen.
+3. Fill each slot with an existing component. Take its size, surface and states together. Check the [control row](?path=/story/forms-controls--control-row) before adding any local CSS.
+4. For each read and write, name what remains usable on failure. That decides [where feedback goes](?path=/docs/feedback-status--documentation#choose-the-message).
+5. Render the ordinary case beside the hardest one. Start with no data, one item, the longest translated item, and a failed action after scrolling. Drop the states the task cannot reach.
+
+Stop when the default works. If it fails, name the task it blocks and change the smallest part that fixes it.
+Keep a product exception beside its screen. When the same need recurs, update the shared example and its rule together.
+A new family or visual direction goes through the full process below.
+
+### Check the result
+
+Check the whole screen inside its real shell. A component preview alone misses the space a rail or a sticky bar takes.
+
+| Change one thing                      | What must stay true                                                              |
+| ------------------------------------- | -------------------------------------------------------------------------------- |
+| Open the rail or switch to French     | The heading and body keep their edges. No action wraps onto a line on its own.   |
+| Switch a label to an icon             | The control keeps its height, corners, focus ring and accessible name.           |
+| Remove the image, description or tags | The name stays visible. Missing content leaves no empty row.                     |
+| Sort, search or append more items     | Reading order follows the visible order. Keyboard focus stays visible.           |
+| Submit twice with a field still wrong | Each refusal leads to the correction. Every other entry survives.                |
+| Lose the response after submitting    | The message distinguishes a confirmed result from one the reader needs to check. |
 
 ## How to decide
 
@@ -276,7 +304,7 @@ job best.
 - A new shared pattern passed the five reuse criteria.
 - Shared abstractions stop at generic behavior and geometry, and application shells and workflows stay in the
   application.
-- The visual thesis is specific to the product and names its anti-goals.
+- The screen follows the product’s [defaults](#start-with-the-defaults). A new direction names the problem it solves.
 - Foundations derive from compact relationships, and each optical exception is documented.
 - Every meaningful state, input mode, content stress and accessibility behavior has an owner.
 - Persistent states keep their meaning under hover, active and focus.

@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { colorSystem } from "@a-novel-kit/uikit-tokens/palette";
 import "@a-novel-kit/uikit-tokens/tokens.css";
+import tokens from "@a-novel-kit/uikit-tokens/tokens.css?inline";
 
 import Color from "colorjs.io";
 
@@ -45,6 +46,29 @@ function sample(background: string, foreground = "--color-text-primary") {
 }
 
 describe("shared dark theme", () => {
+  it("resolves every root token, including aliases, without missing references or cycles", () => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(tokens);
+    const names = Array.from(sheet.cssRules).flatMap((rule) =>
+      rule instanceof CSSStyleRule && rule.selectorText === ":root" ? Array.from(rule.style) : []
+    );
+    const root = getComputedStyle(document.documentElement);
+    expect(names).toContain("--color-surface-canvas");
+    expect(names.filter((name) => name.startsWith("--") && !root.getPropertyValue(name).trim())).toEqual([]);
+  });
+
+  it.each(["canvas", "island-glass", "island-strong", "island-subtle"])(
+    "keeps body text, secondary text, hints and links legible on %s",
+    (surface) => {
+      for (const role of ["primary", "secondary", "muted", "link"]) {
+        const { background, foreground } = sample(`--color-surface-${surface}`, `--color-text-${role}`);
+        expect(foreground.contrast(background, "WCAG21"), role).toBeGreaterThanOrEqual(
+          colorSystem.contrast.minimumNormalText
+        );
+      }
+    }
+  );
+
   it("renders the agreed blue-black canvas in CSS, palette metadata, and Storybook chrome", () => {
     const canvas = sample("--color-surface-canvas").background;
     const colors = [canvas, new Color(colorSystem.canvas)];
@@ -80,15 +104,10 @@ describe("shared dark theme", () => {
 
   // The lamp is brightest in the viewport's corner, where navigation sits; a card that holds a field starts further
   // out, where at most three quarters of the peak reaches it.
-  it.each([
-    ["ember", "var(--color-lamp-amber)"],
-    ["magenta", "var(--base-pressure)"],
-    ["brand", "var(--base-brand)"],
-    ["signal", "var(--base-signal)"],
-  ])("keeps a field hint readable on a frosted card under the %s lamp", (_, lamp) => {
+  it.each(["amber", "magenta", "blue"])("keeps a field hint readable on a frosted card under the %s lamp", (hue) => {
     const layers = [
       "var(--color-surface-canvas)",
-      `color-mix(in oklab, ${lamp} calc(var(--lamp-peak) * 0.75), transparent)`,
+      `color-mix(in oklab, var(--color-lamp-${hue}) calc(var(--lamp-peak) * 0.75), transparent)`,
       "var(--color-surface-island-glass)",
     ].map((layer) => {
       const element = document.body.appendChild(document.createElement("span"));
