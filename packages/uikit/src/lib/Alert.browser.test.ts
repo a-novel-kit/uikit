@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 import Alert from "./Alert.svelte";
+import ErrorSummary from "./ErrorSummary.svelte";
 
 import { createRawSnippet } from "svelte";
 
@@ -11,6 +12,26 @@ import "@a-novel-kit/uikit-tokens/tokens.css";
 import { render } from "@testing-library/svelte";
 
 describe("Alert presentation", () => {
+  it("marks a focused error summary by widening only the leading accent", async () => {
+    const { getByRole } = render(ErrorSummary, {
+      errors: [{ id: "title", href: "#title", message: "Give the project a title." }],
+    });
+    const summary = getByRole("alert");
+    const alert = getByRole("presentation");
+    const resting = getComputedStyle(alert).backgroundImage;
+    const link = getByRole("link");
+    const start = link.getBoundingClientRect().left;
+
+    summary.focus({ focusVisible: true });
+    expect(summary.matches(":focus-visible")).toBe(true);
+    expect(getComputedStyle(summary).outlineStyle).toBe("none");
+    expect(getComputedStyle(alert).backgroundImage).toMatch(/to right, .+ 6px, .+ 6px/);
+    expect(link.getBoundingClientRect().left).toBe(start);
+    link.focus({ focusVisible: true });
+    expect(getComputedStyle(link).outlineStyle).toBe("solid");
+    expect(getComputedStyle(alert).backgroundImage).toBe(resting);
+  });
+
   it.each([320, 1100])("centers the icon on the title's first line, above wrapped content at %ipx", async (width) => {
     await page.viewport(width, 800);
     const { getByRole, rerender } = render(Alert, {

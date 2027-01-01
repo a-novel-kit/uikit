@@ -71,7 +71,7 @@ The brand's ink fills small active marks such as a checked box or a switch (`--c
 Disabled controls use neutral surface, border, and text tokens. Feedback components pair color with a label or icon. Primitive palette steps remain
 available for design-system work.
 
-For tags, counts and categories, follow the [label guide](https://a-novel-kit.github.io/uikit/?path=/docs/foundations-color-system--documentation#labels).
+For tags and categories, follow the [label guide](https://a-novel-kit.github.io/uikit/?path=/docs/foundations-color-system--documentation#labels).
 The kit pairs `--color-ink-{neutral,pressure}-label` with the matching opaque `--color-tint-{neutral,pressure}-label`
 so the background under a row can change without affecting the text.
 

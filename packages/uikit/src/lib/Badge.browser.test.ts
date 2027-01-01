@@ -90,7 +90,7 @@ describe("Badge fill", () => {
 
   // Passive labels have their own colors, independent of hover and feedback states.
   it.each([
-    ["neutral", "--color-ink-neutral-label", "--color-tint-neutral-label", 6.5],
+    ["neutral", "--color-ink-neutral-label", "--color-tint-neutral-label", 9.5],
     ["brand", "--color-ink-brand-lit", "--color-tint-brand-lit", 4.5],
     ["accent", "--color-ink-pressure-label", "--color-tint-pressure-label", 4.9],
     ["warning", "--color-ink-pressure-lit", "--color-tint-pressure-lit", 4.5],

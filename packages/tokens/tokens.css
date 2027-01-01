@@ -138,8 +138,8 @@
   --color-tint-brand-lit: var(--color-brand-4);
   --color-tint-pressure-lit: var(--color-pressure-4);
   --color-tint-signal-lit: var(--color-signal-4);
-  /* Opaque fills keep label contrast stable on hover. Neutral ink measures 6.6:1 and accent ink 5:1 in sRGB. */
-  --color-ink-neutral-label: color-mix(in oklab, var(--color-neutral-12) var(--color-mix-3), var(--base-neutral));
+  /* Opaque fills keep label contrast stable on hover. */
+  --color-ink-neutral-label: color-mix(in oklab, var(--color-neutral-12) var(--color-mix-8), var(--base-neutral));
   --color-tint-neutral-label: color-mix(in oklab, var(--color-neutral-4) var(--color-mix-10), var(--color-surface-canvas));
   --color-ink-pressure-label: color-mix(in oklab, var(--color-neutral-12) var(--color-mix-2), var(--base-pressure));
   --color-tint-pressure-label: color-mix(in oklab, var(--color-pressure-1) var(--color-mix-10), var(--color-surface-canvas));
@@ -394,9 +394,9 @@
   );
   /* Extend the mask past each edge so the glow can fade without clipping. */
   --shadow-neutral-label: 0 0 calc(var(--blur-base) / 2)
-    color-mix(in oklab, var(--base-neutral) var(--color-mix-8), transparent);
+    color-mix(in oklab, var(--base-neutral) var(--color-mix-5), transparent);
   --shadow-accent-label: 0 0 calc(var(--blur-base) / 2)
-    color-mix(in oklab, var(--base-pressure) var(--color-mix-11), transparent);
+    color-mix(in oklab, var(--base-pressure) var(--color-mix-6), var(--base-neutral) var(--color-mix-2));
   --mask-label: linear-gradient(
       to bottom right,
       currentColor 15%,

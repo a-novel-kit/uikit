@@ -88,13 +88,10 @@ Mount after validation and enable `focusOnMount` when focus should move to the s
 </section>
 
 <style>
-  .error-summary {
-    border-radius: var(--radius-lg);
-  }
-
   .error-summary:focus-visible {
-    outline: var(--focus-ring-width) solid var(--color-feedback-error-text);
-    outline-offset: var(--focus-ring-offset);
+    --alert-focus-width: var(--focus-ring-width);
+
+    outline: none;
   }
 
   .title,

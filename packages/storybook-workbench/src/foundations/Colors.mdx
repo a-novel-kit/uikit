@@ -262,7 +262,7 @@ Use a `Badge` for a read-only label. Pick its tone by what the label means.
 
 | Meaning                              | Component             | Ink                          | Fill                          | Minimum contrast |
 | ------------------------------------ | --------------------- | ---------------------------- | ----------------------------- | ---------------- |
-| Free-form tag                        | `Badge`               | `--color-ink-neutral-label`  | `--color-tint-neutral-label`  | 6.5:1            |
+| Free-form tag                        | `Badge`               | `--color-ink-neutral-label`  | `--color-tint-neutral-label`  | 9.5:1            |
 | Structured category, such as a genre | `Badge tone="accent"` | `--color-ink-pressure-label` | `--color-tint-pressure-label` | 4.9:1            |
 
 ```svelte
@@ -271,7 +271,8 @@ Use a `Badge` for a read-only label. Pick its tone by what the label means.
 ```
 
 Compare [the tones on the canvas and a card](?path=/story/data-display-content--status-labels).
-Saturated magenta gives the category priority. Keep gray text readable and soften its backlight instead.
+Saturated magenta gives the category priority. Keep gray text bright enough to read at tag size.
+Use less saturation in the backlight than in the ink. Adjust the shadow tokens independently of the text.
 Show totals and search matches as plain text in the [collection footer](?path=/docs/guidelines-content-layout--documentation#collections).
 Use the existing status tones for outcomes and [feedback](?path=/docs/feedback-status--documentation#choose-the-message)
 for changes that need announcing.
