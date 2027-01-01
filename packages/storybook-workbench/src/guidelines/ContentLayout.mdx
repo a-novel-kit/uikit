@@ -127,19 +127,19 @@ Keep the list in one column. Reflow the **inside** of each row. Count the action
 - **One action per row.** Group peers in one `Card padding="none"` and separate them with `--color-border-divider`. A single button or link reaches the whole preview, including its artwork, title and empty space. Hover, press and keyboard focus identify that same area.
 - **Several actions per item.** Use [ordered cards](?path=/story/layout-primitives--ghost-cards) with `Card surface="ghost"` and `--space-4` between siblings. Give each action its own target. Keep the rest of the card available for reading and text selection.
 
-| Slot           | Wide                                              | Narrow                                                      |
-| -------------- | ------------------------------------------------- | ----------------------------------------------------------- |
-| Identity       | A mark, then the full title                       | Start with the title. Omit the mark and fallback on phones. |
-| Preview        | One line for browsing, two for comparison         | Show the full text on expansion.                            |
-| Classification | Up to two labels per kind and a count of the rest | Show two labels in total and count the rest.                |
-| Activity       | A compact fact at the end of the row              | Directly below the title.                                   |
-| Action         | A named button or link at the end of the heading  | Keep it beside the heading                                  |
+| Slot           | Wide                                              | Narrow                                        |
+| -------------- | ------------------------------------------------- | --------------------------------------------- |
+| Identity       | Optional artwork, then the full title             | Start with the title. Omit artwork on phones. |
+| Preview        | One line for browsing, two for comparison         | Show the full text on expansion.              |
+| Classification | Up to two labels per kind and a count of the rest | Show two labels in total and count the rest.  |
+| Activity       | A compact fact at the end of the row              | Directly below the title.                     |
+| Action         | A named button or link at the end of the heading  | Keep it beside the heading                    |
 
 On a phone, start the title, activity and labels at the same edge. Give a long title two lines in the preview and show it in full on expansion. Move secondary facts such as language into the expanded row. When facts align at the end on a wide screen, put their icons in a common column after the text. Reserve its width even when one fact has no icon.
 
 Where artwork fits, give landscape logos a wide slot, roughly twice as wide as it is tall. Use `object-fit: contain` and preserve transparency through upload, preview and display. Let the row show through the artwork, even on hover. Avoid clipping the corners of a wordmark.
 
-Use one generic icon for missing or unreadable logos. Only the fallback gets a tinted tile. The title starts at the same edge with either. Check a transparent wordmark, a square image and a broken image together. Omit other absent slots and their gaps.
+If the logo is missing or fails to load, omit the image column and its gap. The title and preview start at the row padding. Keep the facts and action aligned on the right. Check a portrait, a wide transparent wordmark and a row without artwork together.
 
 Choose [label tones](?path=/docs/foundations-color-system--documentation#labels) by the kind of information. Reserve signal for one real distinction, such as the most recent edit across the whole collection. A search or a sort cannot award that distinction to another item.
 
