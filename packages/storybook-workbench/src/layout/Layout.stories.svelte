@@ -13,12 +13,12 @@
     Separator,
     SplitPane,
     Stack,
+    StickyBar,
     Switch,
-    VisuallyHidden,
   } from "@a-novel-kit/uikit";
   import { fixedChecked, fixedSelect } from "@a-novel-kit/uikit-storybook";
 
-  import { Search as SearchIcon } from "@lucide/svelte";
+  import { LibraryBig, Search as SearchIcon } from "@lucide/svelte";
   import { defineMeta } from "@storybook/svelte-vite";
   import { expect, within } from "storybook/test";
 
@@ -91,32 +91,39 @@
     docs: {
       description: {
         story:
-          "Keep the total beside the title. Search fills the space before sort and creation. A filtered count belongs inside search.",
+          "Search fills the space before sort and creation. The footer keeps the total and matches in view as the list scrolls.",
       },
     },
   }}
   asChild
 >
   <Container size="md">
-    <div class="collection-header">
-      <Inline gap="3">
+    <Stack gap="4">
+      <div class="collection-header">
         <PageHeader title="Projects" />
-        <Badge aria-hidden="true">12</Badge>
-        <VisuallyHidden role="status">12 projects</VisuallyHidden>
-      </Inline>
-      <Input type="search" aria-label="Search projects" placeholder="Search projects">
-        {#snippet startAdornment()}<SearchIcon size="var(--icon-size-sm)" aria-hidden="true" />{/snippet}
-      </Input>
-      <Select
-        aria-label="Sort by"
-        controller={sortController}
-        options={[
-          { value: "edited", label: "Recently edited" },
-          { value: "title", label: "Title A to Z" },
-        ]}
-      />
-      <Button>Create a project</Button>
-    </div>
+        <Input type="search" aria-label="Search projects" placeholder="Search projects" value="harbor">
+          {#snippet startAdornment()}<SearchIcon size="var(--icon-size-sm)" aria-hidden="true" />{/snippet}
+        </Input>
+        <Select
+          aria-label="Sort by"
+          controller={sortController}
+          options={[
+            { value: "edited", label: "Recently edited" },
+            { value: "title", label: "Title A to Z" },
+          ]}
+        />
+        <Button>Create a project</Button>
+      </div>
+      <Card><strong>The harbor lights</strong></Card>
+      <StickyBar edge="end">
+        <div class="counts" role="status">
+          <LibraryBig size="var(--icon-size-sm)" aria-hidden="true" />
+          100 projects
+          <span aria-hidden="true">·</span>
+          <span class="matches">1 result</span>
+        </div>
+      </StickyBar>
+    </Stack>
   </Container>
 </Story>
 
@@ -317,6 +324,19 @@
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: var(--space-3);
+  }
+  .counts {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    border-block-start: var(--border-width-thin) solid var(--color-border-divider);
+    padding-block: var(--space-2);
+    color: var(--color-text-muted);
+    font: var(--text-meta);
+    font-variant-numeric: tabular-nums;
+  }
+  .matches {
+    color: var(--color-text-accent);
   }
   @media (min-width: 48rem) {
     .collection-header {
