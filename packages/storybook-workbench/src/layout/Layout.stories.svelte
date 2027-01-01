@@ -9,17 +9,20 @@
     Input,
     PageHeader,
     Section,
+    Select,
     Separator,
     SplitPane,
     Stack,
     Switch,
+    VisuallyHidden,
   } from "@a-novel-kit/uikit";
-  import { fixedChecked } from "@a-novel-kit/uikit-storybook";
+  import { fixedChecked, fixedSelect } from "@a-novel-kit/uikit-storybook";
 
-  import { Search as SearchIcon, ArrowDownUp as SortIcon } from "@lucide/svelte";
+  import { Search as SearchIcon } from "@lucide/svelte";
   import { defineMeta } from "@storybook/svelte-vite";
   import { expect, within } from "storybook/test";
 
+  const sortController = fixedSelect<string>("edited");
   const sectionSwitchController = fixedChecked(true);
 
   const ghostItems = [
@@ -88,24 +91,32 @@
     docs: {
       description: {
         story:
-          "A header's actions sit at the end of its row. An action that sets `flex: 1`, such as a search, fills the width the title leaves.",
+          "Keep the total beside the title. Search fills the space before sort and creation. A filtered count belongs inside search.",
       },
     },
   }}
   asChild
 >
-  <Container size="lg">
-    <PageHeader title="Your projects" description="12 projects">
-      {#snippet actions()}
-        <div class="header-search">
-          <Input type="search" aria-label="Search projects" placeholder="Search">
-            {#snippet startAdornment()}<SearchIcon size="var(--icon-size-sm)" aria-hidden="true" />{/snippet}
-          </Input>
-        </div>
-        <Button variant="outline" tone="neutral"><SortIcon size="var(--icon-size-sm)" />Last edited</Button>
-        <Button>Create a project</Button>
-      {/snippet}
-    </PageHeader>
+  <Container size="md">
+    <div class="collection-header">
+      <Inline gap="3">
+        <PageHeader title="Projects" />
+        <Badge aria-hidden="true">12</Badge>
+        <VisuallyHidden role="status">12 projects</VisuallyHidden>
+      </Inline>
+      <Input type="search" aria-label="Search projects" placeholder="Search projects">
+        {#snippet startAdornment()}<SearchIcon size="var(--icon-size-sm)" aria-hidden="true" />{/snippet}
+      </Input>
+      <Select
+        aria-label="Sort by"
+        controller={sortController}
+        options={[
+          { value: "edited", label: "Recently edited" },
+          { value: "title", label: "Title A to Z" },
+        ]}
+      />
+      <Button>Create a project</Button>
+    </div>
   </Container>
 </Story>
 
@@ -301,8 +312,16 @@
     color: var(--color-text-primary);
     font-weight: var(--font-weight-bold);
   }
-  .header-search {
-    flex: 1;
+  .collection-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+  }
+  @media (min-width: 48rem) {
+    .collection-header {
+      grid-template-columns: auto minmax(0, 1fr) calc(var(--layout-sidebar-min) * var(--ratio-density)) auto;
+    }
   }
   strong {
     color: var(--color-text-primary);
