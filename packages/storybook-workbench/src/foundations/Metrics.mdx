@@ -119,8 +119,8 @@ plane. `--shadow-{md,lg}` give an island a hairline ring and a soft shadow; its 
 `--shadow-floating` reaches every side, for a surface that floats over other islands. A
 well, such as a field, darkens the surface it sits on, so it keeps that surface's tone. A field inside an
 island, such as a card, a dialog or a fieldset, needs no border: only focus and errors outline it. A field
-outside one, on the dark canvas or a sticky bar, takes `--color-field-border` at `--border-width-outline`.
-A static label keeps its hairline on both surfaces. The [field surfaces](?path=/story/forms-controls--surfaces) story compares them.
+outside one, on the dark canvas or a sticky bar, takes `--color-field-border`. Fields and their menus reserve
+`--border-width-field` (1 px at default scale) on both surfaces. The [field surfaces](?path=/story/forms-controls--surfaces) story compares them.
 
 <div className="surface-demo">
   <section className="surface-group">
@@ -191,11 +191,13 @@ A coarse pointer adds 4 pixels to every control height. Empty space inside a but
 stays tight and its target grows through height alone. Small and medium buttons set their label in the small text
 size. Percentages, viewport units and intrinsic keywords need no token.
 
-| Contract       | Tokens                                                 |
-| -------------- | ------------------------------------------------------ |
-| Border         | `--border-width-thin`, `--border-width-outline`        |
-| Focus          | `--focus-ring-{width,offset}` and `--color-focus-ring` |
-| Disabled state | `--opacity-disabled`                                   |
+| Contract                             | Tokens                                                 |
+| ------------------------------------ | ------------------------------------------------------ |
+| Label or divider                     | `--border-width-thin`                                  |
+| Field and open list                  | `--border-width-field`                                 |
+| Ghost card or neutral outline button | `--border-width-outline`                               |
+| Focus                                | `--focus-ring-{width,offset}` and `--color-focus-ring` |
+| Disabled state                       | `--opacity-disabled`                                   |
 
 [Motion & depth](?path=/docs/foundations-motion-depth--documentation) holds the shadows, motion and layers. The
 [Button](?path=/docs/components-button--documentation) stories show these tokens on an interactive control.

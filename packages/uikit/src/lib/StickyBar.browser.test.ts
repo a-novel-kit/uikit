@@ -40,16 +40,17 @@ describe("StickyBar", () => {
   });
 
   it.each([
-    ["start", "transparent", true],
-    ["end", "var(--color-surface-canvas)", false],
-  ] as const)("uses %s edge glass or canvas without a line", (edge, background, frosted) => {
+    ["start", "transparent"],
+    ["end", "var(--color-surface-canvas-glass)"],
+  ] as const)("frosts the %s edge without a line", (edge, background) => {
     const { getByText } = render(StickyBar, { edge, children });
     const bar = getByText("Actions").parentElement!;
     const css = getComputedStyle(bar);
 
-    expect(bar.hasAttribute("data-frost")).toBe(frosted);
-    expect(css.backdropFilter.includes("blur")).toBe(frosted);
+    expect(bar.hasAttribute("data-frost")).toBe(true);
+    expect(css.backdropFilter).toContain("blur");
     expect(css.backgroundColor).toBe(resolveColor(background));
+    expect(css.backgroundColor).not.toBe(resolveColor("var(--color-surface-canvas)"));
     expect([css.borderBlockStartWidth, css.borderBlockEndWidth]).toEqual(["0px", "0px"]);
   });
 

@@ -447,7 +447,7 @@ swaps for the field once the page hydrates.
 
   /* Chosen, a chip reads as the badge that shows the same choice. */
   .chip:has(:checked) {
-    border-color: var(--color-border-default);
+    border-color: var(--color-label-border);
     background: var(--chip-fill);
     color: var(--chip-ink);
   }

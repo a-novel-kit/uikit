@@ -1,7 +1,7 @@
 <!--
 @component
-A bar that stays at one edge of the page while content scrolls under it. The top uses frosted glass and the
-bottom uses the solid canvas color.
+A bar that stays at one edge of the page while content scrolls under it, behind frosted glass: clear at the top,
+darkened to the canvas at the foot.
 A shell whose own bars cover the page's edges sets `--shell-sticky-top` and `--shell-sticky-bottom` to their sizes,
 and the bar stays clear of them.
 -->
@@ -23,33 +23,29 @@ and the bar stays clear of them.
   let { edge, bleed = false, as = "div", class: className = "", children, ...rest }: StickyBarProps = $props();
 </script>
 
-<svelte:element
-  this={as}
-  class="sticky-bar {edge} {className}"
-  class:bleed
-  data-frost={edge === "start" || undefined}
-  {...rest}
->
+<svelte:element this={as} class="sticky-bar {edge} {className}" class:bleed data-frost {...rest}>
   {@render children?.()}
 </svelte:element>
 
 <style>
+  /* Glass: the lamp shines through it, and only what scrolls under it frosts. Like any layout, it draws no line. */
   .sticky-bar {
     position: sticky;
     z-index: var(--layer-sticky);
-  }
-
-  .start {
     -webkit-backdrop-filter: blur(var(--blur-lg));
     backdrop-filter: blur(var(--blur-lg));
-    inset-block-start: var(--shell-sticky-top, 0);
     background: transparent;
   }
 
-  /* At fractional zoom a backdrop blur can expose a sharp strip of scrolling content at the bottom edge. */
+  .start {
+    inset-block-start: var(--shell-sticky-top, 0);
+  }
+
+  /* A bar at the page's foot holds actions under the thumb, over whatever scrolls by: it darkens to the canvas under
+     its frost, as the navigation does, so its controls stand clear of the content. */
   .end {
     inset-block-end: var(--shell-sticky-bottom, 0);
-    background: var(--color-surface-canvas);
+    background: var(--color-surface-canvas-glass);
   }
 
   .bleed {

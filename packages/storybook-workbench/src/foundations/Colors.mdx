@@ -280,7 +280,8 @@ for changes that need announcing.
 Keep these rules in the kit so every screen inherits them.
 
 - Pair the ink with its dark, flat, opaque fill. Check contrast against the fill even when the row lights up.
-  Keep the text sharp. Give every label a solid hairline in `--color-border-default`, inside its existing size.
+  Keep the text sharp. Give every label a solid hairline in `--color-label-border`, inside its existing size.
+  This takes a quarter of the text color, so the edge follows the hue of each tone and stays quieter than its text.
 - Apply `--mask-label` only to `--shadow-neutral-label` or `--shadow-accent-label`. Keep the light close to
   the top left and bottom right corners. Let it extend beyond the label without intercepting clicks.
 - Give selected chips the border of the matching badge. Reserve the same space when unselected so choosing a chip never shifts its neighbors. In forced colors, use a system border
@@ -299,7 +300,8 @@ it. Since a veil is translucent, each role below shows on every surface.
 | A card                                                              | `--color-surface-island-glass`                                                           | Three quarters of a veil, frosted           |
 | A passive group inside an island: a fieldset, a description's cell  | `--color-surface-island-subtle`                                                          | An opaque step above the canvas             |
 | An opaque island: the navigation, a dialog                          | `--color-surface-island-strong`                                                          | An opaque step above that                   |
-| A frosted bar, popover or menu                                      | `--color-surface-glass`                                                                  | Three quarters of an opaque island, frosted |
+| A frosted popover or menu                                           | `--color-surface-glass`                                                                  | Three quarters of an opaque island, frosted |
+| A sticky footer                                                     | `--color-surface-canvas-glass`                                                           | Three quarters of the canvas, frosted       |
 | What the pointer hovers, on any surface                             | `--color-surface-glass-hover`, or `--color-action-subtle-hover` under colored text       | One more veil                               |
 | A neutral action at rest, any track's empty part, a chip not chosen | `--color-action-neutral`                                                                 | One veil over what holds it                 |
 | A neutral or accent badge, a selected accent chip                   | `--color-tint-{neutral,pressure}-label`                                                  | Dark opaque fill under the matching ink     |
@@ -311,16 +313,16 @@ it. Since a veil is translucent, each role below shows on every surface.
 | A disabled action                                                   | `--color-action-disabled-surface`                                                        | An inert fill, with no outline and no glow  |
 | An app's lamp                                                       | `--color-lamp-{amber,magenta,blue}`                                                      | One of the three hues, never a blend        |
 
-| The line is                                                                     | Token                          | Drawn as                                                                               |
-| ------------------------------------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------- |
-| A divider between siblings                                                      | `--color-border-divider`       | One veil, a hairline wide                                                              |
-| An outline around a shape with no fill                                          | `--color-border-default`       | One veil, `--border-width-outline` wide                                                |
-| An outline under the pointer, or chosen                                         | `--color-border-strong`        | The ramp's eighth neutral, opaque                                                      |
-| The brand line, such as a quotation's                                           | `--color-border-selected`      | The brand's base color                                                                 |
-| A label or selected chip                                                        | `--color-border-default`       | One veil, a hairline wide                                                              |
-| A field's line                                                                  | `--color-field-border`         | Twice the opacity of a label's border on the dark canvas, transparent inside an island |
-| A focused control's line                                                        | `--color-control-border-focus` | The brand's base color                                                                 |
-| The rim of a checkbox, a radio button, a switch, an avatar, a custom color mark | `--color-control-border`       | An opaque line that holds around its own fill                                          |
+| The line is                                                                     | Token                          | Drawn as                                                            |
+| ------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------- |
+| A divider between siblings                                                      | `--color-border-divider`       | One veil, a hairline wide                                           |
+| An outline around a shape with no fill                                          | `--color-border-default`       | One veil, `--border-width-outline` wide                             |
+| An outline under the pointer, or chosen                                         | `--color-border-strong`        | The ramp's eighth neutral, opaque                                   |
+| The brand line, such as a quotation's                                           | `--color-border-selected`      | The brand's base color                                              |
+| A label or selected chip                                                        | `--color-label-border`         | A hairline tinted with the label's ink                              |
+| A field's line                                                                  | `--color-field-border`         | A neutral hairline on the dark canvas, transparent inside an island |
+| A focused control's line                                                        | `--color-control-border-focus` | The brand's base color                                              |
+| The rim of a checkbox, a radio button, a switch, an avatar, a custom color mark | `--color-control-border`       | An opaque line that holds around its own fill                       |
 
 An outline takes the color its shape fills with under the pointer, so a ghost card's ring floods the card when it
 lights.
@@ -329,11 +331,13 @@ A line sits above what it frames. Put a border and its fill on one element, or d
 layer of its own fills the shape. A ring drawn as a spread shadow, or a child clipped over its parent's border, loses
 its antialiasing along every corner.
 
-What holds a control changes how it draws itself. On the canvas nothing else sets a control apart, so a field takes
-a ring, every veil outline doubles (`--border-width-outline`), and a disabled action fills with half a veil. An island
-carries its controls on its own tone: its fields are bare wells, its outlines hairlines, and its disabled actions take
-a field's well. Every uikit island sets this context for its content. An application's own island carries
-`data-island`:
+Fields and their open lists keep one hairline (`--border-width-field`) across states. On the canvas, the field
+border needs at least 3:1 contrast against its surroundings, including at the peak of each lamp. On an island,
+the well supplies the resting surface. Focus and error colors use the reserved border without shifting content.
+
+Ghost cards and neutral outline buttons use `--border-width-outline`. It doubles on the canvas and returns to a hairline
+inside an island. Colored outline buttons keep a hairline on both surfaces. A disabled action uses half a veil on the canvas and a field's well inside an island.
+Every kit island sets this context for its content. Give a custom island the same context with `data-island`.
 
 ```html
 <aside data-island>...</aside>

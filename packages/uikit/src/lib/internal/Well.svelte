@@ -68,7 +68,7 @@ icons at the field's end carries `data-well-end`. Content inside reads the well'
       border-color var(--motion-state),
       box-shadow var(--motion-state);
     box-sizing: border-box;
-    border: var(--border-width-outline) solid var(--color-field-border);
+    border: var(--border-width-field) solid var(--color-field-border);
     border-radius: var(--radius-lg);
     background: var(--well-surface);
     inline-size: 100%;

@@ -223,11 +223,11 @@ keys into requests to a `ListboxNavigation`, which this list shares for the poin
          the shadow that lifts the list off the page. The outline is painted last, above the frost. A border would
          sit under it, and the frost's clip would eat the border's inner antialiasing, so each corner would read as
          cropped. */
-      outline: var(--border-width-outline) solid var(--color-control-border-focus);
-      outline-offset: calc(-1 * var(--border-width-outline));
+      outline: var(--border-width-field) solid var(--color-control-border-focus);
+      outline-offset: calc(-1 * var(--border-width-field));
       box-shadow: var(--shadow-focus-ring), var(--shadow-lg);
       /* A transparent border holds the outline's room, and outlines the list in forced-colors mode. */
-      border: var(--border-width-outline) solid transparent;
+      border: var(--border-width-field) solid transparent;
       /* The options' radius plus the padding around them, so their corners share centers. */
       border-radius: calc(var(--radius-md) + var(--space-1));
       /* The frost carries the list's color. A popover's own opaque canvas would sit under it, leaving it nothing of
@@ -280,7 +280,7 @@ keys into requests to a `ListboxNavigation`, which this list shares for the poin
     position: absolute;
     z-index: -1;
     transition: opacity var(--motion-state);
-    inset: calc(-1 * var(--border-width-outline));
+    inset: calc(-1 * var(--border-width-field));
     border-radius: inherit;
     overflow: clip;
   }

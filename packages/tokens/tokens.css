@@ -77,8 +77,9 @@
   --border-width-base: 0.0625rem;
   --border-width-thin: var(--border-width-base);
   --border-width-strong: calc(var(--border-width-base) * 2);
-  /* An outline's weight. On the canvas the veil is at its dimmest, so an outline doubles there to hold its shape; an
-     island resets it to a hairline. */
+  /* Fields and their menus keep the same geometry across surfaces, focus and errors. */
+  --border-width-field: var(--border-width-thin);
+  /* Ghost cards and neutral outline buttons double their faint outline on the canvas. */
   --border-width-outline: var(--border-width-strong);
   --focus-ring-width: calc(var(--border-width-base) * 3);
   --focus-ring-offset: var(--space-1);
@@ -108,6 +109,7 @@
   --color-mix-4: calc(var(--color-mix-base) * 4);
   --color-mix-5: calc(var(--color-mix-base) * 5);
   --color-mix-6: calc(var(--color-mix-base) * 6);
+  --color-mix-7: calc(var(--color-mix-base) * 7);
   --color-mix-8: calc(var(--color-mix-base) * 8);
   --color-mix-10: calc(var(--color-mix-base) * 10);
   --color-mix-11: calc(var(--color-mix-base) * 11);
@@ -178,7 +180,7 @@
     var(--color-neutral-12) calc(var(--color-mix-base) * 1.5),
     transparent
   );
-  /* A frosted bar, popover or menu. */
+  /* A frosted popover or menu. */
   --color-surface-glass: color-mix(
     in oklab,
     var(--color-surface-island-strong) var(--color-mix-12),
@@ -191,12 +193,13 @@
     var(--base-brand) var(--color-mix-2),
     color-mix(in oklab, var(--color-neutral-5) var(--color-mix-2), var(--color-neutral-4))
   );
-  /* A modal backdrop returns the page to the night, so it dims with the canvas. */
-  --color-overlay-backdrop: color-mix(
+  /* Frosted footers and modal backdrops both dim what lies underneath with the canvas color. */
+  --color-surface-canvas-glass: color-mix(
     in oklab,
     var(--color-surface-canvas) var(--color-mix-12),
     transparent
   );
+  --color-overlay-backdrop: var(--color-surface-canvas-glass);
 
   /* A text's color follows its role. Primary is what the reader came for: a title, content, a value, the label of a
      choice they make. Secondary names or explains it: a field's label, a description, a message's body. Muted is what
@@ -213,10 +216,11 @@
   --color-text-link: var(--color-brand-11);
   --color-text-link-hover: var(--color-ink-brand);
 
-  /* Dividers and label borders use one veil at hairline width. An outline button or ghost card uses the same
-     color at --border-width-outline. */
+  /* Dividers use one veil. A neutral outline button or ghost card uses the same color at --border-width-outline. */
   --color-border-divider: var(--color-veil);
   --color-border-default: var(--color-veil);
+  /* A label's edge takes a quarter of its own ink, including on selected chips. */
+  --color-label-border: color-mix(in oklab, currentColor var(--color-mix-4), transparent);
   /* An outline under the pointer. */
   --color-border-strong: var(--color-neutral-8);
   --color-border-selected: var(--base-brand);
@@ -246,8 +250,8 @@
   /* The rim of a small shape that carries its own fill (a checkbox, a radio button, a switch, an avatar): opaque, a
      quarter step over the ramp's sixth, so it holds around that fill. */
   --color-control-border: color-mix(in oklab, var(--color-neutral-7) var(--color-mix-4), var(--color-neutral-6));
-  /* On the dark canvas a field's border has twice the opacity of a label's. An island makes it transparent. */
-  --color-field-border: color-mix(in oklab, var(--color-neutral-12) var(--color-mix-4), transparent);
+  /* The first step that keeps a hairline above 3:1 against the canvas at every lamp's peak. */
+  --color-field-border: color-mix(in oklab, var(--color-neutral-12) var(--color-mix-7), transparent);
   --color-control-border-hover: var(--color-border-strong);
   --color-control-border-focus: var(--base-brand);
   --color-control-text: var(--color-text-primary);
@@ -534,12 +538,9 @@
   --layer-toast: calc(var(--layer-step) * 4);
 }
 
-/* What holds a control changes how it draws itself. The canvas gives a field its ring and every veil outline its
-   double weight, since nothing else sets them apart there; a field keeps that weight through focus and errors, which
-   only color its line. An island (a card, a dialog, an open disclosure, a fieldset, a
-   message box) carries them on its own tone: its fields are bare wells, its outlines hairlines, and its disabled
-   actions wells. Every island carries data-island, an application's own included; the context starts at its content,
-   so the island's own outline still follows what holds it. */
+/* Inside a card, dialog or other island, wells carry the fields and disabled actions. A field reserves its
+   hairline even when transparent. The context starts at the island's content so the island's own outline
+   still follows what holds it. */
 [data-island] > * {
   --color-field-border: transparent;
   --border-width-outline: var(--border-width-thin);

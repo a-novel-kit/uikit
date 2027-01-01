@@ -112,7 +112,11 @@ describe("Badge fill", () => {
     );
     expect(css.backgroundImage).toBe("none");
     expect(css.borderWidth).toBe("1px");
-    expect(css.borderColor).toBe(resolveColor("var(--color-border-default)"));
+    expect(css.borderColor).toBe(resolveColor("var(--color-label-border)", badge));
+    const fillColor = painted(css.backgroundColor);
+    const borderColor = painted(css.backgroundColor, css.borderColor);
+    expect(luminance(borderColor)).toBeGreaterThan(luminance(fillColor));
+    expect(luminance(borderColor)).toBeLessThan(luminance(painted(css.color)));
     const backlit = tone === "neutral" || tone === "accent";
     expect(glow.boxShadow !== "none").toBe(backlit);
     expect(glow.maskImage !== "none").toBe(backlit);

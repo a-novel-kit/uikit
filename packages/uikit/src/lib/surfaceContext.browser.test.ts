@@ -67,10 +67,10 @@ describe("what holds a control", () => {
     expect((await settledStyle(getByRole("button"))).borderTopWidth).toBe(thin());
   });
 
-  it("doubles a field's ring on the canvas", async () => {
+  it("keeps a field's brighter border a hairline on the canvas", async () => {
     const { getByLabelText } = render(Input, { "aria-label": "Field" });
 
-    expect((await settledStyle(getByLabelText("Field").parentElement!)).borderTopWidth).toBe(strong());
+    expect((await settledStyle(getByLabelText("Field").parentElement!)).borderTopWidth).toBe(thin());
   });
 
   it("doubles a ghost card's ring on the canvas, and draws it as a hairline inside a card", () => {

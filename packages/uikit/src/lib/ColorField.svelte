@@ -181,7 +181,7 @@ color with `customColorStyle`.
     display: grid;
     place-content: start;
     gap: var(--space-1);
-    padding: calc(var(--space-2) - var(--border-width-outline));
+    padding: calc(var(--space-2) - var(--border-width-field));
   }
 
   /* A choice is a square, the least size a pointer needs, filled as a neutral action is unless it has a hue. It

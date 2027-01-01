@@ -129,6 +129,7 @@ it.each(fields)("outlines an open $name list as its focused field", async ({ ren
   await expect.element(list).toBeVisible();
   const style = await settledStyle(list.element());
   expect(style.outlineColor).toBe(resolveColor("var(--color-control-border-focus)"));
+  expect(style.outlineWidth).toBe("1px");
   expect(style.boxShadow.startsWith(resolveShadow("var(--shadow-focus-ring)"))).toBe(true);
 });
 

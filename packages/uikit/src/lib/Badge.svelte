@@ -22,7 +22,7 @@ Labels a category or status compactly. Use InlineMessage when changes need live 
   .badge {
     display: inline-block;
     box-sizing: border-box;
-    border: var(--border-width-thin) solid var(--color-border-default);
+    border: var(--border-width-thin) solid var(--color-label-border);
     border-radius: var(--radius-sm);
     background: var(--badge-fill);
     padding-inline: calc(var(--space-2) - var(--border-width-thin));
