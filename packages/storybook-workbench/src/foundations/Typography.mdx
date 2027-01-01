@@ -67,7 +67,7 @@ export const styles = [
   {
     token: "--text-meta",
     use: "A compact fact: a field's hint or error, a timestamp, a count, a tooltip",
-    sample: "Last active 2 Nov 2026, 21:15",
+    sample: "Today at 10:00 AM",
   },
   { token: "--text-tag", use: "Small text on a fill: a badge, a chip, a tag", sample: "Fantasy" },
   { token: "--text-code", use: "An identifier, a shortcut, code", sample: "scene.intensity = 0.72" },
@@ -126,6 +126,12 @@ reads as content.
 
 A heading's level sets its style: level 2 takes `--text-title`, level 3 `--text-title-sm`, level 4
 `--text-title-xs`. A `Section` finds its level from the sections that hold it.
+
+## Reading order in a list
+
+Lead with the item's title, then its labels and supporting facts. Use `--text-tag` on a fill for categories.
+Give timestamps and counts muted `--text-meta` with [small icons](?path=/docs/foundations-layout-shape--documentation).
+Keep the text legible at the same size as the labels. The title's weight and the labels' color draw the eye first.
 
 ## Color follows the role
 

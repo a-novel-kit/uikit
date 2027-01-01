@@ -179,10 +179,13 @@ A control's size follows its place.
 | A compact control: an action in a row or beside a title, a tab, an option | `--control-height-sm` (28 px), `size="sm"` |
 | A page's only action, on a page built around it                           | `--control-height-lg` (40 px), `size="lg"` |
 | A control nested inside a medium field, such as a password toggle         | `--control-height-nested`                  |
-| An icon inside a control, beside interface text, or in a message's mark   | `--icon-size-sm` (16 px)                   |
+| An icon in a control, beside interface text or metadata, or in a message  | `--icon-size-sm` (16 px)                   |
 | An icon beside content, a checkbox, a radio button                        | `--icon-size-md` (20 px)                   |
 | A mark that stands alone, as the icon of a state that replaces content    | `--icon-size-lg` (24 px)                   |
 | Any other mark, picture or track                                          | `--size-{N}`, on the 4-pixel grid          |
+
+Keep a row's clock, calendar, flag and disclosure arrow one small icon wide. The whole row remains the target.
+Flags use `--size-3` for their height so they fit within a line of metadata.
 
 A coarse pointer adds 4 pixels to every control height. Empty space inside a button reads as bulk, so its padding
 stays tight and its target grows through height alone. Small and medium buttons set their label in the small text

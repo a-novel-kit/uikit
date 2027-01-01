@@ -53,7 +53,7 @@ With a `label`, the flag is an image of that name. Without one it is decorative,
     /* A light hairline, so a flag's dark edge stays apart from the dark page. */
     box-shadow: 0 0 0 var(--border-width-thin) var(--color-border-strong);
     border-radius: var(--radius-sm);
-    inline-size: var(--icon-size-md);
-    block-size: var(--icon-size-sm);
+    inline-size: var(--icon-size-sm);
+    block-size: var(--size-3);
   }
 </style>
